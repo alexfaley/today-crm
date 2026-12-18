@@ -1,0 +1,190 @@
+.deal-detail .timeline-head {
+  padding: 0 var(--space-20);
+  gap: var(--space-12);
+}
+.deal-timeline-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+}
+.deal-timeline-search input {
+  border: 0;
+  box-shadow: none;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  background: transparent;
+}
+.deal-timeline-search input::placeholder {
+  color: var(--muted);
+}
+.deal-timeline-search > button {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.deal-timeline-search > .btn-menu {
+  color: var(--text);
+}
+.deal-timeline-search > .btn-menu.selected {
+  color: var(--accent);
+}
+.deal-timeline-filter {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  min-width: 180px;
+}
+.deal-timeline-add {
+  white-space: nowrap;
+}
+.deal-timeline-empty {
+  text-align: center;
+  font-size: var(--fs-sm);
+  margin: auto;
+  padding: var(--space-32);
+}
+
+/* кнопка «Важная задача» на карточке задачи в ленте сделки */
+.timeline-task-actions {
+  margin-top: var(--space-8);
+}
+/* срок и исполнитель задачи правятся прямо на карточке (администратор и исполнитель) */
+.timeline-task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+}
+.timeline-task-meta .due-picker,
+.timeline-task-meta .pick-menu {
+  display: inline-block;
+  position: relative;
+}
+.timeline-task-edit {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-bottom: 1px dashed var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.timeline-task-edit:hover {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+.timeline-task-edit svg {
+  width: 13px;
+  height: 13px;
+}
+.timeline-task-owner .pick-menu-list {
+  z-index: 46;
+}
+
+.timeline-task-meta .pick-menu-button.timeline-task-edit {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+}
+.timeline-task-meta .pick-menu-button.timeline-task-edit:hover {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+.timeline-task-reopen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.deal-timeline-add.today-task-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+/* журнал: день синим слева у первой записи дня, у записей только время, всё по возможности в одну строку */
+.journal-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  column-gap: var(--space-6);
+  align-items: baseline;
+}
+.journal-row.is-new-day:not(:first-child) {
+  margin-top: var(--space-8);
+}
+.journal-day {
+  font-size: var(--fs-md);
+  line-height: var(--lh);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.journal-line {
+  margin: 0;
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.journal-line time,
+.journal-line b {
+  color: var(--muted);
+  font-weight: 400;
+}
+.journal-line > svg {
+  color: var(--muted);
+  vertical-align: -2px;
+}
+.journal-line .rich-text {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--text);
+}
+.journal-line .rich-text > div:first-child {
+  display: inline;
+}
+.deal-detail .timeline-item.deal-note,
+.entity-history-note {
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12);
+  align-items: center;
+}
+.entity-history-event {
+  padding: var(--space-2) var(--space-12);
+}
+@media (max-width: 470px) {
+  .journal-row {
+    grid-template-columns: 1fr;
+  }
+  .journal-day:empty {
+    display: none;
+  }
+}
+
+/* место в ленте, где кончаются загруженные изменения (ActivityMore.jsx) */
+.activity-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+}
+.activity-more-error {
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}

@@ -1,0 +1,116 @@
+/* «Пригласить гостя» и список «Приглашения» (src/InviteDialog.jsx, src/InviteList.jsx). Окно — готовое
+   .entity-field-dialog (src/style.css), кнопки, группа кнопок и поля — .btn, .btn-group, .field (src/ui.css);
+   здесь только раскладка */
+.invite-dialog {
+  width: min(560px, 100%);
+}
+.invite-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  margin: 0 0 var(--space-16);
+}
+/* «Для кого» — подпись слева, как у остальных строк окна (у меток .entity-field-dialog подпись сверху) */
+.invite-dialog label.invite-row {
+  flex-direction: row;
+  gap: var(--space-8) var(--space-12);
+}
+.invite-row > span:first-child {
+  flex: 0 0 110px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.invite-row > .field,
+.invite-row > .pick-menu,
+.invite-row > .rep-pick {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+/* шесть сроков в ряд не помещаются на телефоне: группа переносится, рамки соседей по-прежнему общие */
+.invite-access {
+  flex-wrap: wrap;
+}
+/* ссылка приглашения и значок «Скопировать» справа от неё */
+.invite-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.invite-link > .field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.invite-copy {
+  flex: none;
+}
+.invite-dialog .invite-hint {
+  margin: 0 0 var(--space-8);
+}
+.invite-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-md);
+}
+
+/* отступы и шапка — как у таблицы пользователей над списком (src/settings.css) */
+.invite-list {
+  margin-top: var(--space-24);
+}
+.invite-list h3 {
+  margin: 0 0 var(--space-12);
+  padding: 0 var(--space-32);
+  font-size: var(--fs-lg);
+}
+.invite-table-wrap {
+  overflow-x: auto;
+}
+.invite-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+  background: var(--surface);
+}
+.invite-table th,
+.invite-table td {
+  padding: var(--space-8) var(--space-12);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.invite-table th:first-child,
+.invite-table td:first-child {
+  padding-left: var(--space-32);
+}
+.invite-table th:last-child,
+.invite-table td:last-child {
+  padding-right: var(--space-32);
+}
+.invite-table thead th {
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+.invite-table td small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.invite-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.invite-done td {
+  color: var(--muted);
+}
+/* подпись столбца для экранного диктора */
+.invite-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

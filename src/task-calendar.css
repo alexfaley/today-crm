@@ -1,0 +1,268 @@
+.tc-calendar {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font);
+}
+.tc-calendar-nav {
+  height: 39px;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.tc-calendar-nav button {
+  height: 100%;
+  width: 48px;
+  border: 0;
+  background: var(--surface);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.tc-calendar-nav h2 {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  margin: 0;
+  text-transform: capitalize;
+}
+.tc-calendar-today {
+  position: absolute;
+  right: 18px;
+  bottom: 17px;
+  z-index: 5;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  padding: var(--space-8) var(--space-16);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+.tc-calendar-month-scroll,
+.tc-calendar-schedule-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.tc-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 29px;
+  border-bottom: 1px solid var(--line);
+}
+.tc-calendar-weekdays span:first-child {
+  display: none;
+}
+.tc-calendar-weekdays span {
+  text-align: right;
+  padding: var(--space-6) var(--space-8);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  text-transform: capitalize;
+}
+.tc-calendar-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: minmax(122px, 1fr);
+  min-height: calc(100% - 29px);
+}
+.tc-calendar-month-cell {
+  min-width: 0;
+  padding: var(--space-4);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tc-calendar-month-cell.outside {
+  background: var(--page-bg);
+  color: var(--muted);
+}
+.tc-calendar-month-cell.current,
+.tc-calendar-head-day.current,
+.tc-calendar-all-day-cell.current,
+.tc-calendar-hours-day.current {
+  background-color: var(--accent-soft);
+}
+.tc-calendar-day-number {
+  display: block;
+  margin-left: auto;
+  margin-bottom: var(--space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.tc-calendar-event {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  height: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 0;
+  border-left: 3px solid var(--success-line);
+  background: var(--bg-soft);
+  color: var(--success-hover);
+  text-align: left;
+  padding: var(--space-2) var(--space-4);
+  margin: var(--space-2) 0;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.tc-calendar-event.late {
+  border-left-color: var(--danger-line);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.tc-calendar-event.done {
+  opacity: 0.62;
+  text-decoration-line: line-through; /* толщина и цвет линии — общее правило в style.css */
+}
+.tc-calendar-event .tc-event-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.tc-calendar-event .task-badge {
+  font-size: var(--fs-xs);
+}
+.tc-calendar-more {
+  display: block;
+  font-size: var(--fs-xs);
+  margin: var(--space-4) var(--space-2);
+}
+.tc-calendar-schedule {
+  min-width: 780px;
+}
+.tc-calendar-head,
+.tc-calendar-all-day,
+.tc-calendar-hours {
+  display: grid;
+  grid-template-columns: 70px repeat(var(--calendar-days), minmax(0, 1fr));
+}
+.tc-calendar-head {
+  height: 31px;
+  border-bottom: 1px solid var(--line);
+}
+.tc-calendar-head-day {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  text-transform: capitalize;
+  border-left: 1px solid var(--line);
+}
+.tc-calendar-all-day {
+  min-height: 92px;
+  border-bottom: 1px solid var(--line);
+}
+.tc-calendar-gutter {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  text-align: right;
+  padding: var(--space-6) var(--space-6);
+}
+.tc-calendar-all-day-cell {
+  border-left: 1px solid var(--line);
+  padding: var(--space-2);
+  min-width: 0;
+}
+.tc-calendar-hours {
+  height: 1152px;
+}
+.tc-calendar-time-axis {
+  position: relative;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--bg-soft) 0,
+    var(--bg-soft) 1px,
+    transparent 1px,
+    transparent 48px
+  );
+}
+.tc-calendar-time-axis span {
+  position: absolute;
+  right: 6px;
+  transform: translateY(-6px);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  background: var(--surface);
+}
+.tc-calendar-hours-day {
+  position: relative;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--bg-soft) 0,
+    var(--bg-soft) 1px,
+    transparent 1px,
+    transparent 24px,
+    var(--bg-soft) 24px,
+    var(--bg-soft) 25px,
+    transparent 25px,
+    transparent 48px
+  );
+}
+.tc-calendar-hours-day.current {
+  background-color: var(--accent-soft);
+}
+.tc-calendar-event.timed {
+  position: absolute;
+  left: 2px;
+  width: calc(100% - 4px);
+  min-height: 22px;
+  z-index: 1;
+  white-space: normal;
+  margin: 0;
+  /* событие на час и дольше: текст сверху, как до счётчика (flex с центровкой опускал его в середину) */
+  align-items: flex-start;
+}
+.tc-calendar-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--surface);
+}
+.tc-calendar-all-day {
+  position: sticky;
+  top: 31px;
+  z-index: 3;
+  background: var(--surface);
+}
+.tc-calendar-more {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+.tc-calendar-more:hover {
+  text-decoration: underline;
+}
+.deal-more-fields,
+.task-group-more,
+.tc-calendar-more,
+.edit-fields {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.deal-more-fields:hover,
+.task-group-more:hover,
+.tc-calendar-more:hover,
+.edit-fields:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}

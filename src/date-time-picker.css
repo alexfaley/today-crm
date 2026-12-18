@@ -1,0 +1,429 @@
+.date-popover-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.date-popover-button[aria-expanded='true'] {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.date-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+}
+.date-popover-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+.date-popover-wd {
+  font-size: var(--fs-xs);
+  text-align: center;
+  color: var(--muted);
+  padding: var(--space-4) 0;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking);
+}
+.date-popover-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-8);
+}
+.time-popover-allday {
+  width: 100%;
+  height: var(--control-h);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-ui);
+  color: var(--text);
+  cursor: pointer;
+  margin-bottom: var(--space-8);
+}
+.time-popover-label {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking);
+  margin: var(--space-2) 0 var(--space-6);
+}
+.time-popover-hours {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+.time-popover-minutes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.time-popover-hours button:hover:not(:disabled, .selected),
+.time-popover-minutes button:hover:not(:disabled, .selected) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.due-picker-presets {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+.due-picker-calendar {
+  padding: var(--space-12) var(--space-12);
+  border-right: 1px solid var(--line);
+}
+.due-picker-calendar .date-popover-day {
+  height: 36px;
+}
+.due-picker-day {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.due-picker-allday {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.due-picker-slots {
+  flex: 1;
+  overflow: auto;
+}
+.due-picker-time {
+  font-size: var(--fs-md);
+  color: var(--muted);
+  padding: var(--space-4) 0 0 var(--space-8);
+}
+.due-picker-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: 0 var(--space-8);
+  min-width: 0;
+  overflow: hidden;
+}
+.due-picker-slot:hover .due-picker-cell {
+  background: var(--accent-soft);
+}
+.due-picker-more {
+  font-style: normal;
+  flex: 0 0 auto;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text);
+  background: var(--bg-soft);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-6);
+}
+.due-picker-cell em,
+.due-picker-allday em {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.date-popover-button svg {
+  color: var(--muted);
+}
+.date-popover-head b {
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.date-popover-head button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: var(--control-h-sm);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.date-popover-head button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.date-popover-wd.weekend {
+  color: var(--danger);
+}
+.date-popover-day {
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font-size: var(--fs-ui);
+  color: var(--text);
+  cursor: pointer;
+}
+.date-popover-day.weekend {
+  color: var(--danger);
+}
+.date-popover-day.other {
+  color: var(--muted);
+}
+.date-popover-day:hover:not(:disabled, .selected) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.date-popover-day.today {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.date-popover-foot button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: var(--fs-md);
+  cursor: pointer;
+  padding: var(--space-4) var(--space-6);
+}
+.time-popover-hours button,
+.time-popover-minutes button {
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  font-size: var(--fs-ui);
+  color: var(--text);
+  cursor: pointer;
+}
+.due-picker-presets button {
+  flex: 0 0 auto;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding: var(--space-12) var(--space-16);
+  font-size: var(--fs-body);
+  color: var(--text);
+  cursor: pointer;
+}
+.due-picker-presets button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.due-picker-allday span {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+.due-picker-allday b,
+.due-picker-slot b {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-8);
+}
+.due-picker-allday em,
+.due-picker-slot em {
+  font-style: normal;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: var(--bg-soft);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-6);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.due-picker-slot {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  width: 100%;
+  height: 26px;
+  border: 0;
+  border-bottom: 1px dotted var(--line);
+  background: var(--surface);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.due-picker-slot.hour {
+  border-top: 1px solid var(--line);
+}
+
+/* ── поля «дата» и «время» (DateField, TimeField) вместо системных ── */
+.date-field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+/* вид поля задан здесь целиком: поле стоит в меню, фильтрах и окнах, их правила для кнопок его не меняют;
+   look="button" (сегмент группы, без класса .field) берёт вид кнопки из ui.css */
+.date-field .date-field-button:where(.field) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-6);
+  width: auto;
+  min-width: 128px;
+  height: var(--control-h);
+  margin: 0;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: var(--fs-ui) / var(--lh) var(--font);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.time-field .date-field-button {
+  min-width: 92px;
+}
+.date-field .date-field-button.field-sm {
+  height: var(--control-h-sm);
+}
+.date-field .date-field-button svg {
+  flex: none;
+  visibility: visible;
+  color: var(--muted);
+}
+.date-field-button.empty span {
+  color: var(--muted);
+}
+.date-field-button[aria-expanded='true'] {
+  border-color: var(--accent-line);
+  box-shadow: var(--focus-ring);
+}
+.date-field:has(.date-field-clear) .date-field-button {
+  padding-right: var(--space-32);
+}
+.date-field .date-field-clear {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  translate: 0 -50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+/* обязательное поле: невидимое, но с ним браузер проверяет форму и показывает подсказку у поля */
+.date-field-proxy {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.picker-panel {
+  z-index: 1500;
+  /* панель стоит внутри чужих подписей и меню — их шрифт, регистр и выравнивание не наследует */
+  color: var(--text);
+  font: var(--fs-ui) / var(--lh) var(--font);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  padding: var(--space-12);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  animation: popUpSolid 0.14s ease-out;
+}
+.date-field-panel {
+  width: 286px;
+}
+.time-field-panel {
+  width: 262px;
+}
+.time-field-panel .time-popover-hours {
+  grid-template-columns: repeat(6, 1fr);
+}
+.date-popover-day.selected,
+.time-popover-hours button.selected,
+.time-popover-minutes button.selected,
+.time-popover-allday.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+.date-popover-day:disabled,
+.time-popover-hours button:disabled,
+.time-popover-minutes button:disabled,
+.date-popover-foot button:disabled {
+  background: none;
+  color: var(--line);
+  cursor: default;
+}
+.date-popover-day:focus-visible,
+.time-popover-hours button:focus-visible,
+.time-popover-minutes button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.date-popover-foot {
+  gap: var(--space-8);
+}
+@media (hover: hover) {
+  .date-field-clear:hover {
+    color: var(--text);
+    background: var(--bg-soft);
+  }
+}
+.date-time-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* строка ввода срока с клавиатуры над быстрыми вариантами, календарём и расписанием (DueTimePicker.jsx) */
+.due-picker-typed {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border-bottom: 1px solid var(--line);
+  background: var(--page-bg);
+}
+.due-picker-typed-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.due-picker-typed-field .field {
+  width: 128px;
+  height: var(--control-h-sm);
+  font-size: var(--fs-ui);
+}
+.due-picker-typed-field.is-bad .field {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}

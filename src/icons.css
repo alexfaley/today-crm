@@ -1,0 +1,24 @@
+/* размеры значков — только шкалой (src/icons.jsx, токены --icon-* в tokens.css) */
+.pg {
+  flex: none;
+}
+.pg-xs {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+.pg-sm {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.pg-md {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.pg-lg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+.pg-xl {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+}

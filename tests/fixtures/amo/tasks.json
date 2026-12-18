@@ -1,0 +1,68 @@
+[
+ {
+  "id": 1,
+  "entity_id": 101,
+  "entity_type": "leads",
+  "text": "Связаться",
+  "responsible_user_id": 1,
+  "task_type_id": 1,
+  "complete_till": 1760400001,
+  "is_completed": false,
+  "created_at": 1760000000
+ },
+ {
+  "id": 2,
+  "entity_id": 103,
+  "entity_type": "leads",
+  "text": "Закрыть договор",
+  "responsible_user_id": 1,
+  "task_type_id": 1,
+  "complete_till": 1760400002,
+  "is_completed": false,
+  "created_at": 1760000000
+ },
+ {
+  "id": 3,
+  "entity_id": 11,
+  "entity_type": "contacts",
+  "text": "Уточнить телефон",
+  "responsible_user_id": 1,
+  "task_type_id": 1,
+  "complete_till": 1760400003,
+  "is_completed": false,
+  "created_at": 1760000000
+ },
+ {
+  "id": 4,
+  "entity_id": 201,
+  "entity_type": "leads",
+  "text": "Партнёрская встреча",
+  "responsible_user_id": 1,
+  "task_type_id": 1,
+  "complete_till": 1760400004,
+  "is_completed": false,
+  "created_at": 1760000000
+ },
+ {
+  "id": 5,
+  "entity_id": 16,
+  "entity_type": "contacts",
+  "text": "Позвонить",
+  "responsible_user_id": 1,
+  "task_type_id": 1,
+  "complete_till": 1760400005,
+  "is_completed": false,
+  "created_at": 1760000000
+ },
+ {
+  "id": 6,
+  "entity_id": 22,
+  "entity_type": "companies",
+  "text": "Проверить реквизиты",
+  "responsible_user_id": 1,
+  "task_type_id": 1,
+  "complete_till": 1760400006,
+  "is_completed": false,
+  "created_at": 1760000000
+ }
+]

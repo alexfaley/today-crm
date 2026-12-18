@@ -1,0 +1,188 @@
+/* Дизайн-токены today CRM: общие цвета задаются здесь, стили ссылаются на них через var(--…).
+   Палитра приглушённая: белый текст на акцентных кнопках держит контраст не ниже 5:1. */
+:root {
+  /* текст: основной, вспомогательный (подписи, время, подсказки, неактивное) и на тёмном или цветном фоне */
+  --text: #313942;
+  --muted: #696969;
+  --text-inverse: #fff;
+
+  /* акцент: ссылки, основные кнопки, выбранное */
+  --accent: #4d6f9e;
+  --accent-hover: #3f6090;
+  --accent-line: #c3d1e5;
+  --accent-soft: #e9eff7;
+
+  /* состояния */
+  --success: #4b745c;
+  --success-hover: #3f6550;
+  --success-line: #b9cfc0;
+  --success-soft: #eef4f0;
+  --danger: #b65c5c;
+  --danger-line: #e2b8b8;
+  --danger-soft: #fbefef;
+  --warning: #c29a45;
+  --warning-strong: #86641f;
+  --warning-line: #e3cc8f;
+  --warning-soft: #fff6e5;
+
+  /* фирменный зелёный — плашка логотипа today CRM (src/assets/today-favicon.svg); счётчик файлов */
+  --brand: #0f9d58;
+  /* магента фирстиля today — только счётчик просроченных задач на вкладке «Задачи»;
+     рамки и подписи просроченного — стандартным --danger */
+  --today: #e61d63;
+  /* жёлтый сбора «На отпуск» в «Поддержать проект»; текст на нём — тёмный --text */
+  --sun: #f5c02b;
+
+  /* фон карточек, окон и полей */
+  --surface: #fff;
+
+  /* серые — по одному на роль; вспомогательный текст — --muted выше */
+  --line: #ddd;
+  --bg-soft: #f0f0f0;
+  --page-bg: #fafafa;
+  --overlay: #18191a66; /* затемнение под окнами */
+  --overlay-strong: #18191ae6; /* под просмотром картинки */
+
+  /* значки мессенджеров в ленте, окне переписки и меню «Написать»: узнаваемые цвета каналов */
+  --brand-whatsapp: #25d366;
+  --brand-telegram: #2aabee;
+
+  /* тёмные панели: боковое меню, шапка сделки и контакта, рабочий стол, вход */
+  --dark-side: #18191a;
+  --dark-hero: #242526;
+  --dark-line: #3a3b3c;
+  --dark-text: #e4e6eb;
+  --dark-muted: #b0b3b8; /* подписи на тёмном */
+  --inverse-soft: #ffffff33; /* светлая подложка на тёмном */
+
+  /* графики: цвета рядов по порядку, с запасом на 10 рядов; приглушённые, читаются
+     и на светлом, и на тёмном фоне. Состояния (успешно, закрыто, в работе) берут --success, --danger, --accent */
+  --chart-1: #477bb3;
+  --chart-2: #62a29b;
+  --chart-3: #b9a04c;
+  --chart-4: #a57baa;
+  --chart-5: #c47a5a;
+  --chart-6: #628fca;
+  --chart-7: #7a9a4f;
+  --chart-8: #b56b8a;
+  --chart-9: #8c9bb0;
+  --chart-10: #9a7b5f;
+
+  /* шрифт: набор, шкала размеров, начертания — только 400 и 700, разрядка */
+  --font: 'PT Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-brand: 'Geist', 'PT Sans', sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-ui: 14px;
+  --fs-body: 15px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-h2: 24px;
+  --fs-h1: 32px;
+  --lh-tight: 1.2;
+  --lh: 1.45;
+  --tracking: 0.4px;
+  --tracking-wide: 1px;
+  --tracking-tight: -0.3px;
+
+  /* сетка по высоте: кнопки и поля — обычные и компактные, строки списков */
+  --control-h: 36px;
+  --control-h-sm: 28px;
+  --row-h: 40px; /* строка списка, таблицы и меню */
+
+  /* значки (src/icons.jsx): пять размеров вместо любых чисел — подписи и мелкие отметки,
+     кнопки и строки, заголовки карточек и ленты, боковое меню, пустые экраны */
+  --icon-xs: 12px;
+  --icon-sm: 15px;
+  --icon-md: 18px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+
+  /* скругление 2 px везде: кнопки, поля, метки, переключатели, карточки и окна;
+     круглые только аватары и значки */
+  --radius: 2px;
+  --radius-round: 50%;
+
+  /* тени: карточка, меню и подсказки, окна; кольцо фокуса */
+  --shadow-sm: 0 1px 2px #18191a14;
+  --shadow-md: 0 6px 18px #18191a26;
+  --shadow-lg: 0 16px 44px #18191a45;
+  --shadow-side: -8px 0 30px #18191a33; /* выезжающие сбоку панели */
+  --focus-ring: 0 0 0 3px var(--accent-soft);
+  /* объём кнопок и полей — для скинов (Win-98: выпуклые кнопки, вдавленные поля); без скина нет */
+  --bevel-out: 0 0 #0000;
+  --bevel-in: 0 0 #0000;
+  /* выбранное (пункт меню, вкладка) и свечение — для скинов (GTA-6: розовый градиент и неон); без скина нет */
+  --select-fill: none;
+  --glow: none;
+  /* плашки задач на карточках и вкладках: в срок, просрочено, задач нет — скин может раскрасить их по-своему */
+  --badge-ok: var(--brand);
+  --badge-late: var(--today);
+  --badge-none: var(--warning);
+  --badge-text: var(--text-inverse);
+  --badge-none-text: var(--text-inverse);
+  --badge-glow: 0 0 #0000;
+
+  /* отступы: внутренние, внешние и промежутки — только по этой шкале */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+}
+
+/* тёмная тема «Графит»: графитовые серые вместо белого, тёмные панели — почти чёрные, как в
+   светлой теме. Те же роли, что выше; переключатель — src/theme.js. Шрифты, размеры, отступы и графики общие. */
+:root[data-theme='graphite'] {
+  color-scheme: dark;
+
+  --text: #e6e8eb;
+  --muted: #a3a8ae;
+  --text-inverse: #fff;
+
+  --accent: #5b80b3;
+  --accent-hover: #6d8fc0;
+  --accent-line: #41536d;
+  --accent-soft: #283240;
+
+  --success: #67a07e;
+  --success-hover: #78ad8e;
+  --success-line: #3a5446;
+  --success-soft: #232e28;
+  --danger: #d07575;
+  --danger-line: #603b3b;
+  --danger-soft: #322526;
+  --warning: #d1a955;
+  --warning-strong: #e2bf75;
+  --warning-line: #5d4c29;
+  --warning-soft: #302b20;
+
+  --surface: #2c2f33;
+  --line: #42464c;
+  --bg-soft: #35393e;
+  --page-bg: #212326;
+  --overlay: #000000a0;
+  --overlay-strong: #000000e0;
+  --brand-whatsapp: #2fbf62;
+  --brand-telegram: #3aa6dd;
+
+  --dark-side: #18191b;
+  --dark-hero: #26282c;
+  --dark-line: #3a3d42;
+  --dark-text: #e6e8eb;
+  --dark-muted: #a3a8ae;
+  --inverse-soft: #ffffff1f;
+
+  --shadow-sm: 0 1px 2px #00000059;
+  --shadow-md: 0 6px 18px #00000073;
+  --shadow-lg: 0 16px 44px #00000099;
+  --shadow-side: -8px 0 30px #0000008c;
+}

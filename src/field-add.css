@@ -1,0 +1,109 @@
+/* Новое поле — строкой как правка поля: название в колонке подписей, тип и ✓ / ✕ справа */
+.field-add-row {
+  align-items: center;
+}
+.field-add-row .field-add-name {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-h-sm);
+  padding: 0 var(--space-8);
+  font-size: var(--fs-ui);
+}
+.field-add-row .deal-inline-editor {
+  align-items: center;
+}
+.field-add-row .deal-inline-editor .pick-menu {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.field-add-row .deal-inline-editor .pick-menu-button {
+  height: var(--control-h-sm);
+  font-size: var(--fs-ui);
+}
+/* «ещё N» и «+ поле» в одну строку */
+.field-links {
+  margin-top: var(--space-4);
+}
+.field-links .deal-more-fields {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-2);
+}
+/* в раскрытом контакте прямые потомки блока — сетка «подпись | значение» или block (deal-contacts.css):
+   строке нового поля — та же сетка, что у полей контакта, строке ссылок — обычный ряд */
+.deal-contact-edit > form.field-add-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-4) 0;
+}
+.deal-contact-details > .field-links.field-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-16);
+  padding: 0;
+}
+.field-links > .deal-more-fields {
+  flex: none;
+}
+/* варианты списка и «Только из API» — под строкой, во всю ширину */
+.field-add-row .field-add-more {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.field-add-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.field-add-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.field-add-option .field {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--control-h-sm);
+  padding: 0 var(--space-8);
+  font-size: var(--fs-ui);
+}
+.field-add-option-remove {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--danger);
+  cursor: pointer;
+}
+.field-add-option-add.field-add-option-add {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+}
+.field-add-api {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+/* общий стиль подписей формы ставит их столбиком — галочке нужен ряд слева */
+label.field-add-api.field-add-api {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  align-self: flex-start;
+  text-align: left;
+}

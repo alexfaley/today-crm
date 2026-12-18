@@ -1,0 +1,20 @@
+{
+  "actor": "import@example.com",
+  "find": {
+    "deal_id": ["Сделка в воронке 1", "Сделка в воронке 2"],
+    "pipelines": ["Партнёры", "Мероприятие"]
+  },
+  "check_name": "Имя",
+  "stage": "нашли тг",
+  "create_stage_after": "найти тг",
+  "add_tags": ["обновлено_3дек"],
+  "contact": {
+    "fill": {
+      "phone": "WhatsApp",
+      "email": "Почта",
+      "field:tg": "Telegram",
+      "field:день рождения": "ДР"
+    },
+    "create_name": "Имя"
+  }
+}

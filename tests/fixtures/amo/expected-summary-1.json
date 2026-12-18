@@ -1,0 +1,21 @@
+{
+ "pipeline_id": 1,
+ "leads": 4,
+ "contacts": 3,
+ "companies": 1,
+ "notes": {
+  "leads": 7,
+  "contacts": 2,
+  "companies": 1
+ },
+ "tasks": 3,
+ "events": 8,
+ "files": 2,
+ "files_failed": 0,
+ "files_retry": 0,
+ "custom_fields": {
+  "leads": 2,
+  "contacts": 2,
+  "companies": 1
+ }
+}

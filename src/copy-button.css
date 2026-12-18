@@ -1,0 +1,56 @@
+/* значок «Скопировать» у значения поля: CopyButton.jsx */
+.copy-button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: var(--space-2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  opacity: 0;
+  transition:
+    opacity 0.12s,
+    color 0.12s,
+    background 0.12s;
+}
+.copy-button:focus-visible,
+.copy-button.is-done,
+.copy-button.is-fail {
+  opacity: 1;
+}
+/* наведение только у мыши: на iPhone :hover залипает после касания */
+@media (hover: hover) {
+  .copy-button:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  :where(.deal-inline-row, .custom-field-row):hover .copy-button {
+    opacity: 1;
+  }
+}
+.copy-button.is-done {
+  color: var(--success);
+}
+.copy-button.is-fail {
+  color: var(--danger);
+}
+/* на телефоне и планшете наведения нет — значок виден всегда */
+@media (hover: none) {
+  .copy-button {
+    opacity: 1;
+  }
+}
+.copy-button-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,773 @@
+/* звонки и переписка из подключений : только токены и готовые компоненты */
+
+/* значки: направление звонка и каналы; фирменные цвета мессенджеров — два токена */
+.comms-ico-in {
+  color: var(--success);
+}
+.comms-ico-out,
+.comms-ico-mail-outgoing {
+  color: var(--accent);
+}
+.comms-ico-mail-incoming {
+  color: var(--success);
+}
+.comms-ico-missed {
+  color: var(--danger);
+}
+.comms-brand-whatsapp {
+  color: var(--brand-whatsapp);
+}
+.comms-brand-telegram {
+  color: var(--brand-telegram);
+}
+.comms-brand-other {
+  color: var(--muted);
+}
+
+/* колонка даты: день слева, значок записи справа — одной полосой сверху вниз */
+.has-comms-rail .journal-row {
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+.journal-day.has-rail {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-6);
+  align-self: start;
+  padding-top: var(--space-2);
+}
+.comms-rail {
+  display: inline-flex;
+  margin-left: auto;
+  padding-right: var(--space-4);
+}
+.comms-rail .pg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+/* на компьютере значок в колонке даты, на телефоне — в начале строки */
+.comms-inline {
+  display: none;
+}
+
+/* звонок: запись ленты как прежние звонки и письма (.deal-communication), плеер и итог — под строкой */
+.comms-call {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+.deal-detail .timeline-item.deal-communication.comms-call {
+  align-items: flex-start;
+}
+.comms-call .journal-line {
+  margin: 0;
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+}
+/* окно переписки стоит в ленте на одной линии с текстом записей */
+.timeline-scroll .comms-window {
+  margin: var(--space-4) 0 var(--space-8) var(--space-12);
+}
+.comms-call-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.comms-call-title {
+  font-weight: 700;
+  color: var(--text);
+}
+.comms-call.is-missed .comms-call-title {
+  color: var(--danger);
+}
+.comms-call-meta {
+  color: var(--muted);
+}
+
+/* плеер записи: кнопка, шкала, время, скорость */
+.comms-player {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  max-width: 460px;
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.comms-player .btn {
+  flex: none;
+}
+/* шкала записи: тонкая полоса и круглый бегунок акцентом, как в макете */
+.comms-track {
+  flex: 1;
+  min-width: 80px;
+  height: 14px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.comms-track::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius);
+  background: var(--line);
+}
+.comms-track::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius);
+  background: var(--line);
+}
+.comms-track::-webkit-slider-thumb {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  margin-top: calc(var(--space-4) * -1);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--accent);
+  appearance: none;
+}
+.comms-track::-moz-range-thumb {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--accent);
+}
+.comms-track:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
+}
+.comms-clock {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.comms-rate {
+  min-width: 44px;
+  font-variant-numeric: tabular-nums;
+}
+/* плеер под строкой звонка: без рамки, узкая шкала */
+.comms-player.is-inline {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: var(--space-4);
+  max-width: none;
+  margin-left: var(--space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  vertical-align: middle;
+}
+.comms-player.is-inline .comms-track {
+  flex: none;
+  width: 96px;
+  min-width: 0;
+}
+.comms-summary-open {
+  flex: none;
+}
+/* строка звонка и письма: текст в одну строку с многоточием; плеер и кнопка итога — второй строкой под ним
+   (итог звонка виден в первой строке целиком) */
+.comms-call-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  min-width: 0;
+}
+.comms-line-text {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.comms-player.is-inline {
+  flex: none;
+  margin-left: 0;
+}
+.comms-line-text .comms-summary-text {
+  white-space: nowrap;
+}
+.comms-player-error {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  color: var(--danger);
+}
+.comms-player audio {
+  display: none;
+}
+
+/* итог звонка */
+.comms-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+}
+.comms-summary-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.comms-summary-label {
+  color: var(--muted);
+}
+/* поле итога во всю ширину ленты, кнопки под ним */
+.comms-summary-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.comms-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+.comms-summary-field {
+  flex: 1 1 100%;
+  min-height: var(--control-h-sm);
+  resize: vertical;
+}
+.comms-summary-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.comms-summary-files li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* окно переписки: рамка, шапка, своя прокрутка; лента под ним не прыгает */
+.comms-window {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.comms-window-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+  padding: var(--space-6) var(--space-12);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.comms-window-who {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  min-width: 0;
+}
+.comms-window-who strong {
+  color: var(--text);
+}
+.comms-window-part::before {
+  content: '·';
+  margin-right: var(--space-6);
+}
+.comms-window-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-left: auto;
+}
+.comms-window-actions .btn {
+  gap: var(--space-4);
+}
+.comms-link-pick {
+  position: relative;
+}
+.comms-link-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-4));
+  z-index: 20;
+  min-width: 220px;
+}
+.comms-window-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-8) var(--space-12) var(--space-12);
+}
+.comms-day {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-6) 0 var(--space-4);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.comms-day::before,
+.comms-day::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+/* пузыри по эталону Telegram: без рамки, заливка; время и галочки — в конце последней строки */
+.comms-bubble {
+  display: flow-root;
+  max-width: 75%;
+  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-12);
+  border-radius: var(--radius);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  color: var(--text);
+}
+.comms-bubble.is-in {
+  align-self: flex-start;
+  background: var(--bg-soft);
+}
+.comms-bubble.is-out {
+  align-self: flex-end;
+  background: var(--accent-soft);
+}
+.comms-bubble.is-failed {
+  background: var(--danger-soft);
+}
+.comms-bubble.is-in + .comms-bubble.is-out,
+.comms-bubble.is-out + .comms-bubble.is-in,
+.comms-fail + .comms-bubble {
+  margin-top: var(--space-6);
+}
+.comms-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.comms-who {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.comms-quote {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-2) 0 var(--space-4);
+  padding: var(--space-2) var(--space-8);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.comms-quote b {
+  color: var(--accent);
+  font-weight: 700;
+}
+.comms-meta {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 0 var(--space-12);
+  font-size: var(--fs-xs);
+  line-height: 1;
+  color: var(--muted);
+}
+.comms-tick {
+  letter-spacing: -2px;
+}
+.comms-tick.is-pending {
+  opacity: 0.5;
+}
+.comms-tick.is-read {
+  color: var(--accent);
+}
+.comms-tick.is-failed {
+  letter-spacing: 0;
+  color: var(--danger);
+  font-weight: 700;
+}
+.comms-fail {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--danger);
+}
+.comms-fail .btn {
+  gap: var(--space-4);
+}
+.comms-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+}
+.comms-file {
+  color: var(--accent);
+}
+.comms-file img {
+  display: block;
+  max-width: 200px;
+  max-height: 160px;
+  border-radius: var(--radius);
+}
+
+/* строка «Последнее» в быстром окне */
+.dqp-last {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-16);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.dqp-last-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.dqp-last-line b {
+  color: var(--text);
+  font-weight: 400;
+}
+.dqp-last .comms-player {
+  max-width: none;
+  padding: var(--space-2) var(--space-6);
+}
+
+/* «Входящие»: строки как в ленте — время и значок слева */
+.inbox-comms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.inbox-comms h3 {
+  text-transform: uppercase;
+}
+.inbox-comms-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  column-gap: var(--space-8);
+  padding: var(--space-6) 0;
+}
+.inbox-comms-time {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  color: var(--muted);
+}
+.inbox-comms-time .pg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.inbox-comms-row .timeline-item {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.inbox-comms-row .comms-call .journal-line time,
+.inbox-comms-row .comms-call .journal-line > b {
+  display: none;
+}
+.inbox-comms-note {
+  margin: var(--space-8) 0 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+  color: var(--muted);
+}
+.inbox-list-source {
+  display: inline-flex;
+  margin-right: var(--space-4);
+  vertical-align: -3px;
+}
+
+/* меню «Написать» и «Позвонить»: строки «— в CRM» со значком канала */
+.comms-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* «Позвонить» с телефонией: меню под кнопкой и строка «Сервис звонит вам…» */
+.comms-call-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.comms-call-menu {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  z-index: 30;
+  min-width: 200px;
+}
+.comms-call-status {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  z-index: 30;
+  width: max-content;
+  max-width: 280px;
+  padding: var(--space-6) var(--space-8);
+  border: 1px solid var(--success-line);
+  border-radius: var(--radius);
+  background: var(--success-soft);
+  box-shadow: var(--shadow-md);
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+  color: var(--text);
+  white-space: normal;
+}
+
+/* у телефона контакта: значки WhatsApp и Telegram открывают окно чата */
+.comms-channel-btn {
+  position: relative;
+}
+/* окно чата открыто на этой переписке */
+.comms-channel-btn.active {
+  border-color: var(--accent-line);
+  background-color: var(--accent-soft);
+}
+.comms-badge {
+  position: absolute;
+  top: calc(var(--space-6) * -1);
+  right: calc(var(--space-6) * -1);
+  min-width: var(--space-16);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  font-size: var(--fs-xs);
+  line-height: 1;
+  color: var(--text);
+}
+
+@media (max-width: 470px) {
+  .has-comms-rail .journal-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .comms-rail {
+    display: none;
+  }
+  .journal-day.has-rail {
+    padding-top: 0;
+  }
+  .journal-day.has-rail:not(:has(.journal-day-label)) {
+    display: none;
+  }
+  .comms-inline {
+    display: inline-flex;
+    margin-right: var(--space-4);
+    vertical-align: -3px;
+  }
+  .comms-window-actions {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  .comms-window-body {
+    max-height: 360px;
+  }
+  .comms-bubble {
+    max-width: 85%;
+  }
+}
+
+/* телефон: пункты «Через телефонию» и «— в CRM» в нижней панели — кнопки вида ссылок панели */
+.phone-sheet-item.is-action {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.phone-sheet-item small {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.phone-sheet-item:has(small) {
+  height: auto;
+  min-height: 52px;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+/* «Сервис звонит вам…» под кнопками в тёмной шапке сделки */
+.phone-comms-status {
+  margin: var(--space-8) 0 0;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius);
+  background: var(--inverse-soft);
+  font-size: var(--fs-md);
+  line-height: var(--lh);
+  color: var(--dark-text);
+}
+.dqp-last-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dqp-write-menu:has(> button) {
+  min-width: 220px;
+}
+
+/* письмо: карточка с полосой слева — зелёная входящее, синяя наше */
+.comms-mail-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 720px;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--success);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+}
+.comms-mail-card.is-out {
+  border-left-color: var(--accent);
+}
+.comms-mail-subject {
+  color: var(--text);
+}
+.comms-mail-route,
+.comms-mail-head small {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.comms-mail-text {
+  margin: 0;
+  font-size: var(--fs-ui);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+.comms-mail-text.is-full {
+  display: block;
+}
+.comms-mail-quote {
+  margin: 0;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.comms-mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.comms-mail-more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.comms-mail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.comms-mail-head time {
+  flex: none;
+  color: var(--muted);
+}
+.timeline-scroll .comms-mail .comms-mail-card {
+  margin-top: var(--space-4);
+}
+
+/* поле письма в окне чата: «Кому», «Копия», «Тема» */
+.comms-mail-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.comms-mail-fields label,
+.comms-mail-fields .comms-mail-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-ui);
+}
+.comms-mail-fields label > span,
+.comms-mail-fields .comms-mail-row > span {
+  color: var(--muted);
+}
+.comms-mail-fields label > b {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.chatw-row.is-mail.is-in .chatw-msg,
+.chatw-row.is-mail.is-out .chatw-msg {
+  align-items: stretch;
+  max-width: 100%;
+}
+.comms-mail-card.is-letter {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.comms-mail-head > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.comms-mail-actions .comms-mail-more {
+  align-self: center;
+}
+
+/* письмо в строке ленты: тема и начало текста, по щелчку — карточка */
+.comms-mail-peek {
+  color: var(--text);
+  cursor: pointer;
+}
+.comms-mail-peek b {
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .comms-mail-peek:hover {
+    color: var(--accent);
+  }
+}

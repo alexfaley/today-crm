@@ -1,0 +1,514 @@
+.deal-card .card-source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.deal-card .card-tag {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  background: var(--surface);
+  flex: 0 1 auto;
+  min-width: 0;
+  /* компактная плашка: в строку помещается больше тегов */
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  padding: var(--space-2) var(--space-4);
+  max-width: 118px;
+}
+/* раскрыто — теги целиком, длинный переносится */
+.deal-card .card-tag.is-open {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.deal-card .card-extra-tags {
+  flex: 0 0 auto;
+  padding: var(--space-2) var(--space-6);
+  border: 1px dashed var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .deal-card .card-extra-tags:hover {
+    border-color: var(--accent);
+  }
+}
+/* счётчик задач: плашка как счётчики на вкладке «Задачи» — зелёный в срок, магента просрочено,
+   жёлтый «0» — задач нет */
+.deal-card .card-task-status {
+  box-shadow: var(--badge-glow);
+  border: 0;
+  font-family: var(--font);
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  background: var(--badge-ok);
+  color: var(--badge-text);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+/* зона щелчка шире самого счётчика («не всегда попадаю мышкой»): на 8 px сверху, снизу и
+   с внешнего края; к соседнему счётчику — ровно половина промежутка, зоны сходятся встык и не перекрываются */
+.deal-card button.card-task-status {
+  position: relative;
+}
+.deal-card button.card-task-status::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--space-8)) calc(-1 * var(--space-2));
+}
+.deal-card button.card-task-status:first-child::after {
+  left: calc(-1 * var(--space-8));
+}
+.deal-card button.card-task-status:last-child::after {
+  right: calc(-1 * var(--space-8));
+}
+.deal-card .card-task-status.overdue {
+  background: var(--badge-late);
+}
+.deal-card .card-task-status.none {
+  background: var(--badge-none);
+  color: var(--badge-none-text);
+}
+.deal-card .card-data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  overflow: hidden;
+  gap: var(--space-8);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  min-height: 17px;
+}
+.deal-card .card-data-row > span:first-child,
+.deal-card .card-data-row > small:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deal-card .card-data-row > span:last-child,
+.deal-card .card-data-row > small:last-child,
+.deal-card .card-data-row > b:last-child {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.deal-card .card-client {
+  display: flex;
+  gap: var(--space-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+  align-items: flex-start;
+  white-space: normal;
+}
+.deal-card .card-client em {
+  font-style: normal;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.deal-card .card-owner-name {
+  color: var(--text);
+}
+.deal-card .card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--muted);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* строка с тегами: теги, «ещё N» и статус задачи — одна цепочка с переносом; статус прижат вправо
+   и стоит в строке с последними тегами, если хватает места, иначе — строкой ниже */
+.deal-card .card-data-row.card-tags-row {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-4);
+  white-space: normal;
+  overflow: visible;
+}
+.deal-card .card-data-row.card-tags-row > .card-task-counters {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+/* общее правило «последний элемент строки — вправо» не для тегов: без статуса последний тег остаётся на месте */
+.deal-card .card-data-row.card-tags-row > .card-tag:last-child,
+.deal-card .card-data-row.card-tags-row > .card-extra-tags:last-child {
+  margin-left: 0;
+}
+.deal-card .card-data-row:has(> .card-task-counters) {
+  overflow: visible; /* зона щелчка счётчика выходит за строку; теги в ней сжимаются сами (min-width: 0) */
+}
+.deal-card .card-task-counters {
+  display: flex;
+  gap: var(--space-4);
+  flex: 0 0 auto;
+}
+.deal-card .card-data-row > span.card-task-counters {
+  overflow: visible;
+}
+/* новые сообщения клиента: значок канала, число, «ждёт ответа 4 мин»; щелчок — окно чата */
+.deal-card .card-chat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 15px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--success-line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--success);
+  font: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.deal-card .card-chat .chat-brand {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+@media (hover: hover) {
+  .deal-card .card-chat:hover {
+    border-color: var(--success);
+  }
+}
+.deal-card .card-source {
+  max-width: 110px;
+}
+.deal-card .card-custom-field {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+.deal-card .card-custom-field small {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.deal-card .card-data-row > .card-custom-field:last-child {
+  flex: 1;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deal-card.is-dragging {
+  opacity: 0.4;
+  border-style: dashed;
+  box-shadow: none;
+}
+.column.is-drop-target {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent-line);
+}
+.column.is-drop-target .column-head {
+  background: var(--accent-soft);
+}
+.column.is-drop-target .column-empty {
+  color: var(--accent);
+}
+.deal-card .card-client-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  border-radius: var(--radius-round);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-style: normal;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.deal-card .card-client-label {
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: var(--lh);
+  font-weight: 400;
+}
+.deal-card .card-last-communication {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.deal-card .card-last-communication small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.deal-card .card-data-row > .card-last-communication:last-child {
+  flex: 1;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deal-card:hover {
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+.deal-card .card-data-row:first-child {
+  align-items: flex-start;
+  white-space: normal;
+}
+.deal-card .card-client-company {
+  color: var(--muted);
+}
+.deal-card .card-updated {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.deal-card .card-owner-name,
+.deal-card .card-source,
+.deal-card .card-custom-field,
+.deal-card .card-last-communication {
+  font-size: var(--fs-md);
+}
+.deal-card .card-amount {
+  font-size: var(--fs-md);
+  font-weight: 400;
+  color: var(--text);
+}
+.deal-card .card-client,
+.deal-card .card-updated {
+  font-size: var(--fs-md);
+  line-height: var(--lh);
+}
+.deal-card:active {
+  cursor: grabbing;
+}
+.column.is-drop-target .column-body {
+  background: var(--accent-soft);
+}
+.deal-card.is-selectable {
+  position: relative;
+  padding-left: var(--space-32);
+}
+.deal-card .card-check {
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.board .deal-card .card-title {
+  width: fit-content;
+  max-width: 100%;
+}
+.board
+  .deal-card
+  :is(
+    .card-client-label,
+    .card-updated,
+    .card-title,
+    .card-task-status,
+    .card-tag,
+    .card-extra-tags,
+    .card-owner-name,
+    .card-source,
+    .card-custom-field,
+    .card-last-communication,
+    .card-amount
+  ) {
+  cursor: pointer;
+}
+.board .deal-card .card-client {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.board .deal-card .card-client-label {
+  width: fit-content;
+  max-width: 100%;
+}
+.deal-card.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+.board .deal-card {
+  cursor: grab;
+}
+.deal-card .card-title,
+.card-title {
+  color: var(--accent);
+}
+.deal-card .card-title,
+.card-title {
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  margin: var(--space-2) 0 var(--space-4);
+}
+.deal-card .card-check input {
+  cursor: pointer;
+}
+.deal-card-ghost-wrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.deal-card-ghost {
+  transition:
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 160ms ease;
+  box-shadow: var(--shadow-md);
+  transform-origin: 50% 40%;
+}
+/* пока тянем карточку, приложение не ловит указатель: курсор «схвачено» везде берётся с body, наведение не мигает */
+body.board-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+body.board-dragging #root {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deal-card-ghost {
+    transition: none;
+  }
+}
+.board {
+  padding: 0 var(--space-16);
+}
+/* колонка доски 300 px (было 260): в строку карточки помещается больше тегов */
+.column {
+  flex: 0 0 300px;
+  min-width: 300px;
+}
+.column-head h3 {
+  color: var(--text);
+}
+.column-head h3 {
+  font-size: var(--fs-sm);
+  margin: 0 0 var(--space-2);
+}
+.column-head span {
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.column-head h3 {
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+}
+.deal-card-ghost.is-lifted {
+  transform: rotate(2.2deg) scale(1.03);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--line);
+  cursor: grabbing;
+}
+/* массовые действия: «палец» на всей карточке, «руки» нет, и пока кнопка нажата */
+.board .deal-card.is-selectable,
+.board .deal-card.is-selectable:active {
+  cursor: pointer;
+}
+.board .deal-card .card-title,
+.board .deal-card a,
+.board .deal-card button,
+.board .deal-card .card-check,
+.board .deal-card .card-check input,
+.board .quick-add {
+  cursor: pointer;
+}
+/* карточка (строка списка), из которой вернулись из сделки: мягкий голубой фон и плавно обратно */
+@keyframes deal-returned {
+  0%,
+  35% {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-line);
+  }
+  100% {
+    background-color: var(--surface);
+    border-color: var(--line);
+  }
+}
+.deal-card.is-returned,
+.deal-list-row.is-returned {
+  animation: deal-returned 1.4s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deal-card.is-returned,
+  .deal-list-row.is-returned {
+    animation-duration: 0.01s;
+  }
+}
+/* колонка «Входящие» на доске (main.jsx) — жила в стилях экрана «Входящие», который грузится отдельно */
+.inbox-column-head {
+  border-bottom-color: var(--line);
+}
+.inbox-board-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--space-4);
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-8) var(--space-8);
+  margin-bottom: var(--space-6);
+  color: var(--muted);
+}
+.inbox-board-card:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-md);
+}
+.inbox-board-card small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.inbox-board-card b {
+  font-size: var(--fs-ui);
+  color: var(--accent-hover);
+  font-weight: 700;
+  line-height: var(--lh);
+}
+.inbox-board-card span {
+  font-size: var(--fs-ui);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.inbox-board-card em {
+  font-size: var(--fs-sm);
+  font-style: normal;
+  color: var(--muted);
+}
+.inbox-board-empty {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  width: 100%;
+  padding: var(--space-16);
+}

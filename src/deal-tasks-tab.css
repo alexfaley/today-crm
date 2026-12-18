@@ -1,0 +1,109 @@
+/* вкладка «Задачи» в левой колонке сделки (DealTasksTab.jsx) */
+.deal-tasks-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-24) var(--space-24);
+}
+.deal-tab-add {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+.deal-tab-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.deal-tab-group h3 {
+  margin: 0 0 var(--space-6);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+.deal-tab-group.is-overdue h3 {
+  color: var(--danger);
+}
+.deal-tab-list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.deal-tab-list .open-task {
+  padding: var(--space-6) var(--space-8) var(--space-6) var(--space-12);
+}
+.deal-tab-done-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+.deal-tab-done-list {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.deal-tab-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8);
+  padding: var(--space-4) 0;
+}
+.deal-tab-done-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  align-self: center;
+  border: 1.5px solid var(--success);
+  border-radius: var(--radius-round);
+  color: var(--success);
+}
+.deal-tab-done-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  text-align: left;
+  cursor: pointer;
+}
+.deal-tab-done-text .rich-text,
+.deal-tab-done-text .rich-text > div {
+  display: inline;
+  color: inherit;
+}
+.deal-tab-done-result {
+  color: var(--text);
+}
+.deal-tab-meta {
+  margin: var(--space-8) 0 0;
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+}
+/* в узкой колонке текст задачи переносится, а не обрезается */
+.deal-tab-list .open-task-text {
+  white-space: normal;
+  line-height: var(--lh);
+}
+.deal-tab-list .open-task-line {
+  align-items: flex-start;
+}

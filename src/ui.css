@@ -1,0 +1,322 @@
+/* Элементы интерфейса today CRM: кнопки и поля ввода. Один вид на всю CRM — компоненты задают только раскладку
+   (ширину, отступы, порядок), но не цвет, рамку, высоту и шрифт. Слой ui ниже стилей компонентов, выше базовых. */
+@layer base, ui;
+
+@layer ui {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    height: var(--control-h);
+    padding: 0 var(--space-16);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: 700 var(--fs-ui)/1 var(--font);
+    white-space: nowrap;
+    box-shadow: var(--bevel-out);
+    cursor: pointer;
+  }
+  .btn:focus-visible {
+    outline: none;
+    border-color: var(--accent-line);
+    box-shadow: var(--focus-ring);
+  }
+  .btn:disabled {
+    border-color: var(--line);
+    background: var(--bg-soft);
+    color: var(--muted);
+    opacity: 1;
+    cursor: not-allowed;
+  }
+
+  /* главная: одна сплошная кнопка на экране */
+  .btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--text-inverse);
+  }
+  .btn-primary:disabled {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--muted);
+  }
+  /* «Выполнить» и другие частые действия — светлые */
+  .btn-success {
+    border-color: var(--success-line);
+    background: var(--success-soft);
+    color: var(--success-hover);
+  }
+  .btn-danger {
+    border-color: var(--danger-line);
+    color: var(--danger);
+  }
+  /* ссылка-кнопка: «ещё», «Сбросить», «Добавить поле» */
+  .btn-ghost {
+    height: auto;
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    color: var(--accent);
+    font-weight: 400;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+  /* квадратная кнопка со значком */
+  .btn-icon {
+    width: var(--control-h);
+    padding: 0;
+    color: var(--muted);
+  }
+  .btn-sm {
+    --control-h: var(--control-h-sm);
+    padding: 0 var(--space-8);
+    font-size: var(--fs-md);
+  }
+  /* маленький значок в строке списка — без рамки, подсвечивается при наведении */
+  .btn-icon.btn-sm {
+    padding: 0;
+    border-color: transparent;
+    background: none;
+  }
+
+  @media (hover: hover) {
+    .btn:not(:disabled):hover {
+      border-color: var(--accent-line);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .btn-primary:not(:disabled):hover {
+      border-color: var(--accent-hover);
+      background: var(--accent-hover);
+      color: var(--text-inverse);
+    }
+    .btn-success:not(:disabled):hover {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success-hover);
+    }
+    .btn-danger:not(:disabled):hover {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-ghost:not(:disabled):hover {
+      border-color: transparent;
+      background: none;
+      color: var(--accent-hover);
+      text-decoration-style: solid;
+    }
+  }
+
+  /* значение в кнопке-фильтре («Воронка все») и счётчик («Без задач 95») */
+  .btn-value {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--accent);
+  }
+  .btn-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  .btn-primary .btn-value {
+    color: inherit;
+  }
+  .btn-primary .btn-count {
+    background: var(--inverse-soft);
+    color: var(--text-inverse);
+  }
+
+  /* группа сегментов: «7 дней | 30 дней | …» — та же высота, общие рамки */
+  .btn-group {
+    display: inline-flex;
+  }
+  .btn-group > .btn {
+    border-radius: 0;
+  }
+  .btn-group > .btn + .btn {
+    margin-left: -1px;
+  }
+  .btn-group > .btn:first-child {
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .btn-group > .btn:last-child {
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  /* поле даты кнопкой — последний сегмент группы (DateField look="button") */
+  .btn-group > .date-field > .btn {
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .btn-group > .btn + .date-field > .btn {
+    margin-left: -1px;
+  }
+  .btn-group > .date-field > .btn.active,
+  .btn-group > .btn.active {
+    position: relative;
+    z-index: 1;
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* поле ввода, список, многострочное поле */
+  .field {
+    height: var(--control-h);
+    padding: 0 var(--space-8);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: var(--fs-ui) / var(--lh) var(--font);
+    box-shadow: var(--bevel-in);
+  }
+  button.field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+  button.field[aria-expanded='true'] {
+    border-color: var(--accent-line);
+  }
+  textarea.field {
+    height: auto;
+    padding: var(--space-8);
+  }
+  .field::placeholder {
+    color: var(--muted);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--accent-line);
+    box-shadow: var(--focus-ring);
+  }
+
+  /* флажок: один вид на всю CRM, 18 × 18. Размер и вид задаёт только
+     этот класс; браузерный флажок Safari со своим скруглением не используется */
+  .check {
+    flex: none;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .check:checked,
+  .check:indeterminate {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .check:checked::after {
+    content: '';
+    width: 10px;
+    height: 5px;
+    border: solid var(--text-inverse);
+    border-width: 0 0 2px 2px;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+  .check:indeterminate:not(:checked)::after {
+    content: '';
+    width: 10px;
+    height: 2px;
+    background: var(--text-inverse);
+  }
+  .check:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  .check:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+  @media (hover: hover) {
+    .check:enabled:hover {
+      border-color: var(--accent-line);
+    }
+    .check:enabled:checked:hover,
+    .check:enabled:indeterminate:hover {
+      border-color: var(--accent);
+    }
+  }
+
+  /* выпадающее меню (п. 4 замечаний): «…» карточки и фильтр истории — одно меню.
+     Белая панель с рамкой и тенью, отступ 4 px, строки 32 px, текст 13 px, выбранный пункт — акцентом
+     и галочкой справа, опасное действие — красным за чертой */
+  .menu-panel {
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+  .menu-panel > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    width: 100%;
+    height: 32px;
+    padding: 0 var(--space-8);
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text);
+    font-size: var(--fs-md);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .menu-panel > button:disabled {
+    color: var(--muted);
+    cursor: default;
+  }
+  .menu-panel > button.selected {
+    color: var(--accent);
+  }
+  .menu-panel > button.menu-danger {
+    color: var(--danger);
+  }
+  .menu-panel > .menu-sep {
+    height: 1px;
+    margin: var(--space-4) calc(var(--space-4) * -1);
+    background: var(--line);
+  }
+  @media (hover: hover) {
+    .menu-panel > button:not(:disabled):hover {
+      background: var(--accent-soft);
+    }
+    .menu-panel > button.menu-danger:not(:disabled):hover {
+      background: var(--danger-soft);
+    }
+  }
+
+  /* кнопка, открывающая меню выбора: рамка, текущий выбор и стрелка («Все события ▾») */
+  .btn-menu {
+    gap: var(--space-4);
+    padding-right: var(--space-6);
+  }
+  .btn-menu svg {
+    color: var(--muted);
+  }
+}

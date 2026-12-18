@@ -1,0 +1,168 @@
+# today CRM: проверки на каждый коммит. Выпуск на сервер (deploy/release.sh) идёт только с зелёным CI.
+# Экономия минут GitHub:
+# - новый коммит отменяет ещё идущий прогон прежнего;
+# - если с последнего зелёного прогона менялась только документация (docs/, *.md), тесты, e2e и образ не гоняем
+#   (прогон при этом есть и зелёный: сторож выкладки требует прогон по коммиту, paths-ignore дал бы «прогонов нет»);
+# - e2e в двух браузерах и тесты скорости (npm run test:speed) — только в каждом десятом прогоне и по кнопке
+#   (workflow_dispatch); перед каждым выпуском полный прогон делает машина разработчика (deploy/release.sh).
+# - всё, кроме e2e, — одной задачей, юнит-тесты в два потока: 8 оплачиваемых минут обычного прогона → около 4–5.
+#   Минуты сверх бесплатных 2 000 оплачиваются.
+name: CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  # одна задача на всё, кроме e2e: GitHub округляет каждую задачу до минуты вверх, три задачи стоили 8 минут
+  # при 5 минутах работы.
+  # Что поменялось с последнего зелёного прогона: только документация — тесты и образ пропускаем
+  test:
+    name: Тесты, сборка и образ
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+      # полный прогон (e2e и тесты скорости): каждый десятый прогон и по кнопке. В выражениях GitHub нет остатка от
+      # деления, поэтому считаем в шаге
+      full: ${{ steps.full.outputs.full }}
+    steps:
+      - id: full
+        name: Полный ли прогон
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || [ $((GITHUB_RUN_NUMBER % 10)) -eq 0 ]; then
+            echo "full=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "full=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Код репозитория с историей
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        name: Сравнить с последним зелёным коммитом
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LAST=$(gh run list -R "$GITHUB_REPOSITORY" --workflow CI --branch main --status success -L 1 --json headSha -q '.[0].headSha' || true)
+          if [ "${{ github.event_name }}" = push ] && [ -n "$LAST" ] && git cat-file -e "$LAST^{commit}" 2>/dev/null; then
+            FILES=$(git diff --name-only "$LAST" "$GITHUB_SHA")
+            echo "С зелёного ${LAST:0:7} поменялось:"; echo "$FILES"
+            if [ -n "$FILES" ] && ! grep -vqE '^docs/|\.md$' <<<"$FILES"; then
+              echo "code=false" >> "$GITHUB_OUTPUT"; echo "Только документация — тесты, e2e и образ пропускаем"; exit 0
+            fi
+          fi
+          echo "code=true" >> "$GITHUB_OUTPUT"
+      - name: Node.js 24 с кэшем npm
+        if: steps.diff.outputs.code == 'true'
+        uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version: '24'
+      - name: Установить зависимости
+        if: steps.diff.outputs.code == 'true'
+        run: npm ci
+      - name: Формат
+        if: steps.diff.outputs.code == 'true'
+        run: npm run format:check
+      - name: Линтер
+        if: steps.diff.outputs.code == 'true'
+        run: npm run lint
+      # два потока: без числа Node берёт ядер на одно меньше — на машине GitHub (2 ядра) один поток, 226 с
+      - name: Юнит-тесты
+        if: steps.diff.outputs.code == 'true'
+        run: node --test --test-concurrency=2 tests/*.test.js
+      - name: Загрузчики данных (tools/import)
+        if: steps.diff.outputs.code == 'true'
+        run: npm run test:import
+      # тесты скорости (время ответов, очереди тяжёлых запросов) зависят от нагрузки машины: каждый десятый прогон и по кнопке
+      - name: Тесты скорости
+        if: steps.diff.outputs.code == 'true' && steps.full.outputs.full == 'true'
+        run: npm run test:speed
+      - name: Сборка интерфейса
+        if: steps.diff.outputs.code == 'true'
+        run: npm run build
+      # рабочий образ собирается и отвечает (модуль, не попавший в образ, нашли только вручную)
+      - name: Собрать образ
+        if: steps.diff.outputs.code == 'true'
+        run: docker build -q -t today-crm:ci .
+      - name: Запустить контейнер
+        if: steps.diff.outputs.code == 'true'
+        run: docker run -d --name today-crm -p 127.0.0.1:3001:3001 today-crm:ci
+      - name: CRM отвечает
+        if: steps.diff.outputs.code == 'true'
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3001/api/status; then exit 0; fi
+            sleep 2
+          done
+          docker logs today-crm
+          exit 1
+
+  # автотесты интерфейса в Chromium и WebKit (движок Safari): каждый десятый прогон и по кнопке;
+  # у каждого браузера свой сервер со свежей демо-базой
+  e2e:
+    name: Автотесты интерфейса (${{ matrix.browser }} ${{ matrix.shard }}/${{ matrix.of }})
+    needs: test
+    if: needs.test.outputs.code == 'true' && needs.test.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    # каждый браузер — своей задачей параллельно, по два потока (playwright.config.js). Оба браузера одной задачей
+    # в один поток шли 28–30 мин при пределе 30. WebKit на Linux в 2–2,5 раза медленнее Chromium:
+    # 304 теста шли дольше 20 мин (Chromium — 9 мин). WebKit идёт тремя частями
+    # параллельно (--shard): Playwright делит по файлам, и из двух частей первая брала 62 % времени (около 16 мин
+    # на медленной машине), из трёх самая долгая — 41 % (около 11 мин). Каждая часть стоит минуту подготовки
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: chromium, shard: 1, of: 1 }
+          - { browser: webkit, shard: 1, of: 3 }
+          - { browser: webkit, shard: 2, of: 3 }
+          - { browser: webkit, shard: 3, of: 3 }
+    env:
+      E2E_BROWSER: ${{ matrix.browser }}
+    steps:
+      - name: Код репозитория
+        uses: actions/checkout@v4
+      - name: Node.js 24 с кэшем npm
+        uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version: '24'
+      - name: Установить зависимости
+        run: npm ci
+      - name: Сборка интерфейса
+        run: npm run build
+      - name: Браузеры Playwright
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Прогон e2e
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/${{ matrix.of }}
+      # снимки экранов, записанные CI (новые эталоны и расхождения), — чтобы положить их в репозиторий
+      - name: Сохранить снимки экранов
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-snapshots-${{ matrix.browser }}-${{ matrix.shard }}
+          path: e2e/visual.spec.js-snapshots/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Сохранить отчёт Playwright
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.browser }}-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

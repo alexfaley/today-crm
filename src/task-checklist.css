@@ -1,0 +1,125 @@
+/* Чек-лист в окне задачи. Сетка: квадраты, «+» и значок заголовка — на левом
+   краю содержимого окна; текст пунктов и «пункт» — с одной линии; «3/5», полоска и значки-крестики — по правому
+   краю «Выполнить». Флажок дизайн-системы пока здесь: общий компонент .check для всей CRM — отдельная задача. */
+.task-checklist {
+  margin: 0 0 var(--space-20);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-12);
+}
+.task-checklist-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.task-checklist-head .task-checklist-count {
+  margin-left: auto;
+  color: var(--text);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: var(--fs-ui);
+}
+.task-checklist-bar {
+  height: 2px;
+  background: var(--line);
+  margin: 0 0 var(--space-8);
+}
+.task-checklist-bar i {
+  display: block;
+  height: 100%;
+  background: var(--success);
+}
+.task-checklist-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-h-sm);
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+.task-checklist-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.task-checklist-row.done .task-checklist-text {
+  color: var(--muted);
+}
+.task-checklist-who {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+/* значок «×» стоит правым краем по краю окна: кнопка шире значка, лишнее уходит в отрицательное поле */
+.task-checklist-x {
+  flex: none;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  margin-right: calc((var(--icon-sm) - var(--control-h-sm)) / 2);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  visibility: hidden;
+}
+.task-checklist-row:hover .task-checklist-x,
+.task-checklist-x:focus-visible {
+  visibility: visible;
+}
+@media (hover: none) {
+  .task-checklist-x {
+    visibility: visible;
+  }
+  /* долгое нажатие открывает правку пункта: iPhone не выделяет текст и не показывает своё меню */
+  .task-checklist-text {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+.task-checklist-plus {
+  flex: none;
+  width: 18px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.task-checklist-addlink {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+.task-checklist .task-checklist-row input.field {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h-sm);
+}
+.task-checklist-error {
+  margin: var(--space-4) 0 0;
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+/* предупреждение над полем результата: «Не отмечено 2 пункта из 5» */
+.task-checklist-warn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--warning-strong);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-line);
+  padding: var(--space-6) var(--space-12);
+  font-size: var(--fs-ui);
+  margin: 0 0 var(--space-12);
+}

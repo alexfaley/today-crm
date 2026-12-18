@@ -1,0 +1,116 @@
+/* «Отменить» после действия: тёмная строка в левом нижнем углу с отступом от края; место
+   слева и ширину в карточке сделки задаёт UndoToast.jsx по боковому меню и левой колонке */
+.undo-toast {
+  position: fixed;
+  left: var(--space-24);
+  bottom: var(--space-32);
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  max-width: min(560px, calc(100vw - 2 * var(--space-16)));
+  box-sizing: border-box;
+  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16);
+  overflow: hidden;
+  border: 1px solid var(--dark-line);
+  border-radius: var(--radius);
+  background: var(--dark-hero);
+  color: var(--text-inverse);
+  font-size: var(--fs-ui);
+  box-shadow: var(--shadow-md);
+  animation: undo-toast-in 0.18s ease-out;
+}
+.undo-toast-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.undo-toast-action {
+  flex: none;
+  border: 0;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--accent-line);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.undo-toast-action:disabled {
+  cursor: progress;
+}
+.undo-toast-action:focus-visible,
+.undo-toast-close:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 1px;
+}
+.undo-toast-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--dark-muted);
+  cursor: pointer;
+}
+/* оставшееся время — тонкая полоса по нижнему краю; наведение её останавливает */
+.undo-toast-time {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent-line);
+  transform-origin: left;
+  animation: undo-toast-time linear forwards;
+}
+.undo-toast.paused .undo-toast-time {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .undo-toast-action:hover {
+    background: var(--inverse-soft);
+  }
+  .undo-toast-close:hover {
+    color: var(--text-inverse);
+  }
+}
+.undo-toast.is-fitted {
+  max-width: none;
+}
+.undo-toast.is-fitted .undo-toast-text {
+  flex: 1;
+  white-space: normal; /* в узкой колонке текст переносится, а не обрезается */
+  line-height: var(--lh);
+}
+@media (max-width: 640px) {
+  .undo-toast {
+    left: var(--space-16);
+    right: var(--space-16);
+    bottom: calc(var(--space-16) + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .undo-toast {
+    animation: none;
+  }
+  .undo-toast-time {
+    display: none;
+  }
+}
+@keyframes undo-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes undo-toast-time {
+  to {
+    transform: scaleX(0);
+  }
+}

@@ -1,0 +1,130 @@
+.rich-toolbar-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-6);
+  flex: 0 0 auto;
+}
+/* рамку поля рисует обёртка: текст, пункты чек-листа и нижняя строка с кнопкой — в одной рамке, при фокусе
+   подсвечивается вся */
+.rich-editable-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.rich-editable-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.rich-editable-wrap:has(.rich-editable.is-missing.is-empty) {
+  border-color: var(--danger-line);
+}
+/* перетаскивание файла в поле: рамка и надпись поверх поля, пока файл над ним */
+.rich-editable-wrap.is-dropping::after {
+  content: attr(data-drop-hint);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-ui);
+  pointer-events: none;
+}
+/* поле и текст с разметкой (RichText) — нужны и «Быстрому окну», где стилей страницы сделки нет */
+.rich-editable ul,
+.rich-text ul {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-20);
+}
+.rich-input {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.rich-editable {
+  min-height: 44px;
+  max-height: 45vh;
+  overflow: auto;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.rich-text {
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+.rich-editable.is-empty {
+  position: relative;
+}
+.rich-editable.is-empty::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-12);
+  right: var(--space-12);
+  color: var(--muted);
+  pointer-events: none;
+}
+.rich-text div {
+  min-height: 1em;
+}
+/* панель кнопок под полем (было в стилях составителя сделки) */
+.rich-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.rich-toolbar.has-lead {
+  align-items: center;
+}
+.rich-toolbar .important-toggle {
+  margin-left: var(--space-6);
+}
+.rich-toolbar.has-lead .rich-toolbar-buttons .important-toggle {
+  margin-left: 0;
+}
+.rich-toolbar.has-lead {
+  gap: var(--space-6) var(--space-8);
+}
+/* текст поля и значок-вложение: своя область, пункты чек-листа стоят под ней в той же рамке */
+.rich-editable-part {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+/* значок в правом нижнем углу текста: 8 px от края рамки (1 px — сама рамка у обёртки) */
+.rich-input-addon {
+  position: absolute;
+  right: calc(var(--space-8) - 1px);
+  bottom: calc(var(--space-8) - 1px);
+  display: flex;
+}
+.rich-editable.has-addon {
+  padding-right: var(--space-48);
+}
+/* нижняя строка в рамке (footer): справа, отступ --space-8 от рамки справа и снизу */
+.rich-input-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding: 0 var(--space-8) var(--space-8);
+}
+.rich-input-foot .btn-primary {
+  min-width: 120px;
+}

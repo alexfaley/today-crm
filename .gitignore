@@ -1,0 +1,101 @@
+# Белый список: в git идёт только код и документация форка.
+# Базы, вложения, бэкапы, .env и выгрузки остаются на машине разработчика.
+*
+!*/
+!.gitignore
+!.gitleaks.toml
+!.github/allowed_signers
+!.dockerignore
+!.env.example
+!.prettierrc.json
+!.prettierignore
+!*.js
+!*.jsx
+!*.mjs
+!*.css
+!*.html
+!*.md
+!*.yml
+!*.yaml
+!*.py
+!*.sh
+!package.json
+!package-lock.json
+!Dockerfile
+!LICENSE
+!NOTICE
+# fail2ban для установщиков CRM (docs/admin/fail2ban.md)
+!contrib/fail2ban/*/*.conf
+!deploy/cloud/nginx.conf
+!deploy/cloud/provision.service
+!deploy/cloud/today-crm-disks.service
+!deploy/cloud/docker-needs-disks.conf
+!connectors/telegram/vpn/*.json
+!deploy/cloud/Caddyfile
+!src/assets/*
+!src/assets/fonts/*
+!src/assets/donate/
+!src/assets/donate/*.png
+!src/assets/donate/*.webp
+!docs/*.png
+# картинки скинов: логотипы PNG, подложки JPEG
+!public/skins/*/*.png
+!public/skins/*/*.jpg
+!src/skins/*.json
+# медиа публичного демо (scripts/make-demo-media.mjs, меньше 1 МБ): записи звонков и фото переписки
+!deploy/demo/recordings/*.wav
+!deploy/demo/files/*.png
+!tests/own-buttons.json
+!tests/access-declarations.json
+!tests/mcp-tools.json
+!tests/import-sheet-golden.json
+# вымышленная ОМА для тестов переезда (tests/fixtures/amo/fake-amo.mjs)
+!tests/fixtures/amo/*.json
+# вымышленная выгрузка сделок ОМА в CSV для переезда из файла (tests/migration-amo-csv.test.js)
+!tests/fixtures/amo-csv/*.csv
+!tests/import-fixtures/*
+!e2e/visual.spec.js-snapshots/*.png
+# примеры настроек загрузчиков (tools/import/README.md)
+!tools/import/examples/*.json
+
+# настольное приложение (desktop/) и наборы для агентов
+!desktop/**/*.json
+!desktop/**/*.png
+!desktop/**/*.icns
+!desktop/**/*.ico
+!desktop/**/*.svg
+!integrations/**/*.json
+!integrations/**/*.toml
+
+# Закрыто даже при совпадении с белым списком
+.env
+.env.*
+!.env.example
+*secret*
+*token*
+node_modules/
+dist/
+data/
+backups/
+uploads/
+tmp/
+.npm-cache/
+test-results/
+playwright-report/
+.explore.mjs
+.steps.js
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Стили проходят всегда, с любыми именами
+!*.css
+!*.scss
+
+
+# черновики и журналы навыков superpowers (макеты, отчёты исполнителей)
+/.superpowers/
+
+# рабочие копии веток (git worktree): на сервер не идут, выпуск собирается из коммита
+/.worktrees/

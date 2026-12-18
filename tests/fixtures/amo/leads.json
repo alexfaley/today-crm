@@ -1,0 +1,164 @@
+[
+ {
+  "id": 101,
+  "name": "Сделка 101",
+  "price": 101000,
+  "pipeline_id": 1,
+  "status_id": 1001,
+  "responsible_user_id": 3,
+  "created_at": 1760000101,
+  "updated_at": 1760100101,
+  "closed_at": 1760200000,
+  "_embedded": {
+   "contacts": [
+    {
+     "id": 11,
+     "is_main": true
+    },
+    {
+     "id": 13,
+     "is_main": false
+    }
+   ],
+   "companies": [
+    {
+     "id": 21
+    }
+   ]
+  },
+  "custom_fields_values": [
+   {
+    "field_id": 501,
+    "field_name": "Источник",
+    "values": [
+     {
+      "value": "Сайт"
+     }
+    ]
+   },
+   {
+    "field_id": 502,
+    "field_name": "Бюджет",
+    "values": [
+     {
+      "value": 150000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 102,
+  "name": "Сделка 102",
+  "price": 102000,
+  "pipeline_id": 1,
+  "status_id": 1002,
+  "responsible_user_id": 1,
+  "created_at": 1760000102,
+  "updated_at": 1760100102,
+  "closed_at": 1760200000,
+  "_embedded": {
+   "contacts": [
+    {
+     "id": 12,
+     "is_main": true
+    },
+    {
+     "id": 13,
+     "is_main": false
+    }
+   ],
+   "companies": []
+  }
+ },
+ {
+  "id": 103,
+  "name": "Сделка 103",
+  "price": 103000,
+  "pipeline_id": 1,
+  "status_id": 142,
+  "responsible_user_id": 2,
+  "created_at": 1760000103,
+  "updated_at": 1760100103,
+  "closed_at": 1760200000,
+  "_embedded": {
+   "contacts": [
+    {
+     "id": 11,
+     "is_main": true
+    }
+   ],
+   "companies": []
+  }
+ },
+ {
+  "id": 104,
+  "name": "Сделка 104",
+  "price": 104000,
+  "pipeline_id": 1,
+  "status_id": 143,
+  "responsible_user_id": 3,
+  "created_at": 1760000104,
+  "updated_at": 1760100104,
+  "closed_at": 1760200000,
+  "_embedded": {
+   "contacts": [],
+   "companies": []
+  }
+ },
+ {
+  "id": 201,
+  "name": "Сделка 201",
+  "price": 201000,
+  "pipeline_id": 2,
+  "status_id": 2001,
+  "responsible_user_id": 1,
+  "created_at": 1760000201,
+  "updated_at": 1760100201,
+  "closed_at": 1760200000,
+  "_embedded": {
+   "contacts": [
+    {
+     "id": 13,
+     "is_main": true
+    },
+    {
+     "id": 14,
+     "is_main": false
+    }
+   ],
+   "companies": []
+  },
+  "custom_fields_values": [
+   {
+    "field_id": 501,
+    "field_name": "Источник",
+    "values": [
+     {
+      "value": "Партнёр"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 202,
+  "name": "Сделка 202",
+  "price": 202000,
+  "pipeline_id": 2,
+  "status_id": 2002,
+  "responsible_user_id": 2,
+  "created_at": 1760000202,
+  "updated_at": 1760100202,
+  "closed_at": 1760200000,
+  "_embedded": {
+   "contacts": [
+    {
+     "id": 15,
+     "is_main": true
+    }
+   ],
+   "companies": []
+  }
+ }
+]

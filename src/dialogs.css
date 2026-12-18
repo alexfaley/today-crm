@@ -1,0 +1,561 @@
+/* today CRM: раздел «Диалоги» (src/DialogsPage.jsx) — список разговоров, чат и карточка клиента в три колонки */
+.dialogs-page {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr) minmax(240px, 300px);
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-ui);
+  overflow: hidden;
+}
+.dialogs-list,
+.dialogs-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+.dialogs-list {
+  border-right: 1px solid var(--line);
+}
+.dialogs-card {
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-left: 1px solid var(--line);
+}
+.dialogs-card h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}
+.dialogs-filters {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.dialog-accounts,
+.dialog-account-track {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.dialog-account-track {
+  flex: 1;
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.dialog-account,
+.dialog-scroll {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  display: grid;
+  place-items: center;
+}
+.dialog-account {
+  flex: 0 0 62px;
+  min-width: 0;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-2);
+  scroll-snap-align: start;
+  border-radius: var(--radius);
+}
+.dialog-accounts > .dialog-account {
+  flex-basis: 50px;
+}
+.dialog-scroll {
+  flex: 0 0 var(--space-24);
+  min-height: var(--space-48);
+}
+.dialog-scroll:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.dialog-account:hover,
+.dialog-scroll:enabled:hover {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+.dialog-account:focus-visible,
+.dialog-scroll:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: -2px;
+}
+.dialog-account-name {
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+}
+.dialog-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--space-40);
+  height: var(--space-40);
+  border-radius: var(--radius-round);
+  color: var(--text);
+  background: var(--bg-soft);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.dialog-account-track .dialog-avatar,
+.dialog-identity .dialog-avatar {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+.dialog-account-track {
+  container-type: inline-size;
+}
+.dialog-scroll + .dialog-account-track .dialog-account {
+  flex-basis: calc(100% / 3);
+}
+@container (max-width: 173px) {
+  .dialog-scroll + .dialog-account-track .dialog-account {
+    flex-basis: 50%;
+  }
+}
+@container (min-width: 240px) {
+  .dialog-scroll + .dialog-account-track .dialog-account {
+    flex-basis: 25%;
+  }
+}
+.dialog-account[aria-pressed='true'] {
+  color: var(--text);
+  font-weight: 700;
+}
+.dialog-account[aria-pressed='true'] .dialog-avatar {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--accent-hover);
+}
+.dialog-accounts > .dialog-account[aria-pressed='true'] .dialog-avatar {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+.dialog-avatar[data-status]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-round);
+  border: 2px solid var(--surface);
+  background: var(--muted);
+}
+.dialog-avatar[data-status='online']::after {
+  background: var(--brand);
+}
+.dialog-avatar[data-status='reauth']::after {
+  background: var(--warning);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-account-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.dialogs-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dialogs-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-12);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dialogs-row:hover,
+.dialogs-row:focus-visible {
+  background: var(--bg-soft);
+}
+.dialogs-row.is-open {
+  background: var(--accent-soft);
+}
+.dialogs-row-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.dialogs-row-head b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dialogs-row-head time,
+.dialogs-row-meta {
+  flex: none;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.dialogs-row-text {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dialogs-row-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dialogs-badge {
+  flex: none;
+  min-width: var(--space-16);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+.dialogs-more {
+  margin: var(--space-12);
+}
+.dialogs-note {
+  margin: 0;
+  padding: var(--space-16);
+  color: var(--muted);
+}
+.dialogs-chat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+/* окно чата здесь не плавает: занимает колонку целиком (src/chat.css — вид плавающего окна) */
+.dialogs-chat .chatw.is-embedded {
+  position: static;
+  width: auto;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.dialogs-page.is-wide {
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+}
+.dialogs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.dialogs-actions .btn {
+  flex: 1 0 auto;
+  text-decoration: none;
+}
+.dialogs-lead {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dialogs-lead-head,
+.dialogs-lead-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-20);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.dialogs-lead-head {
+  border-bottom: 1px solid var(--line);
+}
+.dialogs-lead-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+}
+.dialogs-lead-head > div:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.dialogs-lead-head a {
+  margin-left: var(--space-8);
+}
+.dialogs-lead-footer {
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+.dialogs-lead-footer .btn {
+  flex: none;
+}
+.dialogs-lead .comms-window {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  border: 0;
+}
+.dialogs-lead .comms-window-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  padding: var(--space-16) var(--space-24);
+  gap: var(--space-6);
+  overflow-anchor: none;
+}
+.dialogs-chat .comms-bubble {
+  flex: none;
+  font-size: var(--fs-lg);
+  padding: var(--space-8) var(--space-12);
+  max-width: min(82%, 76ch);
+}
+.dialogs-chat .comms-meta,
+.dialogs-lead .comms-day {
+  font-size: var(--fs-sm);
+}
+.dialogs-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4) var(--space-12);
+  margin: 0;
+}
+.dialogs-fields dt {
+  color: var(--muted);
+}
+.dialogs-fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dialogs-field,
+.dialogs-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.dialogs-field {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.dialogs-note-form .btn,
+.dialogs-open {
+  align-self: flex-start;
+}
+.dialogs-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dialogs-notes li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.dialogs-notes small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+@media (max-width: 1100px) {
+  .dialogs-page,
+  .dialogs-page.is-wide {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  }
+  .dialogs-card {
+    display: none;
+  }
+}
+.dialogs-sale,
+.dialogs-tags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.dialogs-sale > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.dialogs-sale small,
+.dialogs-filters small,
+.dialogs-tags > span {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.dialogs-tags .deal-tag-name {
+  overflow-wrap: anywhere;
+}
+.dialogs-back.btn {
+  display: none;
+}
+@media (max-width: 760px) {
+  .dialogs-lead-head,
+  .dialogs-lead-footer,
+  .dialogs-lead .comms-window-body {
+    padding: var(--space-12);
+  }
+  .dialogs-lead-footer {
+    flex-wrap: wrap;
+  }
+  .dialogs-chat .comms-bubble {
+    max-width: 92%;
+  }
+  .dialogs-page,
+  .dialogs-page.is-wide {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .dialogs-page.has-dialog .dialogs-list,
+  .dialogs-page:not(.has-dialog) .dialogs-chat {
+    display: none;
+  }
+  .dialogs-back.btn {
+    display: flex;
+    flex: none;
+  }
+  .dialogs-chat .chatw.is-embedded {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+}
+
+.dialogs-row-meta i {
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--space-8);
+  height: var(--space-8);
+  margin-right: var(--space-6);
+  border-radius: var(--radius-round);
+  background: var(--accent);
+}
+.dialogs-row-meta b {
+  color: var(--text);
+  font-weight: 400;
+}
+.dialog-identity {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  min-width: 0;
+  max-width: 50%;
+  color: var(--text);
+  font-size: var(--fs-ui);
+  overflow-wrap: anywhere;
+}
+.dialog-identity .dialog-avatar {
+  flex: none;
+  width: var(--control-h);
+  height: var(--control-h);
+  font-size: var(--fs-ui);
+}
+.dialog-identity small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.dialogs-chat .comms-bubble.is-out {
+  box-shadow: inset -3px 0 var(--dialog-account, var(--accent));
+}
+@media (max-width: 760px) {
+  .dialogs-lead-head {
+    flex-wrap: wrap;
+  }
+  .dialogs-lead-head > div:first-of-type {
+    flex-basis: 112px;
+  }
+  .dialog-identity {
+    font-size: var(--fs-sm);
+  }
+  .dialog-identity .dialog-avatar {
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
+  }
+}
+
+.dialog-reply {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-8) var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.dialog-reply textarea {
+  width: 100%;
+  field-sizing: content;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--page-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-lg);
+  line-height: var(--lh);
+  padding: var(--space-8) var(--space-12);
+  resize: vertical;
+  min-height: var(--control-h);
+  max-height: 25vh;
+}
+.dialog-reply textarea:focus {
+  border-color: var(--accent);
+}
+.dialog-reply .btn {
+  height: var(--control-h);
+  align-self: end;
+  gap: var(--space-6);
+}
+.dialog-reply strong,
+.dialog-reply [role='alert'] {
+  grid-column: 1/-1;
+  font-size: var(--fs-sm);
+  color: var(--warning-strong);
+}
+.dialog-reply [role='alert'] {
+  color: var(--danger);
+}
+.dialogs-lead-head {
+  flex-wrap: wrap;
+}
+.dialogs-lead-head .btn {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .dialog-reply {
+    padding: var(--space-8);
+    gap: var(--space-8);
+  }
+  .dialog-reply .btn span {
+    display: none;
+  }
+}

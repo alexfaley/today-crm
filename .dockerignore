@@ -1,0 +1,19 @@
+# В контекст сборки образа не попадают: служебное, данные, тесты и их артефакты.
+.git/
+.env*
+node_modules/
+connectors/*/node_modules/
+dist/
+data/
+uploads/
+*.db
+*.db-shm
+*.db-wal
+*.log
+docs/
+tests/
+e2e/
+playwright.config.js
+playwright-report/
+test-results/
+scripts/e2e-*.mjs

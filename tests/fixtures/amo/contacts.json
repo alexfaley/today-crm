@@ -1,0 +1,159 @@
+[
+ {
+  "id": 11,
+  "name": "Иван Петров",
+  "responsible_user_id": 1,
+  "created_at": 1750000011,
+  "custom_fields_values": [
+   {
+    "field_code": "PHONE",
+    "field_name": "Телефон",
+    "values": [
+     {
+      "value": "+7 (999) 111-22-33",
+      "enum_code": "WORK"
+     }
+    ],
+    "field_id": 511
+   },
+   {
+    "field_code": "EMAIL",
+    "field_name": "Email",
+    "values": [
+     {
+      "value": "ivan@example.test",
+      "enum_code": "WORK"
+     }
+    ],
+    "field_id": 512
+   }
+  ],
+  "_embedded": {
+   "companies": []
+  }
+ },
+ {
+  "id": 12,
+  "name": "Иван Петров",
+  "responsible_user_id": 1,
+  "created_at": 1750000012,
+  "custom_fields_values": [
+   {
+    "field_code": "PHONE",
+    "field_name": "Телефон",
+    "values": [
+     {
+      "value": "89991112233",
+      "enum_code": "WORK"
+     }
+    ],
+    "field_id": 511
+   },
+   {
+    "field_code": "EMAIL",
+    "field_name": "Email",
+    "values": [
+     {
+      "value": "petrov@example.test",
+      "enum_code": "WORK"
+     }
+    ],
+    "field_id": 512
+   }
+  ],
+  "_embedded": {
+   "companies": []
+  }
+ },
+ {
+  "id": 13,
+  "name": "Без контактов",
+  "responsible_user_id": 1,
+  "created_at": 1750000013,
+  "custom_fields_values": null,
+  "_embedded": {
+   "companies": []
+  }
+ },
+ {
+  "id": 14,
+  "name": "Мария Лукина",
+  "responsible_user_id": 1,
+  "created_at": 1750000014,
+  "custom_fields_values": [
+   {
+    "field_code": "PHONE",
+    "field_name": "Телефон",
+    "values": [
+     {
+      "value": "+7 999 444-55-66",
+      "enum_code": "WORK"
+     }
+    ],
+    "field_id": 511
+   }
+  ],
+  "_embedded": {
+   "companies": [
+    {
+     "id": 21
+    }
+   ]
+  }
+ },
+ {
+  "id": 15,
+  "name": "Олег Седов",
+  "responsible_user_id": 1,
+  "created_at": 1750000015,
+  "custom_fields_values": [
+   {
+    "field_code": "PHONE",
+    "field_name": "Телефон",
+    "values": [
+     {
+      "value": "+7 999 777-88-99",
+      "enum_code": "WORK"
+     }
+    ],
+    "field_id": 511
+   },
+   {
+    "field_code": "EMAIL",
+    "field_name": "Email",
+    "values": [
+     {
+      "value": "oleg@example.test",
+      "enum_code": "WORK"
+     }
+    ],
+    "field_id": 512
+   }
+  ],
+  "_embedded": {
+   "companies": []
+  }
+ },
+ {
+  "id": 16,
+  "name": "Контакт без сделок",
+  "responsible_user_id": 1,
+  "created_at": 1750000016,
+  "custom_fields_values": [
+   {
+    "field_code": "PHONE",
+    "field_name": "Телефон",
+    "values": [
+     {
+      "value": "+7 999 000-11-22",
+      "enum_code": "WORK"
+     }
+    ],
+    "field_id": 511
+   }
+  ],
+  "_embedded": {
+   "companies": []
+  }
+ }
+]

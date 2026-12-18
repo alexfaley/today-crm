@@ -1,0 +1,50 @@
+/* Окно «Такой контакт уже есть» (src/DuplicateDialog.jsx). Окно — .entity-field-dialog (src/style.css), кнопки,
+   галочка и поля — .btn, .check, .modal-pick; здесь только раскладка. Окно встаёт поверх формы, из которой пришло:
+   панели формы и быстрой сделки лежат ниже (50 и 90). */
+.dupe-ask-backdrop {
+  z-index: 95;
+}
+.dupe-ask {
+  width: min(480px, 100%);
+}
+.dupe-ask .dupe-ask-found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  color: var(--text);
+}
+.dupe-ask-deal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-ui);
+}
+.dupe-ask-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+.dupe-ask-deal small {
+  color: var(--muted);
+}
+/* общий стиль подписей окна ставит их столбиком — галочке нужен ряд слева */
+label.dupe-ask-enrich.dupe-ask-enrich {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-12) 0 0;
+  color: var(--text);
+  font-size: var(--fs-ui);
+}
+.dupe-ask .dupe-ask-error {
+  margin: var(--space-12) 0 0;
+  color: var(--danger);
+}
+/* правило окна «поля во всю ширину» растягивало флажок: размер флажка — общий 18 × 18 из .check (src/ui.css) */
+.dupe-ask .dupe-ask-enrich .check {
+  width: 18px;
+}

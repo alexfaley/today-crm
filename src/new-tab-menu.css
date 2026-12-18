@@ -1,0 +1,8 @@
+/* меню «Открыть в новой вкладке» (src/NewTabMenu.jsx): вид — общее .menu-panel из ui.css, здесь только место
+   у курсора поверх окон и панелей */
+.new-tab-menu {
+  position: fixed;
+  z-index: 1500;
+  min-width: 200px;
+  animation: popUpSolid 0.12s ease-out;
+}

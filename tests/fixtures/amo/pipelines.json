@@ -1,0 +1,80 @@
+[
+ {
+  "id": 1,
+  "name": "Продажи",
+  "sort": 1,
+  "is_main": true,
+  "is_archive": false,
+  "_embedded": {
+   "statuses": [
+    {
+     "id": 1001,
+     "name": "Новая",
+     "sort": 10,
+     "type": 0,
+     "pipeline_id": 1
+    },
+    {
+     "id": 1002,
+     "name": "В работе",
+     "sort": 20,
+     "type": 0,
+     "pipeline_id": 1
+    },
+    {
+     "id": 142,
+     "name": "Успешно",
+     "sort": 10000,
+     "type": 0,
+     "pipeline_id": 1
+    },
+    {
+     "id": 143,
+     "name": "Закрыто",
+     "sort": 11000,
+     "type": 0,
+     "pipeline_id": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "name": "Партнёры",
+  "sort": 2,
+  "is_main": false,
+  "is_archive": false,
+  "_embedded": {
+   "statuses": [
+    {
+     "id": 2001,
+     "name": "Новая",
+     "sort": 10,
+     "type": 0,
+     "pipeline_id": 2
+    },
+    {
+     "id": 2002,
+     "name": "В работе",
+     "sort": 20,
+     "type": 0,
+     "pipeline_id": 2
+    },
+    {
+     "id": 142,
+     "name": "Успешно",
+     "sort": 10000,
+     "type": 0,
+     "pipeline_id": 2
+    },
+    {
+     "id": 143,
+     "name": "Закрыто",
+     "sort": 11000,
+     "type": 0,
+     "pipeline_id": 2
+    }
+   ]
+  }
+ }
+]

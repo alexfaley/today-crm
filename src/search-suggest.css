@@ -1,0 +1,171 @@
+/* подсказки под строкой «Поиск и фильтр» (src/SearchSuggest.jsx). Компания со сводкой
+   и её сделки, у сделки сумма, этап с точкой, ответственный, дата и «почему нашлось» */
+.search-suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(600px, 90vw);
+  max-height: min(560px, 70vh);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6) 0;
+  z-index: 60;
+}
+.search-suggest h4 {
+  margin: var(--space-6) var(--space-12) var(--space-4);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.search-suggest-empty {
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+/* строка-вариант: сделка, компания, контакт */
+.search-suggest [role='option'] {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: var(--space-6) var(--space-12);
+  cursor: pointer;
+  color: var(--text);
+}
+@media (hover: hover) {
+  .search-suggest [role='option']:hover {
+    background: var(--accent-soft);
+  }
+}
+.search-suggest [role='option'] > svg {
+  flex: 0 0 15px;
+  margin-top: var(--space-2);
+  color: var(--muted);
+}
+.search-suggest mark {
+  padding: 0;
+  border-radius: var(--radius);
+  background: var(--warning-soft);
+  color: inherit;
+}
+.ss-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.ss-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.ss-main b {
+  overflow: hidden;
+  color: var(--accent);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ss-main small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* «где нашлось»: поле и кусок текста, если совпало не название */
+.ss-main small.ss-found {
+  font-size: var(--fs-xs);
+}
+.ss-found span {
+  color: var(--text);
+}
+.ss-stage {
+  color: var(--text);
+}
+.ss-dot {
+  display: inline-block;
+  width: var(--space-8);
+  height: var(--space-8);
+  margin-right: var(--space-6);
+  border-radius: var(--radius-round);
+  vertical-align: 1px;
+}
+.ss-sum {
+  flex: none;
+  margin-left: auto;
+  color: var(--text);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+/* «почему нашлось»: по компании, по контакту, похожее слово */
+.ss-why {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ss-deal.is-closed .ss-main b,
+.ss-deal.is-closed .ss-stage,
+.ss-deal.is-closed .ss-sum {
+  color: var(--muted);
+}
+/* компания: название, справа ссылки «8 сделок · 4 открыты» на страницу «Поиск» с готовым фильтром */
+.ss-company-head {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+.ss-company-head [role='option'] {
+  flex: 1;
+}
+.ss-company-head .ss-main b {
+  font-weight: 700;
+}
+.ss-counts {
+  flex: none;
+  padding: var(--space-6) var(--space-12) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+.ss-counts .btn-ghost,
+.ss-foot .btn-ghost,
+.ss-closed {
+  font-size: var(--fs-md);
+}
+.ss-company-deals {
+  margin: 0 0 var(--space-4) var(--space-16);
+  border-left: 1px solid var(--line);
+}
+.ss-closed {
+  margin: var(--space-4) var(--space-12);
+}
+.ss-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-6) var(--space-12) 0;
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-md);
+}

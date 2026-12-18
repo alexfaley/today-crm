@@ -1,0 +1,115 @@
+/* Теги сделки: плашки, крестик на плашке, «+» и поле с подсказками */
+.deal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.deal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h-sm);
+  padding: 0 var(--space-4) 0 var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-md);
+}
+.deal-tag-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.deal-tags-input {
+  position: relative;
+}
+.deal-tags-input .field {
+  width: 180px;
+  height: var(--control-h-sm);
+  font-size: var(--fs-md);
+}
+.deal-tags-suggest {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--space-4));
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: var(--space-4) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.deal-tags-suggest button {
+  padding: var(--space-6) var(--space-12);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-md);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.deal-tags-suggest small {
+  padding: var(--space-4) var(--space-12) 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.deal-tags-suggest button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* в тёмной шапке сделки */
+.deal-tags-dark .deal-tag {
+  border-color: var(--dark-line);
+  background: none;
+  color: var(--text-inverse);
+}
+.deal-tags-dark .deal-tag-remove,
+.deal-tags-dark .deal-tags-add {
+  color: var(--dark-muted);
+}
+
+@media (hover: hover) {
+  .deal-tag-remove:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+  .deal-tags-dark .deal-tag-remove:hover,
+  .deal-tags-dark .deal-tags-add:not(:disabled):hover {
+    background: var(--inverse-soft);
+    color: var(--text-inverse);
+  }
+}
+/* имя тега — кнопка: щелчок открывает палитру цвета */
+.deal-tag {
+  position: relative;
+}
+.deal-tag-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.deal-tag-picker {
+  top: calc(100% + var(--space-6));
+  left: 0;
+}

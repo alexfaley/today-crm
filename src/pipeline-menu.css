@@ -1,0 +1,282 @@
+/* Меню «Сделки»: воронки с прокруткой, действия администратора у строки, свёрнутый архив */
+.pipeline-menu-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.pipeline-menu-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--row-h);
+  padding: 0 var(--space-12) 0 var(--space-32);
+  border-bottom: 1px solid var(--line);
+}
+.pipeline-menu-row.selected .pipeline-menu-name {
+  color: var(--accent);
+  font-weight: 700;
+}
+.pipeline-menu-name {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch; /* во всю высоту строки: строка 40 px с чертой, как в других меню (было 41) */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pipeline-menu-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.pipeline-menu-row.is-editing,
+.pipeline-menu-row.is-confirming {
+  padding-left: var(--space-24);
+}
+.pipeline-menu-row.is-editing .field {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h-sm);
+}
+.pipeline-menu-row.is-confirming span {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+/* заголовок меню с «+» новой воронки справа */
+.pipeline-menu-head {
+  position: relative;
+}
+.pipeline-menu-head > .pipeline-menu-add {
+  position: absolute;
+  top: 50%;
+  right: var(--space-16);
+  display: flex;
+  gap: var(--space-4);
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+/* «Архив» — строкой над «Все сделки»; колонка архивных воронок открывается справа от меню */
+.pipeline-menu-archive-toggle,
+.pipeline-menu-inbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--row-h);
+  padding: 0 var(--space-12) 0 var(--space-32);
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.pipeline-menu-archive-toggle svg:last-child {
+  margin-left: auto;
+}
+.pipeline-menu-archive-toggle.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.pipeline-archive-column {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 265px;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-side);
+  animation: popUpSolid 0.14s ease-out;
+}
+.pipeline-menu-archive .pipeline-menu-name {
+  color: var(--muted);
+}
+.pipeline-archive-empty {
+  margin: 0;
+  padding: var(--space-12) var(--space-32); /* как пустой текст у «Моих отчётов» */
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+}
+/* значки действий — при наведении на строку; на сенсорных экранах видны всегда */
+@media (hover: hover) {
+  /* без наведения значки не занимают места: имя воронки во всю строку, многоточие — только когда видны значки
+; кнопки остаются в строке, поэтому до них доходит Tab */
+  .pipeline-menu-actions {
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+  .pipeline-menu-row:hover .pipeline-menu-actions,
+  .pipeline-menu-row:focus-within .pipeline-menu-actions,
+  .pipeline-group-row:hover .pipeline-menu-actions,
+  .pipeline-group-row:focus-within .pipeline-menu-actions {
+    width: auto;
+    overflow: visible;
+    opacity: 1;
+  }
+  .pipeline-menu-row:hover,
+  .pipeline-menu-archive-toggle:hover,
+  .pipeline-menu-inbox:hover,
+  .pipeline-group-row:hover {
+    background: var(--accent-soft);
+  }
+}
+/* «+ Новая сделка» — сразу под «Все сделки», цветом ссылки */
+.deals-flyout .flyout-all.flyout-new {
+  margin-top: 0;
+  justify-content: flex-start;
+  gap: var(--space-6);
+  color: var(--accent);
+}
+/* группа воронок: серая плашка, имя жирным, число воронок, стрелка; колонка группы — как архив */
+.pipeline-group-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--row-h);
+  padding: 0 var(--space-12) 0 var(--space-32);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--text);
+}
+.pipeline-group-row.is-editing {
+  padding-left: var(--space-24);
+}
+.pipeline-group-row.is-editing > svg {
+  flex: none;
+  color: var(--muted);
+}
+.pipeline-group-toggle {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.pipeline-group-toggle > svg {
+  flex: none;
+}
+.pipeline-group-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pipeline-group-toggle .btn-count {
+  font-weight: 400;
+}
+.pipeline-group-chevron {
+  display: flex;
+  cursor: pointer;
+}
+.pipeline-group-row.current {
+  color: var(--accent);
+}
+.pipeline-group-row.open {
+  background: var(--accent-soft);
+}
+/* перетаскивание (только администратор с мышью): строка-источник бледнеет, черта показывает место (макеты В, Г) */
+.pipeline-menu-row,
+.pipeline-group-row {
+  position: relative;
+}
+.pipeline-menu .is-dragging {
+  opacity: 0.45;
+}
+.pipeline-menu .drop-before::before,
+.pipeline-menu .drop-after::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: var(--space-24);
+  right: var(--space-12);
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.pipeline-menu .drop-before::before {
+  top: -1px;
+}
+.pipeline-menu .drop-after::after {
+  bottom: -1px;
+}
+.pipeline-group-row.drop-into,
+.pipeline-archive-empty.drop-before,
+.pipeline-archive-empty.drop-after {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent-line);
+  color: var(--accent);
+}
+.pipeline-archive-empty.drop-before::before,
+.pipeline-archive-empty.drop-after::after {
+  content: none;
+}
+/* избранное: подзаголовки разделов, двойная черта, зелёный флажок как у важной задачи */
+.pipeline-menu-section {
+  padding: var(--space-12) var(--space-32) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+}
+.pipeline-menu-favorites {
+  border-bottom: 2px solid var(--line);
+}
+.pipeline-fav-mark {
+  position: absolute;
+  top: 50%;
+  left: var(--space-8);
+  display: flex;
+  color: var(--success);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.pipeline-fav-toggle.on {
+  color: var(--success);
+}
+@media (hover: hover) {
+  .pipeline-fav-toggle:hover {
+    color: var(--success);
+  }
+}
+/* «Входящие» — строкой над «Архивом», оформление как у «Архива» */
+
+/* воронка — ссылка: по центру строки по высоте, длинное имя с многоточием, без подчёркивания */
+a.pipeline-menu-name {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+a.pipeline-menu-name > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.pipeline-menu-inbox {
+  text-decoration: none;
+}

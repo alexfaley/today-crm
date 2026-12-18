@@ -1,0 +1,58 @@
+/* Подсказки у кнопок (data-tip): общие для всех экранов, поэтому в главном наборе стилей. Раньше лежали в стилях
+   экрана сделки, который грузится позже, и перебивали position у кнопок меню.
+   tip-end — подсказка по правому краю кнопки, tip-below — под кнопкой. */
+.has-tip {
+  position: relative;
+}
+.has-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius);
+  background: var(--dark-hero);
+  color: var(--text-inverse);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  line-height: var(--lh);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+}
+@media (hover: hover) {
+  .has-tip:hover::after {
+    opacity: 1;
+    transform: translateX(-50%);
+    transition-delay: 0.25s;
+  }
+}
+@media (hover: hover) {
+  .rich-input-addon .has-tip:hover::after,
+  .has-tip.tip-end:hover::after {
+    transform: none;
+  }
+}
+.has-tip:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+.rich-input-addon .has-tip:focus-visible::after,
+.has-tip.tip-end:focus-visible::after {
+  transform: none;
+}
+.rich-input-addon .has-tip::after,
+.has-tip.tip-end::after {
+  left: auto;
+  right: 0;
+  transform: translateY(2px);
+}
+.has-tip.tip-below::after {
+  top: calc(100% + 8px);
+  bottom: auto;
+}

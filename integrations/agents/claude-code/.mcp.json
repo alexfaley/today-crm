@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "today-crm": {
+      "type": "http",
+      "url": "${TODAY_CRM_URL}/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${TODAY_CRM_TOKEN}"
+      }
+    }
+  }
+}

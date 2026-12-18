@@ -1,0 +1,54 @@
+# Коннектор Telegram для своей установки (docs/admin/telegram.md): рабочие аккаунты и боты Telegram в «Диалогах» CRM.
+# Включается строкой в .env этой папки (вместе с остальными файлами, если они уже есть):
+#   COMPOSE_FILE=compose.yaml:compose.telegram.yaml
+# Для рабочих аккаунтов ещё нужно своё приложение Telegram (my.telegram.org → API development tools):
+#   TELEGRAM_API_ID=…  TELEGRAM_API_HASH=…    без них подключаются только боты
+# Коннектор — тот же образ, что и CRM, отдельным контейнером: память CRM не растёт, сессии Telegram и их ключ лежат
+# в своём томе today-crm-telegram, отдельно от базы CRM. Наружу он ничего не открывает: браузер ходит на страницу
+# подключения через CRM (/telegram/), CRM шлёт коннектору события по сети Docker.
+services:
+  today-crm:
+    environment:
+      TODAY_CRM_TELEGRAM_PORTAL: '1'
+      TODAY_CRM_TELEGRAM_URL: http://telegram:3087
+      TODAY_CRM_TELEGRAM_HOOKS: http://telegram:3088
+      # события коннектору идут по внутреннему имени; свой список хостов администратора сохраняется
+      TODAY_CRM_WEBHOOK_ALLOWED_HOSTS: telegram${TODAY_CRM_WEBHOOK_ALLOWED_HOSTS:+,${TODAY_CRM_WEBHOOK_ALLOWED_HOSTS}}
+
+  telegram:
+    # тот же образ, что у CRM: и после сборки из исходников, и с обновлением из настроек (TODAY_CRM_IMAGE).
+    # Обновлятор перезапускает его вместе с CRM
+    image: ${TODAY_CRM_IMAGE:-today-crm:local}
+    command: ['node', 'connectors/telegram/serve.mjs']
+    restart: unless-stopped
+    depends_on: [today-crm]
+    read_only: true
+    tmpfs: ['/tmp:size=16m,mode=1777']
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    mem_limit: 256m
+    pids_limit: 64
+    environment:
+      TELEGRAM_CRM_URL: http://today-crm:3001
+      TELEGRAM_HOOK_URL: http://telegram:3088
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID:-}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH:-}
+    volumes:
+      - today-crm-telegram:/app/telegram-data
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3087/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: { max-size: '3m', max-file: '2' }
+
+volumes:
+  today-crm-telegram:

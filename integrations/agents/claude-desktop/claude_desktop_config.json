@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "today-crm": {
+      "command": "/абсолютный/путь/к/node",
+      "args": ["/абсолютный/путь/к/today-crm.mjs"],
+      "env": {
+        "TODAY_CRM_URL": "https://crm.example.test",
+        "TODAY_CRM_TOKEN": "<личный ключ MCP>"
+      }
+    }
+  }
+}

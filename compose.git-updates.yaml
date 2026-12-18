@@ -1,0 +1,53 @@
+# today CRM из клона репозитория (git clone + docker compose up --build) с кнопкой «Обновить» в настройках
+# (docs/UPDATES.md, «Установка из git»). Дополняет compose.yaml, в .env этой папки:
+#   COMPOSE_FILE=compose.yaml:compose.git-updates.yaml
+#   TODAY_CRM_DIR=<полный путь к этой папке>
+#   TODAY_CRM_UPDATE_FEED=https://api.github.com/repos/today-crm-official/today-crm/releases/latest
+# Обновлятор забирает тег выпуска vX.Y.Z из git, сверяет версию в package.json тега, собирает образ на этом сервере
+# и перезапускает CRM; копия базы — до, откат кода, образа и базы — если новая версия не поднялась.
+services:
+  today-crm:
+    environment:
+      TODAY_CRM_UPDATE_FEED: ${TODAY_CRM_UPDATE_FEED:-}
+      TODAY_CRM_UPDATER_DIR: /app/updater
+    volumes:
+      - today-crm-updater:/app/updater
+
+  # единственный, у кого есть доступ к Docker (это права root на сервере): портов не открывает, файловая система только
+  # для чтения. Из прав root — запись в чужие файлы (DAC_OVERRIDE: заявка CRM лежит в папке пользователя node)
+  # и смена пользователя (SETUID, SETGID): git работает от имени владельца клона, чтобы файлы не стали принадлежать root
+  updater:
+    image: today-crm-updater:local
+    build:
+      context: .
+      dockerfile: deploy/updater/Dockerfile
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 100
+    environment:
+      HOME: /tmp
+      DOCKER_CONFIG: /tmp/.docker
+      UPDATER_DIR: /updater
+      UPDATE_MODE: git
+      PROJECT_DIR: ${TODAY_CRM_DIR:?укажите TODAY_CRM_DIR — полный путь к этой папке}
+      SERVICE: today-crm
+      # откуда брать теги выпусков: remote клона или адрес https://github.com/today-crm-official/today-crm.git
+      GIT_REMOTE: ${TODAY_CRM_GIT_REMOTE:-origin}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${TODAY_CRM_DIR}:${TODAY_CRM_DIR}
+      - today-crm-updater:/updater
+    restart: unless-stopped
+
+volumes:
+  today-crm-updater:

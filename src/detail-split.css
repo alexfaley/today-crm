@@ -1,0 +1,62 @@
+.detail-layout.resizable-detail {
+  grid-template-columns: var(--detail-left-width) 7px minmax(0, 1fr);
+}
+.detail-layout.resizable-detail .detail-left {
+  border-right: 0;
+}
+.detail-resizer {
+  position: relative;
+  background: var(--line);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  outline: 0;
+}
+.detail-resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 3px;
+  height: 35px;
+  transform: translateY(-50%);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+.detail-resizer:hover,
+.detail-resizer:focus-visible {
+  background: var(--accent-line);
+}
+.detail-resizer:hover::after,
+.detail-resizer:focus-visible::after {
+  background: var(--accent);
+}
+@media (max-width: 760px) {
+  .detail-layout.resizable-detail {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .detail-layout.resizable-detail .detail-left {
+    max-height: none;
+    overflow: visible;
+    border-right: 0;
+  }
+  .detail-layout.resizable-detail .detail-timeline {
+    min-height: 55vh;
+    height: auto;
+    overflow: visible;
+  }
+  .detail-layout.resizable-detail .timeline-scroll {
+    flex: none;
+    overflow: visible;
+  }
+  .detail-layout.resizable-detail .note-compose {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+  .detail-resizer {
+    display: none;
+  }
+}

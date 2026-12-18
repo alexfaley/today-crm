@@ -1,0 +1,220 @@
+.task-result-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-20);
+}
+.task-result-dialog {
+  width: min(710px, 100%);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+.task-result-top {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+.task-result-link {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80%;
+}
+.task-result-top span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-result-summary {
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  margin: 0 0 var(--space-20);
+}
+/* срок цветом состояния, как в строках открытых задач: просрочено — красным, сегодня — зелёным */
+.task-result-summary.is-overdue time,
+.task-result-summary.is-overdue .task-result-when {
+  color: var(--danger);
+}
+.task-result-summary.is-today time,
+.task-result-summary.is-today .task-result-when {
+  color: var(--success);
+}
+/* срок, исполнитель и тип открытой задачи правятся по щелчку */
+.task-result-summary.is-editable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-6);
+}
+.task-result-summary.is-editable b {
+  margin-left: 0;
+}
+.task-result-summary .due-picker,
+.task-result-summary .pick-menu {
+  position: relative;
+  display: inline-block;
+}
+.task-result-summary .task-result-pick,
+.task-result-summary .pick-menu-button.task-result-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.task-result-summary .pick-menu-button.task-result-type {
+  color: var(--text);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .task-result-summary .task-result-pick:hover {
+    border-bottom-color: currentColor;
+  }
+}
+.task-result-summary b {
+  font-weight: 700;
+  color: var(--text);
+  margin-left: var(--space-8);
+}
+
+/* флажки пунктов чек-листа (.check) свой размер держат: правило вне слоя перебило бы .check { flex: none } */
+.task-result-dialog input:where(:not(.check)) {
+  flex: 1;
+  min-width: 0;
+}
+.task-result-completed {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  border-radius: var(--radius);
+  padding: var(--space-16) var(--space-16);
+}
+.task-result-completed strong {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking);
+  font-size: var(--fs-sm);
+}
+.task-result-completed p {
+  white-space: pre-wrap;
+  color: var(--text);
+  font-size: var(--fs-lg);
+  line-height: var(--lh);
+  margin: var(--space-8) 0 var(--space-12);
+}
+.task-result-completed button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.task-result-foot {
+  justify-content: flex-end;
+  margin-top: var(--space-16);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--trd-btn);
+  gap: var(--space-12);
+  align-items: center;
+}
+.task-result-foot .task-result-delete {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: var(--space-6);
+}
+
+@media (max-width: 600px) {
+  .task-result-dialog form {
+    flex-direction: column;
+  }
+}
+
+.today-restore-dialog {
+  padding: var(--space-20) var(--space-24);
+  max-width: 460px;
+}
+.today-restore-facts {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: var(--space-6) var(--space-12);
+  margin: var(--space-4) 0 var(--space-16);
+  font-size: var(--fs-ui);
+}
+.today-restore-facts dt {
+  color: var(--muted);
+}
+.today-restore-facts dd {
+  margin: 0;
+  color: var(--text);
+}
+.task-result-foot-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.task-result-foot .task-result-edit {
+  width: 100%;
+}
+.today-restore-dialog h2 {
+  font-size: var(--fs-xl);
+  margin: 0 0 var(--space-8);
+}
+.today-restore-dialog p {
+  font-size: var(--fs-ui);
+  color: var(--text);
+  margin: 0 0 var(--space-16);
+}
+.today-restore-dialog div {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+.today-restore-dialog div button:last-child {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.task-result-dialog form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--trd-btn);
+  gap: var(--space-12);
+}
+.task-result-foot .important-toggle {
+  margin: 0;
+}
+@media (max-width: 600px) {
+}
+@media (max-width: 600px) {
+  .task-result-dialog form,
+  .task-result-foot {
+    grid-template-columns: 1fr;
+  }
+}
+/* окно задачи по сетке: две колонки — широкая и колонка кнопок «Выполнить» / «Изменить задачу» */
+.task-result-dialog {
+  --trd-btn: 190px;
+  padding: var(--space-24) var(--space-32) var(--space-24);
+}

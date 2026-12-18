@@ -1,0 +1,54 @@
+# today CRM с обновлением из настроек (docs/UPDATES.md). Готовые образы с GitHub, рядом — обновлятор.
+# В .env этой папки — переменные из docs/UPDATES.md. Запуск: docker compose up -d
+# Обновлятор пишет в .env TODAY_CRM_VERSION и TODAY_CRM_IMAGE (образ по digest, проверенный cosign)
+services:
+  today-crm:
+    image: ${TODAY_CRM_IMAGE:?укажите TODAY_CRM_IMAGE}
+    ports:
+      - '127.0.0.1:${TODAY_CRM_PORT:-3001}:3001'
+    environment:
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      TODAY_CRM_WEBHOOK_ALLOWED_HOSTS: ${TODAY_CRM_WEBHOOK_ALLOWED_HOSTS:-}
+      TODAY_CRM_UPDATE_FEED: ${TODAY_CRM_UPDATE_FEED:-}
+      TODAY_CRM_UPDATER_DIR: /app/updater
+    volumes:
+      - today-crm-data:/app/data
+      - today-crm-backups:/app/backups
+      - today-crm-updater:/app/updater
+    restart: unless-stopped
+
+  # единственный, у кого есть доступ к Docker. Доступ к сокету Docker — это права root на сервере, поэтому обновлятор
+  # отдельно от CRM, портов не открывает, файловая система только для чтения, из прав root — только запись в чужие
+  # файлы (DAC_OVERRIDE: заявка CRM лежит в папке пользователя node). Сеть нужна cosign — проверить подпись образа
+  updater:
+    image: ${TODAY_CRM_UPDATER_IMAGE:?укажите TODAY_CRM_UPDATER_IMAGE}
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 100
+    environment:
+      HOME: /tmp
+      DOCKER_CONFIG: /tmp/.docker
+      UPDATER_DIR: /updater
+      PROJECT_DIR: ${TODAY_CRM_DIR:?укажите TODAY_CRM_DIR — полный путь к этой папке}
+      SERVICE: today-crm
+      IMAGE_REPO: ${TODAY_CRM_IMAGE_REPO:?укажите TODAY_CRM_IMAGE_REPO}
+      COSIGN_IDENTITY: ${TODAY_CRM_COSIGN_IDENTITY:?укажите TODAY_CRM_COSIGN_IDENTITY}
+      COSIGN_REPOSITORY: ${TODAY_CRM_COSIGN_REPOSITORY:?укажите TODAY_CRM_COSIGN_REPOSITORY}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${TODAY_CRM_DIR}:${TODAY_CRM_DIR}
+      - today-crm-updater:/updater
+    restart: unless-stopped
+
+volumes:
+  today-crm-data:
+  today-crm-backups:
+  today-crm-updater:

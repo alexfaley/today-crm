@@ -1,0 +1,361 @@
+.tc-task-list-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--space-12) var(--space-20);
+}
+.tc-task-state {
+  height: 55px;
+  display: flex;
+  align-items: end;
+  gap: var(--space-20);
+  padding-left: var(--space-12);
+}
+.tc-task-scroll {
+  overflow: auto;
+}
+.tc-task-table {
+  min-width: 1120px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.tc-task-row,
+.tc-task-bulk {
+  display: grid;
+  grid-template-columns:
+    36px minmax(145px, 1fr) minmax(145px, 1fr) minmax(145px, 1fr) minmax(145px, 1fr) minmax(190px, 1fr)
+    minmax(160px, 1fr) minmax(200px, auto);
+  align-items: center;
+  min-height: var(--row-h);
+}
+.tc-task-row > * {
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  padding: 0 var(--space-8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tc-task-row > *:last-child {
+  border-right: 0;
+}
+.tc-task-row label {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.tc-task-row input[type='checkbox'],
+.tc-task-bulk input[type='checkbox'] {
+  cursor: pointer;
+}
+.tc-task-head {
+  height: var(--row-h);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+.tc-task-data {
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.tc-task-data:hover {
+  background: var(--accent-soft);
+}
+.tc-task-data.overdue > button:first-of-type {
+  color: var(--danger);
+}
+.tc-task-data button {
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tc-task-data button:hover {
+  text-decoration: underline;
+}
+.tc-task-data button.tc-task-object {
+  text-decoration: underline;
+}
+/* «Объект» — ссылка на сделку или контакт (меню браузера «Открыть в новой вкладке»), на вид как прежняя кнопка */
+.tc-task-data a.tc-task-object {
+  color: inherit;
+  text-decoration: underline;
+}
+.tc-task-data button:disabled {
+  cursor: default;
+  text-decoration: none;
+}
+.tc-task-kind-icon {
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.tc-task-data.overdue .tc-task-kind-icon {
+  color: var(--muted);
+}
+.tc-task-bulk {
+  display: flex;
+  gap: var(--space-16);
+  padding: 0 var(--space-8);
+  min-height: var(--row-h);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+.tc-task-bulk label {
+  display: grid;
+  place-items: center;
+}
+.tc-task-bulk button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0;
+  font-size: var(--fs-sm);
+}
+.tc-task-bulk button:hover {
+  color: var(--accent);
+}
+.tc-task-bulk span {
+  margin-left: auto;
+}
+.tc-task-bulk-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 50px;
+  padding: var(--space-6) var(--space-12);
+  background: var(--accent-soft);
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.tc-task-bulk-form input:not([type='checkbox']) {
+  height: var(--control-h-sm);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 var(--space-8);
+  background: var(--surface);
+  min-width: 145px;
+}
+.tc-task-bulk-form input[type='checkbox'] {
+  vertical-align: middle;
+}
+.tc-task-bulk-form > label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  white-space: nowrap;
+}
+.tc-task-bulk-form > .pick-menu-field {
+  width: auto;
+  min-width: 160px;
+}
+.tc-task-bulk-form > button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: var(--space-6) var(--space-8);
+}
+.tc-task-bulk-form > button[type='submit'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+.tc-task-empty {
+  text-align: center;
+  padding: var(--space-40);
+  font-size: var(--fs-sm);
+}
+.tc-task-state.task-quick-bar {
+  height: auto;
+  min-height: 64px;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12) 0 var(--space-8) var(--space-2);
+  flex-wrap: wrap;
+}
+.task-date-range {
+  display: flex;
+  gap: var(--space-8);
+  padding: var(--space-6) var(--space-12) var(--space-8);
+}
+
+.task-quick-empty {
+  display: block;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--fs-ui);
+}
+.tc-task-empty,
+.deal-timeline-empty,
+.task-quick-empty {
+  color: var(--muted);
+}
+.tc-task-empty .task-quick-reset {
+  display: block;
+  margin: var(--space-8) auto 0;
+}
+.task-empty-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+}
+.tc-task-data.is-important {
+  background: var(--success-soft);
+}
+.tc-task-data.is-important:hover {
+  background: var(--danger-soft);
+}
+.task-important-star {
+  color: var(--success);
+  vertical-align: -2px;
+  margin-right: var(--space-4);
+}
+.task-quick-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.task-quick-tabs button {
+  white-space: nowrap;
+  flex: none;
+}
+.task-date-range label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: var(--fs-md);
+  color: var(--muted);
+}
+.task-quick-important svg {
+  color: var(--success);
+}
+.task-quick-search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 0 var(--space-4);
+  width: 100%;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+/* конец списка задач: «Показано N из M», следующая страница подгружается при прокрутке */
+.tc-task-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* колонка быстрых действий: меню под кнопками не обрезается строкой */
+.tc-task-row > .tc-task-actions {
+  overflow: visible;
+  text-align: right;
+}
+.tc-task-actions-head {
+  text-align: right;
+}
+/* выпадающие меню фильтров задач (TaskList: «Задачи» и поиск) — жили в стилях страницы поиска */
+.task-quick-pick {
+  position: relative;
+}
+.task-quick-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 70;
+  min-width: 240px;
+  max-height: 360px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6) 0;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+}
+.task-quick-check {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+}
+.task-quick-menu .task-quick-allrow .task-quick-check {
+  font-size: var(--fs-md);
+  color: var(--accent);
+}
+.task-quick-menu .task-quick-clear,
+.tc-task-state .task-quick-menu .task-quick-clear {
+  color: var(--accent);
+  border-top: 1px solid var(--line);
+  margin-top: var(--space-4);
+}
+.task-quick-menu > button.selected .task-quick-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+.task-quick-menu > button,
+.tc-task-state .task-quick-menu > button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  height: auto;
+  border: 0;
+  background: none;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.task-quick-menu > button:hover {
+  background: var(--accent-soft);
+}
+.task-quick-menu > button,
+.tc-task-state .task-quick-menu > button {
+  white-space: nowrap;
+}
+.task-quick-menu .task-quick-allrow,
+.tc-task-state .task-quick-menu .task-quick-allrow {
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-4);
+}
+
+/* текст задачи и счётчик пунктов «2/5»: длинный текст обрезается, счётчик остаётся виден */
+.tc-task-row > .tc-task-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.tc-task-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* блок задачи под строкой списка (TaskInlineBlock) */
+.tc-task-inline {
+  padding: 0 var(--space-12) var(--space-12);
+}
+.tc-task-inline .task-inline {
+  margin: 0;
+}

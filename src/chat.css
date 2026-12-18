@@ -1,0 +1,349 @@
+/* окно чата справа (src/ChatWindow.jsx): размер и место — как у быстрого окна сделки (.dqp), полосы сверху
+   вниз — шапка, вкладки, собеседник, история (прокрутка внутри), ответ. Пузыри, разделитель дней, цитата — src/comms.css.
+   Ленивый кусок: стили плашек и значка на карточке — в главном наборе (src/chat-dock.css) */
+.chatw {
+  position: fixed;
+  z-index: 90;
+  right: var(--space-16);
+  bottom: var(--space-16);
+  width: 440px;
+  height: min(640px, calc(100vh - 2 * var(--space-16)));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-size: var(--fs-ui);
+  outline: none;
+}
+.chatw.is-phone {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 1. шапка: сделка, этап, ответственный; «← Быстрое окно», «↗», «—», «×» */
+.chatw-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+  border-bottom: 1px solid var(--line);
+}
+.chatw.is-phone .chatw-head {
+  align-items: center;
+  padding-left: var(--space-4);
+}
+.chatw-back {
+  flex: none;
+  gap: var(--space-4);
+}
+.chatw-deal {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.chatw-deal b {
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chatw-deal small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chatw-head-actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+/* 2. вкладки разговоров и «+» */
+.chatw-tabs {
+  position: relative;
+  padding: var(--space-8) var(--space-16) 0;
+}
+.chatw-tabs > .btn-group {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chatw-tab {
+  flex: none;
+  gap: var(--space-4);
+}
+.chatw-tab .btn-value {
+  max-width: 120px;
+}
+.chatw-plus {
+  flex: none;
+}
+.chatw-plus-menu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--space-4));
+  left: var(--space-16);
+  width: 300px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.chatw-plus-menu > button {
+  height: auto;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+.chatw-menu-head {
+  display: block;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  padding: var(--space-4) var(--space-8) var(--space-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.chatw-menu-note {
+  display: block;
+  padding: var(--space-8);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.chatw-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  text-align: left;
+}
+.chatw-menu-item small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+/* 3. собеседник: имя · номер, под ним «пишем через …» */
+.chatw-who {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-16);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-md);
+}
+.chatw-who > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chatw-who small {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-xs);
+}
+
+/* 4. история: пузыри по краям, разделитель «N новых», «Ответить» по наведению */
+.chatw-body {
+  position: relative; /* offsetTop сообщений — от начала истории */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-8) var(--space-16) var(--space-12);
+}
+.chatw-row {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-4);
+}
+.chatw-row.is-in + .chatw-row.is-out,
+.chatw-row.is-out + .chatw-row.is-in {
+  padding-top: var(--space-6);
+}
+.chatw-msg {
+  display: flex;
+  flex-direction: column;
+}
+.chatw-row.is-out .chatw-msg {
+  align-items: flex-end;
+}
+.chatw-row.is-in .chatw-msg {
+  align-items: flex-start;
+}
+.chatw-reply {
+  visibility: hidden;
+  height: var(--control-h-sm);
+  margin-top: calc(var(--space-4) * -1);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.chatw-msg:focus-within .chatw-reply {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .chatw-msg:hover .chatw-reply {
+    visibility: visible;
+  }
+}
+@media (hover: none) {
+  .chatw-reply {
+    visibility: visible;
+  }
+}
+.chatw-new {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-8) 0;
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.chatw-new::before,
+.chatw-new::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--accent-line);
+}
+.chatw-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-48);
+  padding: 0 var(--space-24);
+  color: var(--muted);
+  text-align: center;
+}
+.chatw-empty p {
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+}
+.chatw-empty small {
+  font-size: var(--fs-sm);
+}
+.chatw-fresh {
+  position: absolute;
+  z-index: 1;
+  right: var(--space-16);
+  bottom: 120px;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-md);
+}
+
+/* перетаскивание файла: рамка во всё окно */
+.chatw-drop {
+  position: absolute;
+  z-index: 3;
+  inset: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  pointer-events: none;
+}
+.chatw-drop small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* 5. ответ: цитата, вложения, скрепка — поле — «Отправить», подсказка */
+.chatw-compose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-16) var(--space-12);
+  border-top: 1px solid var(--line);
+}
+.chatw-replying {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.chatw-replying .comms-quote {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.chatw-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chatw-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  font-size: var(--fs-sm);
+}
+.chatw-file.has-preview {
+  padding-left: var(--space-2);
+}
+.chatw-file img {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+.chatw-file > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.chatw-file b {
+  overflow: hidden;
+  max-width: 220px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chatw-file small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.chatw-line {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+.chatw-input {
+  flex: 1;
+  min-height: var(--control-h);
+  max-height: 140px;
+  resize: none;
+  field-sizing: content;
+}
+.chatw-hint {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.chatw.is-phone .chatw-input {
+  font-size: var(--fs-lg);
+}
+.chatw.is-phone .chatw-compose {
+  padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom));
+}

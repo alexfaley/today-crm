@@ -1,0 +1,62 @@
+{
+  "name": "today-crm-desktop",
+  "productName": "today CRM Desktop",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Настольное приложение для today CRM",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "prepare-runtime": "node prepare.js",
+    "start": "npm run prepare-runtime && electron .",
+    "dist": "npm run prepare-runtime && electron-builder --mac --dir --publish never",
+    "dist:demo": "node prepare.js --demo && electron-builder --mac zip --publish never -c.mac.identity=- -c.mac.hardenedRuntime=false",
+    "dist:win": "npm run prepare-runtime && electron-builder --win --publish never",
+    "dist:linux": "npm run prepare-runtime && electron-builder --linux --publish never",
+    "test": "playwright test --config playwright.config.js"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "4.2.1",
+    "@playwright/test": "1.65.0",
+    "electron": "44.12.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "ru.today-agency.crm.desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "server-process.js",
+      "windows.js",
+      "tray.png"
+    ],
+    "extraResources": [
+      {
+        "from": "out/runtime",
+        "to": "runtime"
+      },
+      {
+        "from": "out/runtime/node_modules",
+        "to": "runtime/node_modules"
+      }
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "target": "dir",
+      "identity": null
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Office"
+    }
+  }
+}

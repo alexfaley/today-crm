@@ -1,0 +1,229 @@
+/* меню выбора воронки в шапке */
+.pipeline-picker {
+  position: relative;
+  min-width: 0;
+}
+.pipeline-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: 340px;
+  height: 38px;
+  padding: 0 var(--space-8);
+  margin-left: calc(var(--space-8) * -1);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+}
+.pipeline-picker-btn > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pipeline-picker-btn svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.pipeline-picker.open .pipeline-picker-btn svg {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .pipeline-picker-btn:hover {
+    background: var(--bg-soft);
+  }
+}
+.pipeline-picker.open .pipeline-picker-btn {
+  background: var(--bg-soft);
+}
+.pipeline-picker-btn:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 1px;
+}
+.pipeline-picker-menu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  left: -10px;
+  min-width: 300px;
+  max-width: min(420px, calc(100vw - 24px));
+  max-height: min(480px, calc(100vh - 90px));
+  overflow: auto;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.pipeline-picker-title {
+  padding: var(--space-8) var(--space-12) var(--space-6);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  color: var(--muted);
+}
+.pipeline-picker-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--row-h);
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  text-align: left;
+  font-size: var(--fs-body);
+  color: var(--text);
+  cursor: pointer;
+  outline: 0;
+}
+.pipeline-picker-menu button.active {
+  background: var(--accent-soft);
+}
+.pipeline-picker-menu button.selected {
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+.pipeline-picker-icon {
+  width: 18px;
+  flex: 0 0 18px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.pipeline-picker-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pipeline-picker-label small {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--muted);
+}
+.pipeline-picker-tail {
+  color: var(--accent);
+  flex: none;
+}
+.pipeline-picker-sep {
+  height: 1px;
+  margin: var(--space-6) var(--space-8);
+  background: var(--bg-soft);
+}
+@media (max-width: 760px) {
+  .pipeline-picker-btn {
+    max-width: 150px;
+    font-size: var(--fs-md);
+    letter-spacing: var(--tracking);
+  }
+  .pipeline-picker-menu {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: 64px;
+    min-width: 0;
+    max-width: none;
+  }
+}
+/* пункты меню не наследуют капс и разрядку заголовка шапки */
+.topbar .top-title .pipeline-picker-menu,
+.topbar .top-title .pipeline-picker-menu span {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+}
+.topbar .top-title .pipeline-picker-menu button.selected span {
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+.topbar .top-title .pipeline-picker-menu .pipeline-picker-label small {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.topbar .top-title .pipeline-picker-menu .pipeline-picker-title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  color: var(--muted);
+}
+/* телефон: название воронки сжимается с многоточием и не налезает на значки вида */
+@media (max-width: 760px) {
+  .top-title .pipeline-picker {
+    flex: 0 1 auto;
+    overflow: hidden;
+  }
+  .top-title .pipeline-picker-btn {
+    max-width: 100%;
+    margin-left: 0;
+    padding: 0 var(--space-6);
+    gap: var(--space-4);
+  }
+  .top-title .pipeline-picker.open {
+    overflow: visible;
+  }
+}
+@media (max-width: 760px) {
+  .top-title .pipeline-picker {
+    min-width: 76px;
+  }
+}
+/* самые узкие телефоны: у «Новой сделки» только плюс (подпись остаётся для экранных чтецов) */
+@media (max-width: 360px) {
+  .topbar .top-actions .btn-primary {
+    font-size: 0;
+    width: 42px;
+    min-width: 42px;
+    max-width: 42px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .topbar .top-actions .btn-primary svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+}
+.topbar .top-title,
+.topbar .top-title span {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text);
+}
+/* телефон до 470 px: на заголовок с переключателем вида остаётся около 130 px — плотнее промежуток, уже кнопки вида,
+   название воронки сжимается сильнее, и переключатель не налезает на лупу */
+@media (max-width: 470px) {
+  .topbar .top-title {
+    gap: var(--space-4);
+  }
+  .top-title .pipeline-picker {
+    min-width: 52px;
+  }
+  .top-title .view-switch .btn-icon {
+    width: 30px;
+  }
+}
+/* подзаголовок группы воронок: значок слоёв и имя мелким приглушённым */
+.pipeline-picker-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-12) var(--space-4);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+}

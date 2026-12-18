@@ -1,0 +1,208 @@
+/* Меню выбора (PickMenu, Select) и календарь срока (DueTimePicker) — общие для многих экранов, поэтому в главном
+   наборе (main.jsx). Раньше жили в стилях экрана сделки, который грузится отдельно: в Safari быстрое окно
+   на доске и выбор срока в массовых действиях открывались без оформления, пока не откроешь сделку. Порядок правил
+   прежний. Свои правила экранов (record-picker.css, task-list.css и др.) грузятся позже и уточняют эти. */
+.due-picker-panel.down {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
+.due-picker {
+  position: relative;
+  display: inline-block;
+}
+/* короткое меню срока (quick): над кнопкой или под ней */
+.due-picker-quick {
+  position: absolute;
+  left: 0;
+  z-index: 60;
+  min-width: 200px;
+}
+.due-picker-quick.is-up {
+  bottom: calc(100% + var(--space-4));
+}
+.due-picker-quick:not(.is-up) {
+  top: calc(100% + var(--space-4));
+}
+.due-picker-panel {
+  z-index: 60;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  display: grid;
+  grid-template-columns: 200px 290px 300px;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 460px;
+  max-height: calc(100vh - 2 * var(--space-8)); /* на совсем низком окне — по высоте экрана */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.due-picker-panel {
+  animation: popUpSolid 0.14s ease-out;
+}
+
+.pick-menu-list.has-search {
+  padding-top: 0;
+}
+.pick-menu-field .pick-menu-list {
+  left: 0;
+  min-width: 100%;
+  /* список шире поля, если пункты длиннее («ФОРУМ ПРЕЕМСТВЕННОСТИ» обрезался) */
+  width: max-content;
+  max-width: min(520px, calc(100vw - 32px));
+  z-index: 90;
+}
+.pick-menu-field .pick-menu-list > button {
+  /* длиннее 520 px — переносится на следующую строку, название видно целиком */
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pick-menu-list.down {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+.pick-menu-list > button svg {
+  visibility: hidden;
+  color: var(--accent);
+  flex: 0 0 14px;
+}
+
+.pick-menu-list {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: 220px;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  max-height: 320px;
+  overflow: auto;
+}
+.pick-menu-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: auto;
+  padding-left: var(--space-12);
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.pick-menu.pick-menu-field {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .due-picker-panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    height: auto;
+    max-height: 70vh;
+    overflow: auto;
+    width: min(320px, 90vw);
+  }
+}
+
+.pick-menu {
+  position: relative;
+  display: inline-block;
+}
+.pick-menu-button:not(.field) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--control-h-sm);
+  border: 0;
+  background: transparent;
+  padding: 0 var(--space-4);
+  font-size: var(--fs-body);
+  color: var(--accent);
+  cursor: pointer;
+}
+.pick-type .pick-menu-button {
+  color: var(--text);
+  font-weight: 700;
+}
+.pick-menu-button svg {
+  color: var(--muted);
+}
+.pick-menu-list > button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  border-radius: var(--radius);
+  padding: var(--space-8) var(--space-8);
+  font-size: var(--fs-body);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pick-menu-list > button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes popUpSolid {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: none;
+  }
+}
+.pick-menu-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+/* поиск и «ничего не нашли» в меню выбора (PickMenu, RecordPicker) — жили в стилях отчётов, которые грузятся
+   отдельно */
+.pick-menu-empty {
+  padding: var(--space-8);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.pick-menu-search::placeholder {
+  color: var(--muted);
+}
+.pick-menu-search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 calc(var(--space-6) * -1) var(--space-4);
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--text);
+  outline: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+@media (pointer: coarse) {
+  .pick-menu-search {
+    font-size: var(--fs-lg);
+  }
+}

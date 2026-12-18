@@ -1,0 +1,4 @@
+[mcp_servers.today-crm]
+url = "https://crm.example.test/api/mcp"
+bearer_token_env_var = "TODAY_CRM_TOKEN"
+tool_timeout_sec = 150

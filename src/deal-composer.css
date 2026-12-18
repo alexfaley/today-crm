@@ -1,0 +1,357 @@
+.deal-compose {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-8);
+}
+.deal-compose-modes {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.deal-compose-modes button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: var(--radius);
+  font-size: var(--fs-ui);
+  padding: var(--space-6) var(--space-8);
+}
+.deal-compose-modes button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.deal-compose-modes button:hover {
+  color: var(--accent);
+}
+.deal-compose-meta {
+  display: flex;
+  gap: var(--space-8);
+  align-items: end;
+}
+.deal-compose-meta label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.deal-compose-meta .deal-compose-subject {
+  flex: 1;
+  min-width: 0;
+}
+.deal-compose-entry {
+  display: flex;
+  gap: var(--space-8);
+  align-items: end;
+}
+.deal-compose-entry textarea {
+  min-width: 0;
+  flex: 1;
+}
+.deal-compose-entry .btn-primary {
+  flex: 0 0 auto;
+}
+.deal-compose-body > small {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.deal-communication {
+  position: relative;
+}
+.deal-communication p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .deal-compose-entry {
+    align-items: stretch;
+  }
+  .deal-compose-entry .btn-primary {
+    align-self: end;
+  }
+  .deal-compose-meta {
+    flex-wrap: wrap;
+  }
+  .deal-compose-meta .deal-compose-subject {
+    flex-basis: 100%;
+  }
+}
+.note-compose.deal-compose {
+  flex-direction: column;
+  align-items: stretch;
+}
+.note-compose.deal-compose .deal-compose-entry {
+  width: 100%;
+}
+.task-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.note-compose.deal-compose {
+  position: relative;
+  z-index: 30;
+}
+.deal-communication .communication-star {
+  position: static;
+  flex: none;
+  width: 26px;
+  margin-left: auto;
+}
+.rich-toolbar.has-lead .task-inline-meta {
+  flex: 0 1 auto;
+  gap: var(--space-6);
+}
+@media (hover: hover) {
+  .task-attach-inline:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+@media (hover: hover) {
+}
+.task-attach-inline:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 1px;
+}
+@media (max-width: 760px) {
+  .rich-toolbar.has-lead .task-inline-meta {
+    flex-basis: 100%;
+    border-right: 0;
+  }
+}
+
+.task-inline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+
+.communication-star {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  display: grid;
+  place-items: center;
+}
+.task-attach-inline {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.deal-compose-modes button.mode-task.active {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+.deal-compose-modes button.mode-preset.active {
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+.task-inline-meta select {
+  height: var(--control-h-sm);
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-body);
+  color: var(--accent);
+  cursor: pointer;
+}
+.deal-compose-modes button.mode-task {
+  font-weight: 700;
+  color: var(--accent);
+}
+.task-files button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+}
+.deal-communication.is-important {
+  background: var(--success-soft);
+  border-color: var(--success-line);
+}
+
+/* Форма сворачивается в одну строку, когда ленту листают вверх (DealComposer.jsx).
+   Строка «Примечание: введите текст» и сама форма — каждая в своей однорядной сетке 0fr ↔ 1fr: так ряд сжимается
+   до нуля по-настоящему (в общей сетке «1fr 0fr» верхний ряд вырастал до высоты формы, оставалась пустота, 24.11).
+   Пока форма открыта и не движется, её ничто не обрезает: окно срока и меню выпадают вверх за её край. */
+.note-compose.deal-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: padding 0.24s ease;
+}
+.note-compose.deal-compose.is-folded {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+.deal-compose-line-row,
+.deal-compose-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s ease;
+}
+.deal-compose-fold,
+.deal-compose.is-folded .deal-compose-line-row {
+  grid-template-rows: 1fr;
+}
+.deal-compose.is-folded .deal-compose-fold {
+  grid-template-rows: 0fr;
+}
+.deal-compose-line-clip,
+.deal-compose-body {
+  min-height: 0;
+}
+.deal-compose-line-clip,
+.deal-compose.is-folded .deal-compose-body,
+.deal-compose.is-moving .deal-compose-body {
+  overflow: hidden;
+}
+.deal-compose-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-8);
+}
+.deal-compose-line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-body);
+  line-height: var(--control-h);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.deal-compose.is-folded .deal-compose-line {
+  opacity: 1;
+}
+.deal-compose-line button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: inherit;
+}
+.deal-compose-line-type {
+  margin-left: var(--space-12);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.deal-compose-line-text {
+  flex: 1;
+  padding-right: var(--space-12);
+  color: var(--muted);
+  text-align: left;
+  cursor: text;
+}
+/* меню видов записи у ссылки свёрнутой строки — вверх, форма внизу экрана */
+.deal-compose-type-menu {
+  position: absolute;
+  z-index: 40;
+  bottom: calc(100% - var(--space-4));
+  left: var(--space-20);
+  min-width: 180px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .note-compose.deal-compose,
+  .deal-compose-line-row,
+  .deal-compose-fold,
+  .deal-compose-line {
+    transition: none;
+  }
+}
+
+/* Строка ввода в карточке сделки. Левый край один: вкладки, строка срока, рамка поля. Правый край один: строка
+   вкладок, последняя кнопка панели, рамка поля и край значка «×». Скрепка и кнопка отправки — внизу внутри рамки. */
+/* вкладки переносятся на вторую строку (узкая колонка) — «×» остаётся вверху справа */
+.deal-compose-tabs {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+.deal-compose-tabs > .deal-compose-modes {
+  align-self: center;
+}
+.deal-compose-tabs .task-cancel-icon {
+  flex: none;
+  margin-left: auto;
+  margin-right: calc((var(--icon-md) - var(--control-h)) / 2);
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+.task-inline-meta .meta-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+@media (min-width: 761px) {
+  /* строка вкладок высотой с «×» и на вкладках без него: строка срока не прыгает при смене вкладки */
+  .deal-compose-tabs {
+    min-height: var(--control-h);
+  }
+  .deal-compose-modes button {
+    font-size: var(--fs-lg);
+  }
+  .rich-input-foot .task-attach-inline {
+    height: var(--control-h-sm);
+  }
+  .deal-compose .rich-editable,
+  .deal-compose .ck-row {
+    font-size: var(--fs-ui);
+  }
+  .deal-compose .rich-input {
+    gap: var(--space-12);
+  }
+  .deal-compose .rich-toolbar-buttons {
+    margin-left: auto;
+  }
+  .rich-toolbar.has-lead .task-inline-meta {
+    gap: var(--space-20);
+  }
+}
+/* узкое окно (до 760 px, DealComposer narrow) — прежняя раскладка: скрепка в углу поля (inputAddon), «×» и широкая
+   кнопка под полем; поле 64 px с рамкой, как было */
+@media (max-width: 760px) {
+  .deal-compose .rich-editable-wrap:not(:has(.ck)) .rich-editable {
+    min-height: 62px;
+  }
+}
+
+/* примечание: кнопки оформления в правом конце строки вкладок, над полем отдельной строки нет */
+.deal-compose-tabs-tools {
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+}
+/* звонок, письмо, сообщение: направление и тема письма — слева в строке кнопок оформления */
+.rich-toolbar.has-lead .compose-comms-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.compose-comms-meta .compose-subject {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--control-h-sm);
+}

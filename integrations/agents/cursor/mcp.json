@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "today-crm": {
+      "url": "https://crm.example.test/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:TODAY_CRM_BEARER}"
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+.task-composer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-20);
+}
+.task-composer {
+  width: min(710px, 100%);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: var(--space-24) var(--space-32) var(--space-32);
+}
+.task-composer-entity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  margin-bottom: var(--space-8);
+  min-height: var(--control-h);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius);
+}
+.task-composer-entity input {
+  width: 100%;
+  height: var(--control-h);
+  border: 0;
+  box-shadow: none;
+  color: var(--text);
+}
+.task-composer-entity input::placeholder {
+  color: var(--muted);
+}
+.task-composer-selected {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--accent);
+}
+.task-composer-selected span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task-composer-selected small {
+  color: var(--muted);
+  margin-left: auto;
+}
+.task-composer-selected button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+}
+.task-composer-results {
+  position: absolute;
+  z-index: 10;
+  left: -1px;
+  right: -1px;
+  top: 36px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  max-height: 230px;
+  overflow: auto;
+}
+.task-composer-results button {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-12);
+  text-align: left;
+  color: var(--text);
+}
+.task-composer-results button:hover {
+  background: var(--accent-soft);
+}
+.task-composer-results small {
+  color: var(--muted);
+}
+.task-composer-results p {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  padding: 0 var(--space-12);
+}
+.task-composer-body {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-height: 147px;
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius);
+  padding: var(--space-12) var(--space-16) var(--space-16);
+}
+.task-composer-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  gap: var(--space-8);
+}
+.task-composer-row > span {
+  white-space: nowrap;
+}
+.task-composer-date {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-h);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-body);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.task-composer-owner {
+  border: 0;
+  background: var(--surface);
+  color: var(--accent);
+  padding: var(--space-4) var(--space-2);
+  font-size: var(--fs-body);
+  max-width: 240px;
+}
+/* срок, исполнитель и тип — в строке кнопок поля (toolbarLead), [Ж] и «Чек-лист» прижаты вправо, как в карточке
+   сделки; не помещаются — переносятся на следующую строку и тоже стоят справа */
+.task-composer .rich-toolbar.has-lead {
+  gap: var(--space-8);
+}
+.task-composer .rich-toolbar-buttons {
+  margin-left: auto;
+}
+@media (min-width: 761px) {
+  /* текст поля и пункты — 14 px, как в карточке сделки (deal-composer.css) */
+  .task-composer .rich-editable,
+  .task-composer .ck-row {
+    font-size: var(--fs-ui);
+  }
+}
+/* чек-лист существующей задачи внутри рамки поля: свои поля блока обнуляем */
+.task-composer-ck .task-checklist {
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+}
+.task-composer-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: var(--space-6);
+}
+.task-composer-actions button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 700;
+  padding: var(--space-8) var(--space-2);
+  font-size: var(--fs-body);
+}
+.task-composer-entity input,
+.task-composer-selected,
+.task-composer-results button {
+  font-size: var(--fs-lg);
+}

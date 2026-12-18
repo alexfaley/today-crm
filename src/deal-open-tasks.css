@@ -1,0 +1,200 @@
+.deal-open-tasks-box {
+  margin-top: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.open-tasks-strip-row,
+.open-tasks-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s ease;
+}
+.open-tasks-fold,
+.deal-open-tasks-box.is-folded .open-tasks-strip-row {
+  grid-template-rows: 1fr;
+}
+.deal-open-tasks-box.is-folded .open-tasks-fold {
+  grid-template-rows: 0fr;
+}
+.open-tasks-strip-clip,
+.open-tasks-fold > .deal-open-tasks {
+  min-height: 0;
+  overflow: hidden;
+}
+.open-tasks-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-6) var(--space-12);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.deal-open-tasks-box.is-folded .open-tasks-strip {
+  opacity: 1;
+}
+.open-tasks-strip b {
+  color: var(--text);
+}
+.deal-open-tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .open-tasks-strip-row,
+  .open-tasks-fold,
+  .open-tasks-strip {
+    transition: none;
+  }
+}
+.open-task {
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-6) var(--space-12);
+}
+.open-task:last-child {
+  border-bottom: 0;
+}
+.open-task-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 28px;
+  color: var(--muted);
+}
+.open-task-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-ui);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.open-task-text .open-task-title,
+.open-task-text .open-task-title > div {
+  display: inline;
+}
+.open-task-when {
+  color: var(--muted);
+}
+.open-task.is-today .open-task-line,
+.open-task.is-today .open-task-when,
+.open-task.is-today .open-task-text {
+  color: var(--success);
+}
+/* просроченная строка — красный текст, рамка серая, как у остальных; красная рамка — только
+   у карточки просроченной задачи в ленте (deal-feed.css) */
+.open-task.is-overdue .open-task-line,
+.open-task.is-overdue .open-task-when,
+.open-task.is-overdue .open-task-text b {
+  color: var(--danger);
+}
+.open-task-star {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.open-task-star.on {
+  color: var(--success);
+}
+.open-task-done {
+  flex: none;
+  border-color: var(--success-line);
+  color: var(--success);
+}
+@media (hover: hover) {
+  .open-task-text:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .open-task-star:hover {
+    color: var(--success);
+  }
+}
+.open-task-complete {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-6) 0 var(--space-4) var(--space-24);
+}
+.open-task-complete .field {
+  flex: 1;
+  min-width: 0;
+}
+.open-task-complete .btn {
+  flex: none;
+}
+@media (max-width: 760px) {
+  .open-task {
+    padding: var(--space-6) var(--space-12);
+  }
+  .open-task-text {
+    white-space: normal;
+  }
+  .open-task-line {
+    flex-wrap: wrap;
+  }
+}
+.open-task-files {
+  margin: var(--space-4) 0 var(--space-2) var(--space-24);
+}
+
+/* «Ещё N задач: до 15.12» — остаток длинного списка, раскрывается щелчком */
+.open-task-more button {
+  width: 100%;
+  padding: var(--space-6) var(--space-12);
+  border: 0;
+  background: var(--page-bg);
+  color: var(--accent);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  text-align: left;
+  cursor: pointer;
+}
+.open-tasks-strip .open-tasks-overdue {
+  color: var(--danger);
+}
+/* значок задачи в срок — зелёный, просроченной — красный, как полоса в ленте */
+.open-task.is-future .open-task-line > svg:first-child,
+.open-task.is-today .open-task-line > svg:first-child {
+  color: var(--success);
+}
+/* «в ленте» — к карточке задачи в истории справа (было в стилях вкладки задач) */
+.open-task-feed {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .open-task-feed:hover {
+    color: var(--accent);
+  }
+}

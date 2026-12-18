@@ -1,0 +1,70 @@
+.mailing-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 900px;
+  max-height: calc(100vh - var(--space-48));
+  overflow-y: auto;
+  padding: var(--space-16);
+  margin: 0 auto;
+  color: var(--text);
+  font-size: var(--fs-ui);
+  overflow-wrap: anywhere;
+}
+.mailing-page h2,
+.mailing-panel h3,
+.mailing-hint {
+  margin: 0;
+}
+.mailing-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: var(--space-16);
+  border-radius: var(--radius);
+}
+.mailing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-12);
+  align-items: center;
+}
+.mailing-panel label {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.mailing-panel .field {
+  width: 100%;
+  min-width: 0;
+}
+.mailing-line,
+.mailing-actions {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mailing-line {
+  justify-content: space-between;
+}
+.mailing-page small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.mailing-hint {
+  padding: var(--space-12);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  white-space: pre-wrap;
+}
+.mailing-people {
+  margin: 0;
+  padding-left: var(--space-32);
+}
+.mailing-people li {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--line);
+}

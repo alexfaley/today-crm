@@ -1,0 +1,85 @@
+# today CRM: выпуск версии (docs/UPDATES.md). Тег vX.Y.Z → образы CRM и обновлятора в GitHub Container
+# Registry, подпись cosign без ключей (подписант — этот файл в этом репозитории), выпуск на GitHub с текстом из тега.
+# Обновлятор у пользователей ставит только образ с этой подписью. Замечания проверки безопасности:
+# действия закреплены по SHA, сборка — без прав на запись, права на реестр и подпись — только у публикации.
+name: release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Выпуск только из тега, подписанного ключом из .github/allowed_signers (git tag -s, docs/UPDATES.md):
+      # неподписанный или чужой тег останавливает выпуск до сборки образов.
+      - name: Тег подписан ключом выпуска
+        run: |
+          test "$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")" = tag || { echo "Тег $GITHUB_REF_NAME без подписи: выпуск — только git tag -s"; exit 1; }
+          git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile=.github/allowed_signers verify-tag "$GITHUB_REF_NAME"
+      - name: Тег совпадает с версией в package.json
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          test "$V" = "$(node -p "require('./package.json').version")" || { echo "Тег $GITHUB_REF_NAME, а в package.json другая версия"; exit 1; }
+      - name: Образы
+        run: |
+          docker build --pull --build-arg TODAY_CRM_COMMIT="${GITHUB_SHA::7}" -t today-crm:release .
+          docker build --pull -f deploy/updater/Dockerfile -t today-crm-updater:release .
+          docker save today-crm:release today-crm-updater:release | gzip > images.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: images
+          path: images.tar.gz
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: images
+      - name: В реестр
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          REPO="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          gunzip -c images.tar.gz | docker load
+          docker tag today-crm:release "$REPO:$V"
+          docker tag today-crm-updater:release "$REPO-updater:$V"
+          docker push -q "$REPO:$V"
+          docker push -q "$REPO-updater:$V"
+          # digest именно из реестра: первым в RepoDigests может стоять локальное имя (today-crm@sha256:…), с ним
+          # cosign идёт на Docker Hub (выпуск 0.4.0)
+          digest() { docker inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$1:$V" | grep -m1 "^$1@sha256:"; }
+          APP=$(digest "$REPO") && UPD=$(digest "$REPO-updater") || { echo "Нет digest из реестра"; exit 1; }
+          echo "APP=$APP" >> "$GITHUB_ENV"
+          echo "UPD=$UPD" >> "$GITHUB_ENV"
+      - name: Подпись cosign
+        run: |
+          docker run --rm -e ACTIONS_ID_TOKEN_REQUEST_URL -e ACTIONS_ID_TOKEN_REQUEST_TOKEN -e DOCKER_CONFIG=/docker \
+            -v "$HOME/.docker/config.json:/docker/config.json:ro" \
+            ghcr.io/sigstore/cosign/cosign:v3.1.6@sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769 \
+            sign --yes "$APP" "$UPD"
+      - name: Выпуск на GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # текст выпуска — из аннотированного тега (git tag -a); у простого тега текста нет — стоп
+          REF=$(gh api "repos/$GITHUB_REPOSITORY/git/refs/tags/$GITHUB_REF_NAME")
+          test "$(jq -r .object.type <<<"$REF")" = tag || { echo "Тег без текста: ставьте git tag -a"; exit 1; }
+          NOTES=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$(jq -r .object.sha <<<"$REF")" -q .message)
+          printf '%s\n\nОбразы:\n- %s\n- %s\n' "$NOTES" "$APP" "$UPD" > notes.md
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --notes-file notes.md \
+            --title "today CRM ${GITHUB_REF_NAME#v}"

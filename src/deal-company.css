@@ -1,0 +1,96 @@
+.deal-company {
+  border-top: 1px solid var(--line);
+  margin: 0 calc(var(--space-24) * -1);
+  padding: var(--space-16) var(--space-24) var(--space-24);
+}
+.deal-company h2 {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 var(--space-12);
+}
+.deal-company-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.deal-company-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-8);
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--accent);
+}
+.deal-company-title:hover {
+  background: var(--accent-soft);
+}
+.deal-company-title b {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deal-company-title > svg {
+  color: var(--muted);
+}
+/* буквы имени компании в тонкой рамке */
+.deal-company-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-brand);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+.deal-company-details {
+  padding: var(--space-6) var(--space-12) var(--space-8) var(--space-48);
+  border-top: 1px solid var(--line);
+  background: var(--accent-soft);
+}
+.deal-company-details > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-4) 0;
+  font-size: var(--fs-xs);
+}
+.deal-company-details span {
+  color: var(--muted);
+}
+.deal-company-details b {
+  color: var(--text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.deal-company-details a {
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.deal-company-details a:hover {
+  text-decoration: underline;
+}
+.deal-company-details a svg {
+  vertical-align: -2px;
+}
+@media (max-width: 760px) {
+  .deal-company {
+    margin-left: calc(var(--space-16) * -1);
+    margin-right: calc(var(--space-16) * -1);
+    padding-left: var(--space-16);
+    padding-right: var(--space-16);
+  }
+}

@@ -1,0 +1,994 @@
+.deal-detail .detail-hero {
+  position: relative;
+}
+.deal-detail .detail-heading h1 {
+  cursor: text;
+}
+.deal-detail .detail-heading h1:hover {
+  color: var(--accent-soft);
+}
+.deal-title-edit {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  gap: var(--space-4);
+}
+.deal-title-edit input {
+  min-width: 0;
+  width: 100%;
+  font-weight: 700;
+}
+.deal-hero-menu {
+  position: absolute;
+  z-index: 12;
+  top: 48px;
+  right: 16px;
+  min-width: 200px;
+}
+.deal-stage-picker {
+  position: relative;
+  padding: 0 0 var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.deal-stage-picker small {
+  font-size: var(--fs-xs);
+  color: var(--dark-muted);
+}
+.deal-stage-picker > button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text-inverse);
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: var(--fs-body);
+}
+.deal-stage-picker > button:hover {
+  color: var(--dark-text);
+}
+/* воронка, этап и причина отказа без права правки: подпись, не кнопка (гость) */
+.deal-stage-picker > button.is-readonly,
+.deal-stage-picker > button.is-readonly:hover {
+  cursor: default;
+  opacity: 1;
+  color: var(--text-inverse);
+}
+.deal-stage-picker > .deal-pipeline-button.is-readonly:hover {
+  color: var(--dark-muted);
+}
+.deal-stage-menu {
+  position: absolute;
+  z-index: 10;
+  top: 48px;
+  left: 0;
+  right: 0;
+  max-height: 330px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+.deal-stage-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  padding: var(--space-8) var(--space-12);
+}
+.deal-stage-menu button:hover,
+.deal-stage-menu button.selected {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+.deal-stage-menu i {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border-radius: var(--radius);
+}
+.deal-inline-row {
+  display: grid;
+  align-items: start;
+  gap: var(--space-8);
+}
+.deal-inline-label {
+  padding-top: var(--space-4);
+}
+.deal-inline-value {
+  min-width: 0;
+}
+.deal-inline-display {
+  display: flex;
+  align-items: center;
+  min-height: 29px;
+}
+.deal-inline-text {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  background: none;
+  border: 1px solid transparent;
+  padding: var(--space-4) var(--space-4);
+  margin-left: calc(var(--space-4) * -1);
+}
+.deal-inline-text:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.deal-inline-text.is-readonly {
+  cursor: default;
+}
+.deal-inline-text.is-readonly:hover {
+  border-color: transparent;
+  background: none;
+}
+.deal-inline-open {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  transform: rotate(-90deg);
+  padding: var(--space-2);
+}
+.deal-inline-open:hover {
+  color: var(--accent);
+}
+.deal-inline-editor {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.deal-inline-editor input,
+.deal-inline-editor select,
+.deal-inline-editor textarea {
+  min-width: 0;
+  width: 100%;
+}
+.deal-inline-editor textarea {
+  resize: vertical;
+}
+.deal-inline-editor > button {
+  flex: 0 0 25px;
+  width: 25px;
+  height: var(--control-h-sm);
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.deal-inline-editor > button:last-child {
+  background: var(--bg-soft);
+  color: var(--muted);
+}
+.deal-related-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-round);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.deal-detail .timeline-item {
+  flex-shrink: 0;
+}
+.deal-detail .timeline-item:not(.note-card):not(.task-card) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: var(--space-4) var(--space-12);
+  color: var(--muted);
+}
+.deal-detail .timeline-item:not(.note-card):not(.task-card) .timeline-icon {
+  display: none;
+}
+.deal-detail .timeline-item:not(.note-card):not(.task-card) p {
+  font-size: var(--fs-xs);
+  margin: 0;
+  color: var(--muted);
+}
+.deal-detail .timeline-item:not(.note-card):not(.task-card) small {
+  display: none;
+}
+
+.deal-delete-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-20);
+}
+.deal-delete-confirm {
+  width: min(460px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-24) var(--space-24);
+}
+.deal-delete-confirm h2 {
+  font-size: var(--fs-lg);
+  color: var(--text);
+  margin: 0 0 var(--space-12);
+}
+.deal-delete-confirm p {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: var(--lh);
+  margin: 0 0 var(--space-20);
+}
+.deal-delete-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-12);
+}
+.deal-delete-hint {
+  margin-right: auto;
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+/* причина закрытия в окне удаления: список со своей прокруткой, если причин много */
+.deal-delete-reason {
+  margin: 0 0 var(--space-20);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-12) var(--space-12) var(--space-4);
+  max-height: 320px;
+  overflow: auto;
+}
+.deal-delete-reason strong {
+  display: block;
+  margin-bottom: var(--space-6);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking);
+}
+.deal-delete-actions button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--fs-sm);
+}
+
+.deal-related-deals {
+  padding: var(--space-20) var(--space-20);
+  overflow: auto;
+}
+.deal-related-deals h2 {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin: 0 0 var(--space-16);
+  font-weight: 700;
+}
+.deal-related-deals > button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  align-items: stretch;
+  text-align: left;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-8);
+  padding: var(--space-12) var(--space-12);
+  color: var(--text);
+}
+.deal-related-deals > button:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.deal-related-deal-name {
+  color: var(--accent);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.deal-related-deal-name small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  margin-top: var(--space-2);
+}
+.deal-related-deal-stage {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.deal-related-deal-stage i {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius);
+  display: block;
+}
+.deal-related-deals b {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.deal-related-deals p {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: var(--lh);
+}
+.deal-stage-picker .deal-loss-reason {
+  justify-content: flex-start;
+  gap: var(--space-4);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--accent-line);
+}
+.deal-stage-picker .deal-loss-reason:hover {
+  color: var(--text-inverse);
+}
+.deal-stage-age {
+  font-style: normal;
+  font-weight: 400;
+  margin-left: var(--space-2);
+  color: var(--muted);
+}
+/* Панель причин отказа — в том же виде, что меню «…»: карточка с тенью, заголовок,
+   подсказка, список причин, «Отмена» внизу. Открывается из этапа и из пункта «Закрыть сделку» */
+.deal-reason-menu {
+  position: absolute;
+  z-index: 13;
+  top: 64px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: min(480px, calc(100vh - 2 * var(--space-64)));
+  overflow: hidden;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  animation: popUpSolid 0.14s ease-out;
+}
+.deal-reason-menu.deal-close-menu {
+  top: 48px;
+  left: auto;
+  right: 16px;
+  width: min(320px, calc(100vw - 2 * var(--space-24)));
+}
+.deal-reason-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-12) var(--space-8);
+  border-bottom: 1px solid var(--line);
+}
+.deal-reason-head strong {
+  color: var(--text);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+}
+.deal-reason-head small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+}
+.deal-stage-reason .deal-reason-head strong {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+.deal-reason-foot {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-8) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.deal-detail .timeline-task {
+  width: 100%;
+  text-align: left;
+  align-items: flex-start;
+  color: var(--text);
+  background: var(--surface);
+  border-left: 3px solid var(--success-line);
+}
+
+.timeline-task-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.timeline-task-body strong {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+.timeline-task-result {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: var(--lh);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.deal-detail .timeline-task {
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  padding: var(--space-12) var(--space-12);
+  cursor: default;
+}
+
+.deal-detail .timeline-task:hover {
+  background: var(--surface);
+  border-color: var(--danger-line);
+}
+
+.deal-detail .timeline-task .timeline-icon {
+  border-color: var(--danger-line);
+  color: var(--danger);
+}
+.deal-detail .timeline-task .timeline-task-body {
+  flex: 1;
+  gap: var(--space-4);
+}
+.timeline-task-title {
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font-size: var(--fs-sm);
+  padding: 0;
+  line-height: var(--lh);
+}
+.timeline-task-title:hover {
+  color: var(--accent-hover);
+}
+.timeline-task-title strong {
+  color: var(--text);
+  margin-right: var(--space-6);
+}
+.timeline-task-complete {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+.timeline-task-complete input {
+  flex: 1;
+  min-width: 0;
+}
+
+.deal-detail .detail-timeline {
+  min-height: 0;
+}
+.deal-detail .timeline-scroll {
+  min-height: 0;
+  gap: var(--space-2);
+}
+.deal-detail .note-compose {
+  flex: 0 0 auto;
+}
+
+.deal-stage-picker > .deal-pipeline-button {
+  justify-content: flex-start;
+  gap: var(--space-4);
+  align-self: flex-start;
+  font-weight: 400;
+  font-size: var(--fs-md);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking);
+}
+.deal-stage-picker > .deal-pipeline-button:hover {
+  color: var(--text-inverse);
+}
+.deal-pipeline-menu {
+  position: absolute;
+  z-index: 12;
+  top: 20px;
+  left: 0;
+  right: 0;
+  max-height: 250px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+.deal-pipeline-menu button {
+  display: block;
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font-size: var(--fs-xs);
+}
+.deal-pipeline-menu button:hover,
+.deal-pipeline-menu button.selected {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+/* порядок полей сделки — режим администратора */
+.deal-fields-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-16);
+}
+.deal-more-fields {
+  display: block;
+  margin: var(--space-4) 0 var(--space-6);
+}
+.deal-field-order {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-4) 0 var(--space-8);
+}
+.deal-field-order-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-4) var(--space-24);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.deal-field-order-head b {
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.deal-field-order-head span {
+  flex: 1;
+}
+.deal-field-order-head button {
+  height: var(--control-h);
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  cursor: pointer;
+}
+.dfo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.dfo-row.dragging {
+  opacity: 0.45;
+}
+.dfo-grip {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 40px;
+  flex: 0 0 22px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: grab;
+  padding: 0;
+  border-radius: var(--radius);
+}
+.dfo-grip:focus-visible {
+  outline: 2px solid var(--accent-line);
+}
+@media (hover: hover) {
+  .dfo-row:hover .dfo-grip {
+    color: var(--muted);
+  }
+}
+.dfo-box {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: grab;
+  user-select: none;
+}
+.dfo-box span {
+  font-size: var(--fs-body);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dfo-box em {
+  font-style: normal;
+  font-size: var(--fs-body);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* галочка «видно в сделке всегда»: серая — поле под «ещё», синяя — поле видно всегда */
+.dfo-shown {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  color: var(--line);
+}
+.dfo-shown.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+@media (hover: hover) {
+  .dfo-shown:not(.on):hover {
+    border-color: var(--accent-line);
+    color: var(--accent);
+  }
+}
+.dfo-add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  align-self: flex-start;
+  margin-left: var(--space-24);
+  height: var(--control-h);
+  padding: 0 var(--space-16);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .dfo-add:hover {
+    border-color: var(--accent-line);
+    color: var(--accent);
+  }
+}
+.deal-field-order .field-add-row {
+  margin-left: var(--space-24);
+}
+.deal-detail .timeline-item.timeline-system {
+  padding: var(--space-2) var(--space-12);
+}
+.deal-no-tasks {
+  padding-top: var(--space-8);
+}
+.deal-detail .timeline-item.timeline-system:not(.note-card):not(.task-card) p {
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+
+.deal-inline-fields .deal-inline-display {
+  min-height: 26px;
+}
+.deal-inline-fields .deal-inline-text {
+  padding: var(--space-2) var(--space-4);
+}
+.timeline-task-title .rich-text {
+  display: inline;
+  font-size: inherit;
+}
+.timeline-task-title strong::after {
+  content: ' —';
+}
+.timeline-task .timeline-task-title {
+  color: var(--text);
+  text-align: left;
+}
+.timeline-task .timeline-task-title .rich-text {
+  color: var(--text);
+}
+.timeline-task .timeline-task-title:hover .rich-text {
+  color: var(--accent);
+}
+.timeline-task .timeline-task-result {
+  font-size: var(--fs-body);
+}
+/* «Все события» и «Поставить задачу» одной высоты */
+.deal-detail .timeline-head .history-filter > .btn-menu {
+  --control-h: var(--deal-col-h);
+  padding: 0 var(--space-12);
+  font-size: var(--fs-ui);
+}
+.deal-detail .timeline-head .deal-timeline-add {
+  width: var(--deal-col-w);
+  height: var(--deal-col-h);
+  margin-right: var(--deal-col-inset);
+  justify-content: center;
+}
+.deal-detail .timeline-task-complete {
+  gap: var(--space-12);
+}
+.deal-detail .deal-compose-entry {
+  gap: var(--space-12);
+  align-items: flex-end;
+}
+@media (max-width: 760px) {
+  .deal-detail .timeline-task-complete {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .deal-detail .deal-compose-entry,
+  .detail-layout:not(.deal-detail) .note-compose {
+    flex-wrap: wrap;
+  }
+  /* узкое окно: под полем «×», за ним широкая кнопка отправки (DealComposer, narrow) */
+  .deal-detail .deal-compose-entry > .btn-primary {
+    order: 2;
+  }
+  .deal-detail .deal-compose-entry > .task-cancel-icon {
+    order: 1;
+    align-self: flex-end;
+    flex: 0 0 auto;
+  }
+}
+.deal-detail .timeline-task.completed .timeline-icon {
+  border-color: var(--line);
+  color: var(--muted);
+}
+.deal-detail .deal-compose-entry .rich-input {
+  overflow: visible;
+}
+@media (min-width: 761px) {
+  .deal-detail .deal-compose-entry .rich-toolbar.has-lead {
+    position: relative;
+    z-index: 1;
+  }
+}
+.deal-detail .timeline-item.deal-communication {
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-12);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  align-items: center;
+}
+.deal-detail .timeline-task.pending .timeline-icon {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+.deal-detail .timeline-task.overdue .timeline-icon {
+  border-color: var(--danger-line);
+  color: var(--danger);
+}
+.deal-detail .timeline-item.timeline-system p {
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  color: var(--text);
+}
+.timeline-task .timeline-task-title .rich-text ul {
+  margin: var(--space-6) 0 var(--space-2);
+}
+.timeline-important {
+  color: var(--success);
+  font-weight: 700;
+}
+.deal-stage-bar {
+  display: flex;
+  gap: var(--space-2);
+  height: 4px;
+  margin-top: var(--space-8);
+}
+.timeline-system time {
+  color: var(--muted);
+}
+.timeline-task-title .rich-text div {
+  display: inline;
+}
+
+.timeline-task .timeline-task-title,
+.timeline-task .timeline-task-title strong,
+.timeline-task .timeline-task-title .rich-text {
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+.detail-layout:not(.deal-detail) .note-compose > .btn-primary {
+  flex: 0 0 180px;
+  width: 180px;
+  margin-right: var(--space-12);
+}
+
+.deal-inline-editor .pick-menu-field {
+  flex: 1;
+  min-width: 0;
+}
+/* поле выбора во всю ширину строки, список по ширине поля */
+.deal-inline-editor .pick-menu-field .pick-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: 100%;
+  height: var(--control-h-sm);
+}
+
+.deal-stage-bar i {
+  flex: 1;
+  border-radius: var(--radius);
+}
+/* подсказка — по тексту поля (is-empty), а не по :empty: после щелчка или стёртого текста браузер оставляет
+   в поле невидимый перевод строки, и :empty переставал срабатывать. Подсказка лежит поверх
+   поля, курсор стоит в начале строки */
+.timeline-task .timeline-task-body > small {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.timeline-task .timeline-task-title strong {
+  color: var(--text);
+}
+.deal-stage-bar i {
+  background: var(--dark-line);
+}
+.deal-inline-fields {
+  padding-top: var(--space-8);
+}
+.detail-layout:not(.deal-detail) .note-compose textarea {
+  flex: 1;
+}
+@media (max-width: 760px) {
+  .deal-detail .deal-compose-entry > .rich-editable,
+  .deal-detail .deal-compose-entry > div:first-child,
+  .detail-layout:not(.deal-detail) .note-compose textarea {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+.timeline-system b {
+  font-weight: 400;
+  color: var(--muted);
+}
+.deal-detail .timeline-item.note-card,
+.deal-detail .timeline-item.task-card,
+.deal-detail .deal-note {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  background: var(--surface);
+}
+.deal-note p,
+.timeline-item p {
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+.deal-note small,
+.timeline-item small {
+  font-size: var(--fs-md);
+  color: var(--muted);
+}
+.deal-no-tasks span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-12);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: var(--fs-ui);
+}
+.deal-no-tasks svg {
+  color: var(--warning);
+}
+.deal-no-tasks button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.timeline-task.is-important {
+  background: var(--success-soft);
+  border-color: var(--success-line);
+}
+.deal-detail .timeline-item.deal-communication.is-important {
+  background: var(--success-soft);
+  border: 1px solid var(--success-line);
+}
+.detail-id,
+.detail-tabs button,
+.deal-stage-picker > .deal-pipeline-button,
+.detail-hero .deal-stage-age {
+  color: var(--dark-muted);
+}
+.entity-detail .note-compose,
+.detail-layout:not(.deal-detail) .note-compose {
+  display: flex;
+  gap: var(--space-12);
+  align-items: flex-end;
+}
+@media (max-width: 760px) {
+  .deal-detail .timeline-task-complete input {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 760px) {
+  .deal-detail .deal-compose-entry > .btn-primary,
+  .detail-layout:not(.deal-detail) .note-compose > .btn-primary {
+    flex: 1 1 auto;
+    width: auto;
+    margin-right: 0;
+  }
+}
+@media (max-width: 760px) {
+  .deal-detail .timeline-head .deal-timeline-add,
+  .timeline-head .entity-add-task {
+    width: auto;
+    margin-right: 0;
+    padding: 0 var(--space-12);
+  }
+}
+.deal-detail .timeline-task.is-important,
+.deal-detail .timeline-task.is-important:hover {
+  background: var(--success-soft);
+  border-color: var(--success-line);
+}
+.deal-detail .timeline-task.completed,
+.deal-detail .timeline-task.completed:hover {
+  border-color: var(--line);
+  border-left-color: var(--line);
+}
+/* правая колонка кнопок по одной линии — «Поставить задачу», «Выполнить», «Добавить» одной ширины и высоты,
+   правый край по внутреннему краю карточек (рамка 1px + отступ 12px) */
+.deal-detail {
+  --deal-col-w: 180px;
+  --deal-col-inset: 13px;
+  --deal-col-h: 40px;
+}
+/* должность без контакта — серый прочерк: должность хранится у контакта */
+.deal-inline-empty {
+  padding-top: var(--space-4);
+  color: var(--muted);
+}
+/* «У контакта есть открытая сделка в этой воронке» — готовая плашка .dupe-hint (src/duplicates.css), здесь отступы */
+.deal-open-twin {
+  margin: var(--space-12) var(--space-24) 0;
+}
+/* разделы меню воронки в сделке — как в меню у пользователя */
+.deal-pipeline-menu {
+  max-height: min(420px, calc(100vh - 220px));
+}
+.deal-pipeline-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-12) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.deal-pipeline-menu button.is-in-group {
+  padding-left: calc(var(--space-12) + var(--space-16));
+}

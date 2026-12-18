@@ -1,0 +1,30 @@
+name: Ошибка
+description: Сообщить о поломке или неверном поведении
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Ваши действия, ожидаемый результат и то, что получилось на деле.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыть …
+        2. Нажать …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия и окружение
+      description: Версия today CRM, способ запуска (Node.js или Docker), браузер.
+  - type: textarea
+    id: shots
+    attributes:
+      label: Скриншоты и журнал
+      description: Пароли, ключи и данные клиентов закройте.

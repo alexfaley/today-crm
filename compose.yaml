@@ -1,0 +1,25 @@
+# today CRM на своём сервере: docker compose up -d --build. CRM слушает только 127.0.0.1 — наружу её открывает
+# обратный прокси (Caddy, nginx) с HTTPS. Данные и копии — в томах today-crm-data и today-crm-backups.
+services:
+  today-crm:
+    image: today-crm:local
+    build: .
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${TODAY_CRM_PORT:-3001}:3001'
+    volumes:
+      - today-crm-data:/app/data
+      - today-crm-backups:/app/backups
+    environment:
+      TODAY_CRM_WEBHOOK_ALLOWED_HOSTS: ${TODAY_CRM_WEBHOOK_ALLOWED_HOSTS:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      # 1 — только за своим прокси (Caddy, nginx на этой машине): иначе адрес посетителя подделывается заголовком
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      # неудачные входы для fail2ban — в томе данных (docs/admin/fail2ban.md)
+      AUTH_LOG_FILE: ${AUTH_LOG_FILE:-/app/data/auth.log}
+      # приглашения гостей: клиенты и консультанты по ссылке (docs/admin/users.md); 0 — выключить
+      TODAY_CRM_GUESTS: ${TODAY_CRM_GUESTS:-1}
+
+volumes:
+  today-crm-data:
+  today-crm-backups:

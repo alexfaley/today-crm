@@ -1,0 +1,1753 @@
+/* шрифты: PT Sans (ParaType) для интерфейса, Geist для подписи под знаком today CRM; оба SIL OFL 1.1,
+   файлы и лицензии в assets/fonts; PT Sans — в WOFF2 из исходных TTF без изменений набора знаков */
+@font-face {
+  font-family: 'PT Sans';
+  src: url('./assets/fonts/PT_Sans-Web-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PT Sans';
+  src: url('./assets/fonts/PT_Sans-Web-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* базовые стили: нижний слой каскада — любой стиль компонента сильнее их */
+@layer base {
+  :root {
+    font-family: var(--font);
+    color: var(--text);
+    font-synthesis: none;
+    background: var(--page-bg);
+  }
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  /* CRM — рабочее приложение, не мобильный сайт: пружины у краёв страницы и лент нет */
+  html,
+  body,
+  .timeline-scroll {
+    overscroll-behavior: none;
+  }
+  /* страница не уезжает вбок жестом тачпада (в Safari при масштабе Cmd+плюс окно уже страницы, и
+     вся оболочка с меню и шапкой сдвигалась влево). Программный сдвиг (focus, scrollIntoView) останавливает
+     overflow: clip у .app-shell и .main; здесь — запрет прокрутки жестом; внутренние ленты и таблицы листаются сами */
+  html {
+    overflow-x: clip;
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  /* тёмная тема: поле без своего оформления берёт фон того, на чём лежит, и ровную рамку цвета линии — без серого
+     фона и светлой «вдавленной» рамки браузера */
+  :root[data-theme='graphite'] :is(input, select, textarea) {
+    background-color: transparent;
+    border-color: var(--line);
+    border-style: solid;
+  }
+  button {
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea {
+    outline: none;
+  }
+  .center-load {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .app-shell {
+    display: flex;
+    width: 100%;
+    /* dvh — видимая высота окна: Safari считает 100vh по окну вместе с полосами и панелями, документ становился выше окна */
+    height: 100vh;
+    height: 100dvh;
+    /* clip, а не hidden: hidden программно прокручивается (focus, scrollIntoView, Tab к полю за краем сдвигали оболочку
+       вместе с меню и шапкой, когда окно уже страницы, например при масштабе Cmd+плюс), clip — нет */
+    overflow: clip;
+  }
+  .side {
+    width: 66px;
+    flex: 0 0 66px;
+    display: flex;
+    flex-direction: column;
+    z-index: 30;
+    background: var(--dark-side);
+    border-right: 1px solid var(--dark-line);
+  }
+  .account-avatar {
+    height: 66px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    border-bottom: 1px solid var(--dark-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+  }
+  .main {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    height: 65px;
+    min-height: 65px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-20) 0 var(--space-24);
+    gap: var(--space-16);
+  }
+  .top-search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    color: var(--muted);
+    flex: 1;
+    /* строка поиска и область, открывающая фильтр, — почти до суммы сделок */
+    max-width: none;
+    position: relative;
+    z-index: 45;
+  }
+  .top-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    white-space: nowrap;
+  }
+
+  .hamburger {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--text);
+  }
+  .board {
+    flex: 1;
+    display: flex;
+    overflow: auto;
+    gap: var(--space-12);
+  }
+  .column {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .column-head {
+    border-bottom: 2px solid var(--line);
+    text-align: center;
+    height: auto;
+    border-bottom-width: 3px;
+    min-height: 56px;
+    padding: var(--space-8) var(--space-4) var(--space-6);
+    position: relative;
+  }
+  .column-body {
+    overflow-y: auto;
+    min-height: 0;
+    flex: 1;
+    padding: var(--space-8) 0 var(--space-32);
+    padding-top: var(--space-12);
+    scrollbar-width: none;
+  }
+  .deal-card {
+    background: var(--surface);
+    overflow: hidden;
+    min-height: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    cursor: grab;
+    transition:
+      box-shadow 0.15s ease,
+      border-color 0.15s ease;
+    padding: var(--space-6) var(--space-8) var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+  .card-title {
+    margin-top: var(--space-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .stat {
+    padding: var(--space-20) var(--space-20);
+    display: flex;
+    flex-direction: column;
+    min-height: 120px;
+  }
+  .row-edit {
+    color: var(--muted);
+  }
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 420px minmax(0, 1fr);
+    height: 100%;
+    overflow: hidden;
+  }
+  .detail-left {
+    background: var(--surface);
+    overflow: auto;
+    border-right: 1px solid var(--line);
+  }
+  /* тёмный фон — здесь, в главном наборе: раньше он был только в стилях «Входящих» (грузятся отдельно), и шапка
+     контакта при прямом заходе была белой с белым именем */
+  .detail-hero {
+    background: var(--dark-hero);
+    color: var(--text-inverse);
+    padding: var(--space-16) var(--space-24) 0;
+  }
+  .detail-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .detail-tabs {
+    display: flex;
+    margin: 0 calc(var(--space-24) * -1);
+    padding: 0 var(--space-24);
+    gap: var(--space-20); /* шире между вкладками: счётчики не липнут к соседней надписи */
+  }
+  .detail-fields {
+    padding: var(--space-12) var(--space-24) var(--space-32);
+  }
+  .detail-timeline {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .timeline-head {
+    height: 55px;
+    min-height: 55px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-20);
+  }
+  .timeline-scroll {
+    padding: var(--space-16) var(--space-20);
+    overflow: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .timeline-icon {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-round);
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    z-index: 50;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .modal {
+    width: min(450px, 100%);
+    height: 100%;
+    background: var(--surface);
+    box-shadow: var(--shadow-side);
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-head {
+    height: 67px;
+    min-height: 67px;
+    border-bottom: 1px solid var(--line);
+    padding: 0 var(--space-24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-form {
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-24);
+  }
+  .modal-actions {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-16);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-16);
+  }
+  .auth-bg {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-20);
+    background: var(--dark-side);
+  }
+  .auth-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    width: min(390px, 100%);
+    padding: var(--space-32) var(--space-40) var(--space-32);
+    text-align: center;
+  }
+  .auth-logo {
+    height: 42px;
+    width: 42px;
+    display: block;
+    margin: 0 auto var(--space-12);
+  }
+  .wide {
+    width: 100%;
+    margin-top: var(--space-8);
+  }
+  @media (max-width: 1100px) {
+    .total-label {
+      display: none;
+    }
+  }
+  @media (max-width: 1100px) {
+    .detail-layout {
+      grid-template-columns: 370px minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .app-shell {
+      overflow: hidden;
+    }
+  }
+  @media (max-width: 760px) {
+    .side {
+      position: fixed;
+      left: -66px;
+      top: 0;
+      bottom: 0;
+      transition: left 0.2s;
+    }
+  }
+  @media (max-width: 760px) {
+    .side.show {
+      left: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .hamburger {
+      display: block;
+    }
+  }
+  @media (max-width: 760px) {
+    .topbar {
+      padding: 0 var(--space-12);
+      gap: var(--space-8);
+    }
+  }
+  @media (max-width: 760px) {
+    .top-search {
+      max-width: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .top-actions {
+      gap: var(--space-4);
+    }
+  }
+  @media (max-width: 760px) {
+  }
+  @media (max-width: 760px) {
+    .column {
+      flex-basis: 280px;
+    }
+  }
+  @media (max-width: 760px) {
+    .detail-layout {
+      grid-template-columns: 1fr;
+      overflow: auto;
+    }
+  }
+  @media (max-width: 760px) {
+    .detail-left {
+      max-height: 45vh;
+    }
+  }
+  @media (max-width: 760px) {
+    .detail-timeline {
+      min-height: 55vh;
+    }
+  }
+  @media (max-width: 470px) {
+    .stat {
+      padding: var(--space-12);
+      min-height: 105px;
+    }
+  }
+  @media (max-width: 470px) {
+    .detail-hero {
+      padding-left: var(--space-16);
+      padding-right: var(--space-16);
+    }
+  }
+  @media (max-width: 470px) {
+    .detail-fields {
+      padding-left: var(--space-16);
+      padding-right: var(--space-16);
+    }
+  }
+  .tasks-board {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    gap: var(--space-12);
+    padding: 0 var(--space-20);
+  }
+  .task-lane {
+    flex: 0 0 310px;
+    min-width: 310px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .task-group {
+    margin-bottom: var(--space-20);
+  }
+  .task-group-head {
+    height: 59px;
+    border-bottom: 2px solid var(--line);
+    text-align: center;
+    padding: var(--space-12) var(--space-4) var(--space-4);
+  }
+  .task-group-cards {
+    padding-top: var(--space-8);
+  }
+  .task-board-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--space-6) var(--space-8) var(--space-8);
+    margin-bottom: var(--space-6);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    min-height: 86px;
+  }
+  .task-card-first {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-6);
+    min-height: 20px;
+  }
+  .task-type {
+    color: var(--muted);
+  }
+  .task-done {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    border: 1px solid var(--success-line);
+    color: var(--success);
+    background: var(--surface);
+    border-radius: var(--radius-round);
+    width: 22px;
+    height: 22px;
+    display: none;
+    place-items: center;
+    padding: 0;
+  }
+  @media (max-width: 760px) {
+    .task-periods {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .tasks-board {
+      padding: 0 var(--space-8);
+      gap: var(--space-8);
+    }
+  }
+  @media (max-width: 760px) {
+    .task-lane {
+      flex-basis: 280px;
+      min-width: 280px;
+    }
+  }
+  .entity-related {
+    padding: var(--space-12) var(--space-24) var(--space-32);
+    border-top: 1px solid var(--line);
+  }
+  .entity-deal {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--space-8) var(--space-12);
+    color: var(--muted);
+  }
+  .lists-scrim {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    border: 0;
+    z-index: 31;
+  }
+  .lists-flyout {
+    position: fixed;
+    left: 66px;
+    top: 0;
+    bottom: 0;
+    width: 265px;
+    background: var(--surface);
+    z-index: 46; /* выше строки поиска (45): колонка архива воронок выезжает поверх неё */
+    box-shadow: var(--shadow-side);
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 760px) {
+    .lists-flyout {
+      left: 66px;
+      width: min(265px, calc(100vw - 66px));
+    }
+  }
+  .column-check {
+    position: absolute;
+    left: 10px;
+    top: 14px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .board-more {
+    position: relative;
+  }
+  .board-more-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    border: 0;
+    background: transparent;
+    cursor: default;
+  }
+  .board-more-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 56;
+    min-width: 280px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-6) 0;
+  }
+  .search-chips {
+    display: flex;
+    gap: var(--space-6);
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .deal-card-placeholder {
+    margin-bottom: var(--space-6);
+    border: 1.5px dashed var(--accent-line);
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    box-sizing: border-box;
+  }
+  @media (max-width: 470px) {
+    .top-search {
+      display: flex;
+      flex: 0 0 auto;
+      max-width: none;
+      gap: 0;
+    }
+  }
+  .column-body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* базовые правила, которые перебивают стили компонентов, — вне слоя, на прежнем месте */
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+/* пункты меню и «Объект» задачи — ссылки: фокус как у кнопок, которыми они были */
+.nav-item:focus-visible,
+.section-menu > a:focus-visible,
+.tc-task-object:focus-visible,
+.task-deal:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
+}
+.service-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex: none;
+  padding: var(--space-8) var(--space-16);
+  border-bottom: 1px solid var(--warning-line);
+  background: var(--warning-soft);
+  color: var(--text);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+  max-height: 30dvh;
+  overflow-y: auto;
+}
+.service-notice svg {
+  color: var(--warning-strong);
+  flex: none;
+}
+.service-notice strong {
+  display: block;
+  text-wrap: balance;
+  color: var(--warning-strong);
+}
+.account-avatar span {
+  font-size: var(--fs-xs);
+}
+.side nav {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-2);
+}
+.nav-item {
+  border: 0;
+  background: none;
+  /* пункт — ссылка (main.jsx): без подчёркивания */
+  text-decoration: none;
+  height: 72px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+.nav-item span {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  max-width: 62px;
+  text-align: center;
+}
+.nav-item:hover {
+  color: var(--text-inverse);
+}
+.nav-item.active {
+  color: var(--text-inverse);
+}
+.nav-item.active:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--surface);
+}
+/* кнопка темы — внизу бокового меню, под разделами */
+.theme-toggle {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--dark-line);
+}
+/* срок гостя — внизу бокового меню, над кнопкой темы; на телефоне — в нижней строке меню */
+.side-guest-term {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: var(--space-8) var(--space-4);
+  border-top: 1px solid var(--dark-line);
+  color: var(--dark-muted);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.side-phone-foot .side-guest-term {
+  display: block;
+  padding: 0;
+  border-top: 0;
+  text-align: left;
+}
+.nav-badge {
+  position: absolute;
+  top: 9px;
+  right: 8px;
+  border-radius: var(--radius);
+  background: var(--danger);
+  color: var(--text-inverse);
+  font-size: var(--fs-xs);
+  font-weight: 400; /* как счётчики «Задач» и «Важных» */
+  min-width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  line-height: var(--lh-tight);
+}
+/* «Задачи» и «Важные» — фича имени Марии Гавриловой, её идея: иконка цветом срока — малиновая, если есть просроченные, зелёная, если есть
+   на сегодня и ничего не просрочено; иначе как у соседних. У «Задач» красится галочка, у «Важных» флажок изнутри.
+   Счётчики — числом, цвета карточки сделки */
+.nav-status-icon {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.nav-status-icon.is-today .pg-important {
+  fill: var(--badge-ok);
+}
+.nav-status-icon.is-late .pg-important {
+  fill: var(--badge-late);
+}
+.nav-status-icon.is-today .pg-task path + path {
+  stroke: var(--badge-ok);
+}
+.nav-status-icon.is-late .pg-task path + path {
+  stroke: var(--badge-late);
+}
+/* оба счётчика в узкой колонке меню — друг под другом у правого края */
+.nav-counters {
+  position: absolute;
+  top: 9px; /* как .nav-badge: все значки меню с одного места */
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  font-style: normal;
+}
+.nav-count {
+  /* рамка цвета меню отделяет счётчик от плашки флажка того же цвета */
+  box-shadow:
+    0 0 0 var(--space-2) var(--dark-side),
+    var(--badge-glow);
+  display: inline-grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  background: var(--badge-ok);
+  color: var(--badge-text);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+}
+.nav-count.is-late {
+  background: var(--badge-late);
+}
+.top-title {
+  min-width: 270px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.top-search input {
+  border: 0;
+  box-shadow: none;
+  min-width: 0;
+  width: 100%;
+  color: var(--text);
+  font-size: var(--fs-body);
+}
+.top-search button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: var(--space-2);
+}
+.total-label {
+  margin-right: var(--space-4);
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+.outline-btn:hover,
+.icon-btn:hover {
+  background: var(--bg-soft);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  white-space: nowrap;
+}
+.quick-add {
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--line);
+  height: 54px;
+  font-size: var(--fs-body);
+  color: var(--text);
+  border-color: var(--line);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-8);
+}
+.quick-add:hover {
+  background: var(--surface);
+}
+.column-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: var(--space-20) var(--space-8);
+  font-size: var(--fs-md);
+}
+.empty {
+  padding: var(--space-48) var(--space-20);
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.logout {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+}
+.logout:hover {
+  color: var(--danger);
+}
+.detail-heading h1 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+  font-weight: 700;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+/* только кнопки самой шапки: «назад», «…», галочка у названия — не меню и не панель причин внутри неё */
+.detail-heading > button,
+.detail-heading > .deal-hero-actions > button,
+.deal-title-edit > button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+}
+.detail-tabs button {
+  background: none;
+  border: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  padding: var(--space-12) 0 var(--space-12);
+}
+.detail-tabs button.active {
+  border-bottom: 2px solid var(--text-inverse);
+  color: var(--text-inverse);
+}
+/* счётчик на вкладке (файлы сделки) — как счётчик задач в меню, на фирменном зелёном; приподнят над строкой */
+.detail-tabs .tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  margin-left: var(--space-6);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  background: var(--badge-ok);
+  color: var(--badge-text);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  vertical-align: top;
+}
+.detail-tabs .tab-count + .tab-count {
+  margin-left: var(--space-2);
+}
+/* просроченные задачи — магентой today, мягко пульсирует свечением */
+.detail-tabs .tab-count.is-overdue {
+  background: var(--badge-late);
+  animation: tab-count-pulse 2s ease-in-out infinite;
+}
+@keyframes tab-count-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--today);
+  }
+  50% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-tabs .tab-count.is-overdue {
+    animation: none;
+  }
+}
+.field-row {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  font-size: var(--fs-body);
+  grid-template-columns: 140px 1fr;
+  min-height: 38px;
+}
+.field-row b {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.field-row.description {
+  align-items: start;
+  margin-top: var(--space-8);
+}
+.edit-fields {
+  border: 0;
+  background: none;
+  font-size: var(--fs-xs);
+  padding: var(--space-12) 0;
+}
+.detail-fields form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.detail-fields form label,
+.modal-form label,
+.auth-card label {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.detail-fields form input:where(:not(.check)),
+.detail-fields form select,
+.detail-fields form textarea,
+.modal-form input:where(:not(.check)),
+.modal-form select,
+.modal-form textarea,
+.auth-card input:where(:not(.check)) {
+  width: 100%;
+}
+.detail-fields form textarea,
+.modal-form textarea {
+  resize: vertical;
+}
+.timeline-head h2 {
+  font-size: var(--fs-md);
+  margin: 0;
+}
+.timeline-head button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.timeline-item {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.timeline-item p {
+  margin: var(--space-4) 0 0;
+  white-space: pre-wrap;
+}
+.task-card {
+  border-left: 3px solid var(--success);
+}
+.note-compose {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: var(--space-12) var(--space-20);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+.note-compose textarea {
+  resize: vertical;
+  max-height: 130px;
+  flex: 1;
+}
+.modal-head h2 {
+  margin: 0;
+}
+.modal-head button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.modal-actions button:first-child {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  padding: 0 var(--space-12);
+}
+.auth-card h1 {
+  font-size: var(--fs-h2);
+  margin: 0;
+  color: var(--accent-hover);
+}
+.auth-card p {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin: var(--space-6) 0 var(--space-24);
+}
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  text-align: left;
+}
+.auth-card label {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.auth-card small {
+  display: block;
+  margin-top: var(--space-20);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.auth-card .auth-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-md);
+}
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  color: var(--text-inverse);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius);
+  z-index: 100;
+  font-size: var(--fs-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  box-shadow: var(--shadow-md);
+  background: var(--dark-hero);
+  border: 1px solid var(--dark-line);
+}
+.toast button {
+  border: 0;
+  background: none;
+  color: var(--text-inverse);
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 1100px) {
+  .top-title {
+    min-width: 220px;
+  }
+}
+@media (max-width: 760px) {
+  .top-title {
+    min-width: 0;
+    font-size: var(--fs-sm);
+  }
+}
+@media (max-width: 470px) {
+  .topbar .btn-primary {
+    max-width: 115px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Экран задач: плотная ритмика по датам, как у воронки */
+.tasks-title {
+  min-width: 280px;
+  gap: var(--space-8);
+}
+.view-switch .btn-icon {
+  width: 34px;
+}
+/* заголовок шапки набран капсом, а подписи сегментов — обычным регистром */
+.top-title .btn-group {
+  text-transform: none;
+}
+.task-periods {
+  margin-left: var(--space-8);
+}
+.task-group-head h3 {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking);
+  margin: 0 0 var(--space-4);
+  font-weight: 700;
+}
+.task-group-head span {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.task-board-card:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-md);
+}
+.task-person {
+  font-size: var(--fs-xs);
+  color: var(--text);
+  line-height: var(--lh);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.task-stage {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  padding: var(--space-2) var(--space-4);
+  color: var(--text);
+  border-radius: var(--radius);
+  max-width: 145px;
+  flex: 0 0 auto;
+  white-space: normal;
+}
+.task-deal {
+  display: block;
+  background: none;
+  border: 0;
+  color: var(--accent-hover);
+  font-size: var(--fs-sm);
+  text-align: left;
+  padding: var(--space-2) 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  /* ссылка на сделку (src/TasksView.jsx): без подчёркивания, как прежняя кнопка */
+  text-decoration: none;
+}
+.task-due {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: var(--lh);
+}
+.task-due span {
+  color: var(--muted);
+}
+.task-due.late {
+  color: var(--danger);
+}
+.task-due.due-today {
+  color: var(--success);
+}
+.task-description {
+  font-size: var(--fs-xs);
+  color: var(--text);
+  line-height: var(--lh);
+  margin-top: var(--space-2);
+  padding-right: var(--space-12);
+  white-space: normal;
+  word-break: break-word;
+}
+.task-type b {
+  color: var(--text);
+}
+.task-board-card:hover .task-done,
+.task-done:focus-visible {
+  display: grid;
+}
+.task-board-card:focus-within .task-done {
+  display: grid;
+}
+@media (max-width: 760px) {
+  .tasks-title {
+    min-width: 0;
+  }
+}
+
+.entity-detail .detail-hero {
+  min-height: 180px;
+}
+.entity-detail .detail-fields a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.entity-related h2 {
+  font-size: var(--fs-sm);
+  margin: 0 0 var(--space-8);
+  color: var(--muted);
+}
+.entity-related button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  background: none;
+  border: 0;
+  color: var(--accent);
+  padding: var(--space-6) 0;
+  font-size: var(--fs-xs);
+}
+.entity-deal span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+.entity-deal b {
+  font-size: var(--fs-sm);
+  color: var(--accent-hover);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.entity-deal small {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.entity-deal strong {
+  font-size: var(--fs-xs);
+  color: var(--text);
+  font-weight: 700;
+}
+.entity-task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: var(--space-8);
+  font-size: var(--fs-xs);
+}
+.entity-task svg {
+  color: var(--muted);
+}
+.entity-task span {
+  flex: 1;
+}
+.entity-task small {
+  color: var(--muted);
+}
+.lists-flyout h2 {
+  height: 65px;
+  margin: 0;
+  padding: var(--space-20) var(--space-32);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-ui);
+  letter-spacing: var(--tracking);
+}
+/* строки подменю «База» той же высоты, что у «Сделок». Пункт со своим адресом — ссылка
+   (src/SectionMenu.jsx): вид тот же, без подчёркивания */
+.lists-flyout > :is(button, a) {
+  text-decoration: none;
+  height: var(--row-h);
+  background: var(--surface);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0 var(--space-32);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+.lists-flyout > :is(button, a).selected {
+  color: var(--accent);
+  font-weight: 700;
+}
+.lists-flyout > :is(button, a):hover {
+  background: var(--accent-soft);
+}
+.field-row.custom-field-row {
+  grid-template-columns: 140px minmax(0, 1fr);
+}
+.account-avatar.today-brand {
+  height: 74px;
+  gap: var(--space-4);
+  color: var(--dark-muted);
+  cursor: pointer;
+}
+
+.top-search .search-chip .search-chip-label {
+  padding: 0 var(--space-4) 0 var(--space-12);
+  white-space: nowrap;
+}
+.top-search .search-chip .search-chip-x {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: var(--space-2);
+  border-radius: var(--radius-round);
+  color: var(--accent);
+}
+.top-search .search-chip .search-chip-x:hover {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+.timeline-head .entity-add-task {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  width: 180px;
+  margin-right: var(--space-12);
+}
+
+.board .column-empty,
+.board .inbox-board-empty {
+  color: var(--muted);
+}
+.board,
+.board .column,
+.board .column-body,
+.board .column-head {
+  cursor: default;
+}
+.deal-contact-edit .deal-inline-row,
+.deal-contact-edit .field-row.custom-field-row {
+  grid-template-columns: 120px minmax(0, 1fr);
+  min-height: 32px;
+  font-size: var(--fs-ui);
+}
+.deal-inline-fields .deal-inline-row,
+.deal-inline-fields .field-row.custom-field-row {
+  min-height: 30px;
+  font-size: var(--fs-ui);
+  grid-template-columns: 130px minmax(0, 1fr);
+}
+.account-avatar.today-brand:hover span {
+  color: var(--text-inverse);
+}
+.search-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 28px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+}
+.custom-field-row {
+  min-height: 38px;
+}
+.field-row b,
+.deal-inline-text,
+.custom-field-value {
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+
+.board-more-menu button svg {
+  color: var(--accent);
+}
+
+@media (max-width: 470px) {
+  .top-search > input,
+  .top-search .search-chips {
+    display: none;
+  }
+}
+
+/* на телефоне «Настроить» и «Ещё» в шапке прячутся — правило вне слоя base, иначе его перебивает .btn */
+@media (max-width: 760px) {
+  .outline-btn,
+  .icon-btn {
+    display: none;
+  }
+}
+.account-avatar.today-brand img {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+.top-search:has(.search-chips) input {
+  min-width: 80px;
+  flex: 1;
+}
+.top-search input::placeholder {
+  color: var(--muted);
+}
+.total-label strong {
+  color: var(--text);
+  font-weight: 400;
+}
+.field-row span,
+.deal-inline-label {
+  color: var(--muted);
+  font-size: var(--fs-body);
+}
+.deal-contact-edit .deal-inline-label,
+.deal-contact-edit .field-row span,
+.deal-contact-edit .deal-inline-text,
+.deal-contact-edit .custom-field-value {
+  font-size: var(--fs-ui);
+}
+.deal-inline-fields .deal-inline-label,
+.deal-inline-fields .field-row span,
+.deal-inline-fields .deal-inline-text,
+.deal-inline-fields .custom-field-value {
+  font-size: var(--fs-ui);
+}
+.account-avatar.today-brand span {
+  font-family: var(--font-brand);
+  font-weight: 700;
+}
+.account-avatar.today-brand span {
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  letter-spacing: var(--tracking-tight);
+}
+.task-board-card.is-important {
+  background: var(--success-soft);
+  border-color: var(--success-line);
+}
+.board-more-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: var(--space-12) var(--space-20);
+  font-size: var(--fs-lg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.board-more-menu button:hover {
+  background: var(--bg-soft);
+}
+.top-search .search-chip button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.entity-quick-actions a,
+.detail-fields .edit-fields,
+.deal-timeline-search button {
+  font-size: var(--fs-ui);
+}
+.modal-form label {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  gap: var(--space-6);
+}
+/* подпись с флажком в окне: флажок слева в одну строку (окно копии воронки и другие) */
+.modal-form label.check-label {
+  flex-direction: row;
+  align-items: center;
+  color: var(--text);
+}
+/* предупреждение в окне до нажатия: тёплый цвет, без рамки */
+.modal-form .modal-warning {
+  margin: 0;
+  color: var(--warning-strong);
+}
+/* цвет левой панели — здесь, в главных стилях: в стилях страницы сделки он грузился позже,
+   и при перезагрузке значки разделов пару секунд были тёмными (сторож — tests/bundle-size.test.js) */
+.side,
+.nav-item {
+  color: var(--dark-muted);
+}
+.nav-item:hover,
+.nav-item.active {
+  background: var(--dark-hero);
+}
+.account-avatar {
+  border-bottom-color: transparent;
+}
+/* строка «Выбрать всё / Снять всё» над списками флажков */
+.select-all-row {
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-2);
+}
+.column-check input {
+  cursor: pointer;
+}
+/* конец колонки доски: «Показаны 50 из 320 · ещё» — следующие карточки подгружаются при прокрутке */
+.column-more {
+  width: 100%;
+  padding: var(--space-12) var(--space-8);
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  text-align: center;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .column-more:hover {
+    color: var(--accent);
+  }
+}
+
+/* конец списка страницами (ListMore.jsx) */
+.list-more {
+  padding: var(--space-12) var(--space-16);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+/* кнопка меню в шапке экранов «Отчёты» и «Поиск» на узком экране */
+.screen-menu {
+  display: none;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 0;
+}
+@media (max-width: 760px) {
+  .screen-menu {
+    display: grid;
+    place-items: center;
+  }
+}
+
+/* зачёркнутое — выполненные задачи в ленте, во вкладке задач, в календаре и пункты чек-листа. Черта 1 px цветом
+   приглушённого текста: тоньше прежней 2 px --line
+   и видна в обеих темах; --line в 1 px почти пропадает, цвет текста мешает читать */
+s,
+.deal-detail .timeline-task.completed .timeline-task-title strong,
+.deal-detail .timeline-task.completed .timeline-task-title .rich-text,
+.tc-calendar-event.done {
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--muted);
+}
+/* фон страниц разделов — в главном наборе: жил в стилях страницы сделки и «Контактов» сделки, которые
+   грузятся отдельно, и список сделок, доска и страницы разделов меняли фон после первого захода в сделку */
+.board,
+.reports,
+.deal-list-page,
+.entity-list-page,
+.inbox-page,
+.inbox-side,
+.pipeline-designer,
+.settings-layout,
+.detail-timeline,
+.timeline-scroll,
+.tasks-board,
+.tc-task-list-wrap,
+.user-editor,
+.deal-contact-details {
+  background: var(--page-bg);
+}
+/* звезда «Важное» (ImportantToggle): нужна и массовым действиям со сделками в главном наборе */
+.important-toggle svg {
+  color: var(--success);
+  flex: none;
+}
+/* шапка списка «Контакты и компании» (main.jsx) — жила в стилях списка, который грузится отдельно */
+.entity-actions {
+  position: relative;
+}
+.entity-more {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  padding: var(--space-8) var(--space-8);
+}
+.entity-more:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.entity-actions-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 40;
+  min-width: 170px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-4) 0;
+}
+.entity-actions-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  border: 0;
+  background: var(--surface);
+  text-align: left;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  padding: var(--space-8) var(--space-12);
+}
+.entity-actions-menu button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.mobile-list-title {
+  display: none;
+}
+@media (max-width: 760px) {
+  .top-actions .entity-configure {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 var(--space-8);
+    font-size: var(--fs-xs);
+  }
+}
+@media (max-width: 470px) {
+  .desktop-list-title {
+    display: none;
+  }
+  .mobile-list-title {
+    display: inline;
+  }
+  .entity-actions .entity-more {
+    font-size: 0;
+    min-width: 28px;
+    padding: var(--space-6);
+  }
+  .entity-actions .entity-more::after {
+    content: '•••';
+    font-size: var(--fs-md);
+    letter-spacing: var(--tracking-wide);
+  }
+}
+/* окно поля контакта и компании: список, карточка и настройки сотрудников (было в стилях списка) */
+.entity-field-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: var(--overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-20);
+}
+.entity-field-dialog {
+  width: min(430px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-24) var(--space-24);
+  color: var(--text);
+}
+.entity-field-dialog h2 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--fs-lg);
+}
+.entity-field-dialog p {
+  margin: 0 0 var(--space-16);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.entity-field-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-16);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.entity-field-dialog select,
+.entity-field-dialog input {
+  width: 100%;
+}
+.entity-field-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin-top: var(--space-20);
+}
+.entity-field-dialog footer button:first-child {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  padding: 0 var(--space-12);
+}
+/* номер и строки полей карточки — общие для сделки и контакта (было в стилях карточки контакта) */
+.detail-id {
+  font-size: var(--fs-body);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-12) 0 var(--space-12);
+}
+.deal-inline-row,
+.deal-inline-row:where(*) {
+  grid-template-columns: 140px minmax(0, 1fr);
+  font-size: var(--fs-body);
+  min-height: 38px;
+}
+.detail-id > span {
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  color: var(--text-inverse);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-6);
+}
+
+.detail-id > span {
+  border-color: var(--dark-line);
+}

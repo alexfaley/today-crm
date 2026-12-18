@@ -1,0 +1,10 @@
+{
+  "name": "cloud-telegram",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "teleproto": "1.237.0"
+  }
+}

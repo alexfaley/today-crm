@@ -1,0 +1,266 @@
+.attachments {
+  padding: var(--space-24) var(--space-24);
+  min-height: 250px;
+}
+.attachments-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: var(--space-20);
+}
+.attachments-head > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--muted);
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.attachments-head .btn-primary {
+  white-space: nowrap;
+}
+.attachments-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.attachment-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration: none;
+}
+.attachment-item:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+.attachment-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.attachment-meta {
+  flex: 1;
+  min-width: 0;
+}
+.attachment-meta strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--accent-hover);
+  font-size: var(--fs-ui);
+}
+.attachment-meta small {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.attachments-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  min-height: 180px;
+  gap: var(--space-8);
+}
+.attachments-empty strong {
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+.attachments-empty span {
+  font-size: var(--fs-ui);
+  max-width: 220px;
+}
+.timeline-task-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: var(--space-4) 0;
+}
+.attachment-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+}
+.attachment-thumbs-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.attachment-thumb {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  overflow: hidden;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.attachment-thumb img {
+  display: block;
+  max-width: 220px;
+  max-height: 150px;
+  object-fit: cover;
+}
+.attachment-thumb:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+/* наклон за курсором и лёгкое увеличение: рамка поворачивается до 7°,
+   фото внутри сдвигается навстречу — глубина; переменные пишет src/thumb-tilt.js. Без мыши и при
+   prefers-reduced-motion — как раньше. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .attachment-thumb {
+    position: relative;
+    transform: perspective(700px) rotateX(calc(var(--tilt-y, 0) * -7deg)) rotateY(calc(var(--tilt-x, 0) * 7deg));
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.2s ease-out,
+      border-color 0.2s ease-out;
+  }
+  .attachment-thumb img {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .attachment-thumb:hover {
+    z-index: 1;
+    transform: perspective(700px) rotateX(calc(var(--tilt-y, 0) * -7deg)) rotateY(calc(var(--tilt-x, 0) * 7deg))
+      scale(1.04);
+  }
+  .attachment-thumb:hover img {
+    transform: scale(1.08) translate(calc(var(--tilt-x, 0) * -3%), calc(var(--tilt-y, 0) * -3%));
+  }
+  .attachment-thumb.is-tilting {
+    transition:
+      transform 0.12s ease-out,
+      box-shadow 0.2s ease-out,
+      border-color 0.2s ease-out;
+  }
+  .attachment-thumb.is-tilting img {
+    transition: transform 0.12s ease-out;
+  }
+  .attachment-thumb:active {
+    transform: perspective(700px) rotateX(calc(var(--tilt-y, 0) * -4deg)) rotateY(calc(var(--tilt-x, 0) * 4deg))
+      scale(1.01);
+  }
+}
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--overlay);
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-64) var(--space-32) var(--space-32);
+  cursor: zoom-out;
+  animation: fadeIn 0.15s ease-out;
+}
+.image-lightbox figure {
+  margin: auto;
+  flex: none;
+  line-height: 0;
+}
+.image-lightbox img.fit {
+  max-width: calc(100vw - 64px);
+  max-height: calc(100vh - 96px);
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.image-lightbox-bar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  max-width: calc(100vw - 100px);
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  line-height: var(--lh);
+  color: var(--dark-muted);
+  font-size: var(--fs-ui);
+  cursor: default;
+}
+.image-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-round);
+  border: 0;
+  background: var(--inverse-soft);
+  color: var(--text-inverse);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.image-lightbox-close:hover {
+  background: var(--inverse-soft);
+}
+.image-lightbox img {
+  display: block;
+  max-width: none;
+  max-height: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface);
+  cursor: zoom-out;
+}
+.task-files span,
+.timeline-task-files a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 260px;
+  padding: var(--space-2) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-md);
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.timeline-task-files a {
+  font-size: var(--fs-ui);
+}
+.image-lightbox-bar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.image-lightbox-bar a,
+.image-lightbox-bar button {
+  color: var(--accent-line);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@keyframes fadeIn {
+  from {
+    background: transparent;
+  }
+  to {
+    background: var(--overlay-strong);
+  }
+}

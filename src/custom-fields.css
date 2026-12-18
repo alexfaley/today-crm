@@ -1,0 +1,63 @@
+.custom-field-value {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: var(--space-4) 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.custom-field-value:hover {
+  color: var(--accent);
+}
+.custom-editor {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.custom-editor input,
+.custom-editor select {
+  min-width: 0;
+  flex: 1;
+}
+.custom-editor button {
+  width: 24px;
+  height: var(--control-h-sm);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.custom-editor button:first-of-type {
+  color: var(--success);
+}
+.custom-editor button:disabled {
+  opacity: 0.5;
+}
+.deal-contact-edit .custom-field-value {
+  color: var(--text);
+}
+.deal-inline-fields .custom-field-value {
+  padding: var(--space-2) 0;
+}
+.custom-field-display {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+/* поле без права правки (гость): значение обычным цветом, без подсветки */
+.custom-field-value.is-readonly {
+  cursor: default;
+  color: var(--text);
+}
+/* поле «Только из API»: значение без правки */
+.custom-field-value.custom-field-api {
+  cursor: default;
+  color: var(--muted);
+}

@@ -1,0 +1,116 @@
+/* today CRM: скины. Слой эффектов поверх всего, щелчки проходят насквозь; меню темы и скинов. */
+.skin-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.theme-menu {
+  position: fixed;
+  z-index: 200;
+  min-width: 240px;
+  padding: var(--space-6) 0;
+}
+.theme-menu-title {
+  margin: 0;
+  padding: var(--space-8) var(--space-16) var(--space-4);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+.menu-panel.theme-menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-8);
+  width: 100%;
+  text-align: left;
+}
+.theme-menu-check {
+  width: var(--icon-sm);
+  color: var(--accent);
+}
+/* «Загрузить свой скин» — ссылка-якорь на блок в настройках: строка как у пунктов меню, цвет акцента */
+.menu-panel.theme-menu > a.theme-menu-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 32px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-size: var(--fs-md);
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .menu-panel.theme-menu > a.theme-menu-link:hover {
+    background: var(--accent-soft);
+  }
+}
+.theme-menu-swatch {
+  display: inline-flex;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.theme-menu-swatch i {
+  display: block;
+  width: var(--space-12);
+  height: var(--space-12);
+}
+.theme-menu-sep {
+  height: 1px;
+  margin: var(--space-6) 0;
+  background: var(--line);
+}
+
+/* выбранное в скине: градиент поверх своего фона и неоновое свечение (токены --select-fill и --glow; без скина — none) */
+html[data-skin] .nav-item.active,
+html[data-skin] .menu-panel > button.selected,
+html[data-skin] .detail-tabs button.active,
+html[data-skin] .lists-flyout > :is(button, a).selected,
+html[data-skin] .lists-flyout > :is(button, a):hover,
+html[data-skin] .pipeline-menu-row.selected,
+html[data-skin] .pipeline-menu-row:hover {
+  background-image: var(--select-fill);
+  text-shadow: var(--glow);
+}
+html[data-skin] .detail-heading h1,
+html[data-skin] .topbar h1 {
+  text-shadow: var(--glow);
+}
+
+/* подложка скина на все экраны: фото под всем, полупрозрачный фон страницы скина (--page-bg) его приглушает;
+   карточки и окна остаются плотными */
+html[data-skin] .app-shell {
+  background:
+    var(--skin-backdrop, none) center / cover no-repeat fixed,
+    var(--page-bg);
+}
+
+/* значки бокового меню из скина */
+.nav-skin-icon {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+  object-fit: contain;
+}
+
+/* пасхалка скина: жёлтая подсказка у логотипа (цвета — плашки «задач нет» скина; в Win_XP это подсказка XP) */
+.skin-secret {
+  position: fixed;
+  z-index: 250;
+  padding: var(--space-6) var(--space-8);
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--badge-none);
+  box-shadow: var(--shadow-md);
+  color: var(--badge-none-text);
+  font: var(--fs-ui) / var(--lh) var(--font);
+  white-space: nowrap;
+  pointer-events: none;
+}

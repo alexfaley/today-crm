@@ -1,0 +1,133 @@
+/* Мультивыбор ReportPick: фильтры «Отчётов» и «Журнала», поле «Воронки» в окне сотрудника. Стили лежат при
+   компоненте: окно сотрудника — в главном наборе, а стили отдельно грузящегося экрана отчётов работали бы для него
+   «через раз» (сторож — tests/bundle-size.test.js) */
+.rep-btn select {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+.rep-pick {
+  position: relative;
+}
+.rep-scrim {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  z-index: 60;
+  cursor: default;
+}
+.rep-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 61;
+  width: max-content;
+  max-width: min(520px, calc(100vw - 32px));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6) 0;
+}
+.rep-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--fs-body);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--text);
+}
+.rep-menu button:hover {
+  background: var(--accent-soft);
+}
+.rep-check {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-sm);
+  color: var(--text-inverse);
+}
+.rep-menu button.selected .rep-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.rep-menu .rep-menu-allrow {
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-4);
+}
+.rep-menu .rep-menu-allrow .rep-check {
+  color: var(--accent);
+}
+.rep-menu .rep-menu-allrow.selected .rep-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+.rep-menu .pick-menu-search {
+  margin: 0 0 var(--space-4);
+  width: 100%;
+}
+/* разделы выбора воронок: как в меню воронок — избранное, группы, архив */
+.rep-menu {
+  max-height: min(560px, calc(100vh - 160px));
+  overflow: auto;
+}
+.rep-menu-sep {
+  height: 1px;
+  margin: var(--space-4) var(--space-12);
+  background: var(--line);
+}
+.rep-menu-title {
+  padding: var(--space-6) var(--space-12) var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--muted);
+}
+.rep-menu-head {
+  display: flex;
+  align-items: center;
+}
+.rep-menu .rep-menu-headpick {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+.rep-menu .rep-menu-headpick svg {
+  flex: none;
+  color: var(--muted);
+}
+.rep-menu .rep-menu-headpick .rep-check {
+  color: var(--accent);
+}
+.rep-menu .rep-menu-headpick.selected .rep-check {
+  color: var(--text-inverse);
+}
+.rep-menu-headname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rep-menu .rep-menu-fold {
+  width: auto;
+  flex: none;
+  gap: var(--space-4);
+  color: var(--muted);
+}
+.rep-menu-indent button {
+  padding-left: calc(var(--space-12) + var(--space-24));
+}
+.rep-menu .rep-menu-fav svg {
+  color: var(--success);
+}

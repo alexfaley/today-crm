@@ -1,0 +1,88 @@
+/* «Ключи API и MCP»: свежий ключ и команда подключения; остальное — классы integrations.css */
+.keys-revealed {
+  margin: 0 var(--space-24) var(--space-20);
+  padding: var(--space-16) var(--space-20);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-line);
+  color: var(--warning-strong);
+  font-size: var(--fs-ui);
+}
+.keys-revealed p {
+  margin: var(--space-6) 0 var(--space-8);
+}
+.keys-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+.keys-copy .field {
+  flex: 1;
+  min-width: 0;
+}
+.keys-command {
+  width: 100%;
+  resize: none;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.keys-steps {
+  margin: 0;
+  padding: var(--space-16) var(--space-24) var(--space-20) var(--space-40);
+  display: grid;
+  gap: var(--space-12);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  color: var(--text);
+}
+.keys-steps small {
+  display: block;
+  margin-top: var(--space-6);
+  color: var(--muted);
+}
+/* карточка агента: строка, пояснение, «Что умеет агент» — обычная карточка без жёлтой плашки */
+.keys-line {
+  padding: var(--space-20) var(--space-24) 0;
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+.keys-line p {
+  margin: var(--space-8) 0 var(--space-6);
+}
+.keys-note {
+  display: block;
+  color: var(--warning-strong);
+  font-size: var(--fs-sm);
+}
+.keys-can {
+  padding: var(--space-20) var(--space-24);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.keys-can h3 {
+  margin: 0 0 var(--space-6);
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.keys-can p {
+  margin: 0 0 var(--space-6);
+}
+@media (max-width: 850px) {
+  .keys-revealed {
+    margin: 0 var(--space-16) var(--space-16);
+  }
+  .keys-steps {
+    padding-right: var(--space-16);
+  }
+  .keys-line {
+    padding: var(--space-16) var(--space-16) 0;
+  }
+  /* на узком экране поле на всю ширину, кнопка под ним */
+  .keys-copy .field {
+    flex-basis: 100%;
+  }
+  .keys-can {
+    padding: var(--space-16);
+  }
+}

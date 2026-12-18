@@ -1,0 +1,33 @@
+/* Обязательные поля (src/required.js). Пустое поле выглядит обычно. Нажали «Сохранить», а оно
+   пустое, — класс is-missing: розовая рамка и розовая подсказка обычным начертанием; курсор в поле её прячет. */
+input.is-missing.is-missing:placeholder-shown,
+textarea.is-missing.is-missing:placeholder-shown,
+.pick-menu.is-missing .pick-menu-button.pick-menu-button,
+.rich-editable.is-missing.is-missing.is-empty {
+  border-color: var(--danger-line);
+}
+.is-missing::placeholder,
+.pick-menu.is-missing .pick-menu-current,
+.rich-editable.is-missing.is-empty::before {
+  color: var(--danger);
+  font-weight: 400;
+  opacity: 1;
+}
+.is-missing:focus::placeholder,
+.rich-editable.is-missing.is-empty:focus::before {
+  color: transparent;
+}
+/* дата и время (DateField, TimeField): обязательность держит скрытое поле date-field-proxy, красим видимую кнопку */
+.date-field.is-missing:has(> .date-field-proxy:invalid) .date-field-button.date-field-button {
+  border-color: var(--danger-line);
+  color: var(--danger);
+}
+/* группа «хотя бы одно из полей»: под ней строка-пояснение */
+.one-of-hint.one-of-hint {
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+.deal-contact-new-hint-line {
+  margin: 0;
+  padding: var(--space-4) var(--space-12) 0 var(--space-40);
+}

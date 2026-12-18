@@ -1,0 +1,695 @@
+.deals-flyout .flyout-all {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.deal-list-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.deal-list-head,
+.deal-list-row {
+  display: grid;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 0 var(--space-24);
+}
+.deal-list-head {
+  height: 58px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+.deal-list-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deal-list-sort:hover,
+.deal-list-sort.selected {
+  color: var(--accent);
+}
+.deal-list-sort span {
+  color: var(--muted);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  opacity: 0;
+}
+.deal-list-sort:hover span,
+.deal-list-sort:focus-visible span,
+.deal-list-sort.selected span {
+  opacity: 1;
+}
+.deal-list-sort.selected span {
+  color: var(--accent);
+}
+.deal-list-row {
+  height: var(--row-h);
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.deal-list-row:hover {
+  background: var(--accent-soft);
+}
+.deal-list-row > span,
+.deal-list-row .deal-list-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deal-list-name {
+  border: 0;
+  background: none;
+  color: var(--accent-hover);
+  text-align: left;
+  font-size: var(--fs-sm);
+  padding: 0;
+  cursor: pointer;
+}
+.deal-list-head input,
+.deal-list-row input {
+  cursor: pointer;
+}
+.deal-list-stage {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.deal-list-stage i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-round);
+  margin-right: var(--space-6);
+  flex: 0 0 9px;
+}
+.deal-list-footer {
+  margin-top: auto;
+  text-align: right;
+  padding: var(--space-12) var(--space-24);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  border-top: 1px solid var(--line);
+}
+
+.deal-bulk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: var(--overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-20);
+}
+.deal-bulk-dialog {
+  width: min(430px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-24) var(--space-24);
+}
+.deal-bulk-dialog h2 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--fs-lg);
+  color: var(--text);
+}
+.deal-bulk-dialog p {
+  margin: 0 0 var(--space-16);
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+  color: var(--muted);
+}
+.deal-bulk-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-16);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.deal-bulk-dialog select,
+.deal-bulk-dialog input {
+  width: 100%;
+}
+.deal-bulk-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin-top: var(--space-20);
+}
+.deal-bulk-actions button:first-child {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  padding: 0 var(--space-12);
+}
+.deal-columns-popover {
+  position: absolute;
+  z-index: 20;
+  right: 25px;
+  top: 8px;
+  width: 340px;
+  max-height: min(660px, calc(100% - 20px));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+.deal-columns-popover h2 {
+  font-size: var(--fs-md);
+  letter-spacing: var(--tracking);
+  margin: 0;
+  padding: var(--space-16) var(--space-20) var(--space-2);
+}
+.deal-columns-popover p {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  margin: 0;
+  padding: 0 var(--space-20) var(--space-12);
+}
+.deal-columns-options {
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.deal-column-option {
+  height: var(--row-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-12) 0 var(--space-20);
+  border-bottom: 1px solid var(--line);
+}
+.deal-column-option label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.deal-column-option label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deal-column-option > div {
+  display: flex;
+  gap: var(--space-2);
+}
+.deal-column-option button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  width: 24px;
+  height: var(--control-h-sm);
+  cursor: pointer;
+}
+.deal-column-option button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.deal-column-option button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.deal-columns-popover footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+}
+.deal-columns-popover footer button:first-child {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.deal-mobile-list {
+  display: none;
+}
+@media (max-width: 760px) {
+  .deal-list-desktop {
+    display: none;
+  }
+  .deal-mobile-list {
+    display: block;
+    padding: var(--space-8) var(--space-12) var(--space-16);
+  }
+  .deal-mobile-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 34px;
+    margin-bottom: var(--space-8);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+  .deal-mobile-toolbar label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    white-space: nowrap;
+    margin-right: auto;
+  }
+  .deal-mobile-toolbar select {
+    min-width: 0;
+    max-width: 155px;
+  }
+  .deal-mobile-toolbar > button {
+    width: 28px;
+    height: var(--control-h-sm);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--accent);
+    font-size: var(--fs-lg);
+    line-height: 1;
+  }
+  .deal-mobile-card {
+    margin-bottom: var(--space-8);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .deal-mobile-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-12) var(--space-12) var(--space-8);
+    min-width: 0;
+  }
+  .deal-mobile-card-head > button {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    background: none;
+    text-align: left;
+    color: var(--accent-hover);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    padding: 0;
+  }
+  .deal-mobile-card-head strong {
+    flex: 0 0 auto;
+    color: var(--text);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+  .deal-mobile-stage {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: 0 var(--space-12) var(--space-8) var(--space-40);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    border-bottom: 1px solid var(--line);
+  }
+  .deal-mobile-stage i {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: var(--radius-round);
+  }
+  .deal-mobile-stage small {
+    margin-left: auto;
+    color: var(--muted);
+    max-width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .deal-mobile-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8) var(--space-12);
+    padding: var(--space-8) var(--space-12) var(--space-12);
+  }
+  .deal-mobile-fields:empty {
+    display: none;
+  }
+  .deal-mobile-fields > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    overflow-wrap: anywhere;
+  }
+  .deal-mobile-fields > div > span:first-child {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking);
+  }
+  .deal-mobile-fields > div > span:last-child {
+    overflow-wrap: anywhere;
+  }
+
+  .deal-columns-popover {
+    right: 10px;
+    width: min(340px, calc(100% - 20px));
+  }
+}
+.deal-bulk-dialog.deal-bulk-task {
+  width: min(520px, 100%);
+}
+.deal-columns-options .deal-column-all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+.tc-bulk-bar {
+  position: fixed;
+  top: 0;
+  left: 66px;
+  right: 0;
+  height: 65px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 var(--space-24) 0 var(--space-24);
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  font-size: var(--fs-lg);
+  overflow-x: auto;
+}
+.tc-bulk-bar button svg {
+  color: var(--accent);
+}
+.tc-bulk-bar .tc-bulk-danger svg {
+  color: var(--danger);
+}
+
+.tc-bulk-sum {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 0 var(--space-8);
+}
+.tc-bulk-bar .tc-bulk-all {
+  color: var(--accent);
+  font-weight: 700;
+}
+.tc-bulk-bar .tc-bulk-close {
+  color: var(--accent);
+}
+.deal-bulk-task-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin: var(--space-8) 0;
+}
+.tc-bulk-bar .tc-bulk-close svg {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .tc-bulk-bar {
+    left: 0;
+    padding: 0 var(--space-8);
+    font-size: var(--fs-ui);
+  }
+}
+.tc-bulk-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--control-h);
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-lg);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tc-bulk-bar button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .tc-bulk-bar button {
+    font-size: var(--fs-ui);
+    padding: 0 var(--space-8);
+  }
+}
+.deal-bulk-task textarea {
+  width: 100%;
+  resize: vertical;
+}
+.deal-bulk-task-row > span {
+  font-size: var(--fs-md);
+  color: var(--muted);
+  min-width: 40px;
+}
+.tc-bulk-bar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: none;
+  color: var(--muted);
+}
+
+/* управление колонками в заголовке: ручка — перетащить, край — ширина, крестик — убрать,
+   «+» — добавить; значки видны при наведении на заголовок, чтобы не шуметь в обычном виде */
+.deal-list-head {
+  position: relative;
+}
+.deal-list-th {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  height: 100%;
+}
+.deal-list-th .deal-list-sort {
+  flex: 0 1 auto;
+}
+.deal-list-grip {
+  flex: none;
+  margin-left: calc(var(--space-8) * -1); /* в промежутке между колонками, не заходя на край соседней */
+  color: var(--muted);
+  cursor: grab;
+  opacity: 0;
+}
+.deal-list-hide {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+}
+.deal-list-hide:hover {
+  color: var(--danger);
+}
+.deal-list-th:hover .deal-list-grip,
+.deal-list-th:hover .deal-list-hide,
+.deal-list-th:focus-within .deal-list-hide {
+  opacity: 1;
+}
+.deal-list-resize {
+  position: absolute;
+  top: var(--space-12);
+  bottom: var(--space-12);
+  right: calc(var(--space-4) * -1);
+  z-index: 2; /* поверх ручки соседней колонки */
+  width: 7px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.deal-list-resize::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 1px;
+  background: var(--line);
+}
+.deal-list-resize:hover::after,
+.deal-list-th.is-resizing .deal-list-resize::after {
+  background: var(--accent);
+  width: 2px;
+  left: 2.5px;
+}
+body.is-resizing-column {
+  cursor: col-resize;
+  user-select: none;
+}
+.deal-list-th.is-dragging {
+  opacity: 0.45;
+}
+.deal-list-th.drop-before::before,
+.deal-list-th.drop-after::after {
+  content: '';
+  position: absolute;
+  top: var(--space-8);
+  bottom: var(--space-8);
+  width: 2px;
+  background: var(--accent);
+}
+.deal-list-th.drop-before::before {
+  left: calc(var(--space-8) * -1);
+}
+.deal-list-th.drop-after::after {
+  right: calc(var(--space-8) * -1);
+}
+.deal-list-add {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.deal-list-add > button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.deal-list-add > button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+.deal-list-add-menu {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  z-index: 20;
+  display: grid;
+  min-width: 220px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: var(--space-4) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.deal-list-add-menu button {
+  height: var(--control-h);
+  padding: 0 var(--space-12);
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.deal-list-add-menu button:hover {
+  background: var(--accent-soft);
+}
+.deal-list-grip {
+  touch-action: none;
+}
+body.is-moving-column {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* название сделки и счётчики задач по правому краю колонки; цвета — плашки задач скина */
+.deal-list-name-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.deal-list-name-cell .deal-list-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.deal-list-counters {
+  display: flex;
+  flex: none;
+  gap: var(--space-4);
+}
+.deal-list-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--badge-ok);
+  box-shadow: var(--badge-glow);
+  color: var(--badge-text);
+  font: var(--fs-xs) / var(--lh-tight) var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* зона щелчка шире самого счётчика («не всегда попадаю мышкой»): на 8 px сверху, снизу и
+   с внешнего края; к соседнему счётчику — ровно половина промежутка, зоны сходятся встык и не перекрываются */
+.deal-list-count {
+  position: relative;
+}
+.deal-list-count::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--space-8)) calc(-1 * var(--space-2));
+}
+.deal-list-count:first-child::after {
+  left: calc(-1 * var(--space-8));
+}
+.deal-list-count:last-child::after {
+  right: calc(-1 * var(--space-8));
+}
+.deal-list-count.overdue {
+  background: var(--badge-late);
+}
+.deal-list-count.none {
+  background: var(--badge-none);
+  color: var(--badge-none-text);
+}

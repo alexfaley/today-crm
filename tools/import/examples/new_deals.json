@@ -1,0 +1,27 @@
+{
+  "pipeline": "Рестораны",
+  "stages_from": "Продажи",
+  "actor": "import@example.com",
+  "owner": "manager@example.com",
+  "deal_name": "{Ресторан}",
+  "stage": {
+    "column": "Статус",
+    "map": {
+      "написали": "Написали в холод",
+      "интересно": "Тёплые",
+      "отказ": "Закрыто и не реализовано"
+    },
+    "default": "База"
+  },
+  "tags": ["рестораны"],
+  "company": { "name": "Юрлицо", "inn": "ИНН", "inn_field": "ИНН" },
+  "contact": {
+    "name": "Директор",
+    "phone": "Телефон",
+    "field:tg": "Telegram",
+    "match_field": "tg"
+  },
+  "deal_fields": { "Группа компаний": "Группа" },
+  "note": ["Статус", "Заметка"],
+  "skip_values": ["не нашли", "уточнить", "закрыт"]
+}

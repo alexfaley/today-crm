@@ -1,0 +1,559 @@
+/* «Поддержать проект» (src/Donate.jsx). Свой файл в главном наборе: окно «Расскажите о нас»
+   (DonateWelcome) открывается на любом экране, до загрузки стилей настроек */
+.donate-soon {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+.donate-address {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+/* у адреса кошелька значок «Скопировать» виден всегда: копировать адрес — главное действие строки */
+.donate-address .copy-button {
+  opacity: 1;
+}
+.donate-address code {
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
+.donate-go {
+  justify-self: start;
+  text-decoration: none;
+}
+/* QR сбора: оплатить с телефона, сидя за компьютером */
+.donate-pay {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+.donate-qr {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius);
+}
+/* в «Обновлениях» под новой версией — QR поменьше */
+.donate-qr.is-small {
+  width: 72px;
+  height: 72px;
+}
+/* приветственное окно «Вы с нами уже …» (src/DonateWelcome.jsx): по центру, высота по содержимому */
+.modal-backdrop.is-center {
+  justify-content: center;
+  align-items: center;
+}
+.modal.donate-welcome {
+  width: min(560px, 100%);
+  height: auto;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.donate-welcome-text {
+  padding: var(--space-16) var(--space-24) 0;
+}
+.donate-welcome-text p {
+  margin: 0 0 var(--space-12);
+}
+.donate-welcome-links {
+  border-top: 1px solid var(--line);
+}
+.donate-welcome-actions {
+  padding: var(--space-12) var(--space-24) var(--space-16);
+}
+/* «Поддержать проект» (src/Donate.jsx). Сетка 12 колонок, промежуток
+   и внутренний отступ карточек — 24; правый край содержимого карточки — её край минус 24: к нему прижаты QR, кнопки сборов,
+   «Написать в Telegram» и «Поставить звезду». Сетка считается от ширины раздела (container), а не окна */
+.donate-page {
+  container-type: inline-size;
+}
+.settings-body.donate-page {
+  padding: var(--space-32);
+}
+.donate-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+.donate-aside {
+  grid-column: 1 / span 5;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-24);
+}
+.donate-funds {
+  grid-column: 6 / span 7;
+  display: grid;
+  align-content: start;
+  gap: var(--space-24);
+}
+.donate-head h2 {
+  margin: 0;
+  font: 500 var(--fs-h1) / var(--lh-tight) var(--font-brand);
+  letter-spacing: var(--tracking-tight);
+}
+.donate-head p {
+  margin: var(--space-12) 0 0;
+  font-size: var(--fs-lg);
+  color: var(--muted);
+}
+.donate-head .donate-soon,
+.donate-head .donate-author {
+  font-size: var(--fs-ui);
+}
+/* строка авторства (NOTICE, 7(b)): ссылки как в карточке компании — цвет акцента, подчёркивание при наведении */
+.donate-author a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.donate-author a:hover {
+  text-decoration: underline;
+}
+
+/* «Ваша идея — ваше имя»: тёмная карточка, кадр кода, отзыв и одна кнопка Telegram справа */
+.donate-idea {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  border-radius: var(--radius);
+  background: var(--dark-hero);
+  color: var(--dark-text);
+  box-shadow: var(--shadow-md);
+}
+.donate-idea h3 {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+.donate-idea p {
+  margin: var(--space-8) 0 0;
+  font-size: var(--fs-ui);
+  color: var(--dark-muted);
+}
+.donate-idea figure {
+  margin: 0;
+}
+.donate-idea figcaption {
+  margin-top: var(--space-8);
+  font-size: var(--fs-sm);
+  color: var(--dark-muted);
+}
+.donate-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.donate-shot:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.donate-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--dark-line);
+  border-radius: var(--radius);
+  transition: scale 0.24s ease;
+}
+.donate-idea-foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-16) var(--space-12);
+  align-items: center;
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--dark-line);
+}
+.donate-idea-foot strong {
+  display: block;
+  font-size: var(--fs-ui);
+}
+.donate-idea-foot span {
+  font-size: var(--fs-sm);
+  color: var(--dark-muted);
+}
+.donate-idea-foot .btn {
+  grid-column: 1 / -1;
+  justify-self: end;
+  text-decoration: none;
+}
+.donate-telegram {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+  color: var(--dark-text);
+}
+/* кадр кода целиком: поверх страницы, закрывается щелчком или Esc */
+.donate-shot-view {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--space-32);
+  background: var(--overlay-strong);
+  cursor: zoom-out;
+  animation: donate-shot-in 0.24s ease;
+}
+.donate-shot-view img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.donate-shot-close {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+  border-color: transparent;
+  background: none;
+  color: var(--dark-text);
+}
+@keyframes donate-shot-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* сбор строкой: цветной квадрат с рисунком, текст, справа QR и под ним кнопка цвета сбора */
+.donate-tile {
+  display: grid;
+  grid-template-columns: calc(var(--space-64) + var(--space-32)) minmax(0, 1fr) auto;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    translate 0.24s ease,
+    box-shadow 0.24s ease;
+}
+.donate-art {
+  display: grid;
+  place-items: center;
+  background: var(--donate-color);
+  color: var(--donate-ink);
+}
+.donate-art-svg {
+  width: var(--space-48);
+  height: var(--space-48);
+  flex: none;
+}
+.donate-text {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  padding: var(--space-24);
+}
+.donate-text h3 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+}
+.donate-text p {
+  margin: 0;
+  font-size: var(--fs-ui);
+}
+.donate-note {
+  color: var(--muted);
+}
+.donate-text .donate-cta-hint {
+  margin-top: var(--space-8);
+  color: var(--text);
+}
+.donate-tile-pay {
+  display: grid;
+  justify-items: end;
+  align-content: center;
+  gap: var(--space-12);
+  padding: var(--space-24) var(--space-24) var(--space-24) 0;
+}
+.donate-tile-qr {
+  display: block;
+  width: calc(var(--space-64) + var(--space-8));
+  height: calc(var(--space-64) + var(--space-8));
+  transition: scale 0.24s ease;
+}
+.donate-tile .btn,
+.donate-tile .btn:hover {
+  border-color: var(--donate-color);
+  background: var(--donate-color);
+  color: var(--donate-ink);
+  text-decoration: none;
+}
+.donate-tile .btn:hover {
+  filter: brightness(0.94);
+}
+.donate-tile.is-project {
+  --donate-color: var(--brand);
+  --donate-ink: var(--text-inverse);
+}
+.donate-tile.is-vacation {
+  --donate-color: var(--sun);
+  --donate-ink: var(--text);
+}
+.donate-tile.is-vodka {
+  --donate-color: var(--today);
+  --donate-ink: var(--text-inverse);
+}
+.donate-wallets {
+  display: grid;
+}
+
+/* две просьбы: «Расскажите о нас» и звезда на GitHub; рамка — тенью внутрь, чтобы кнопка стояла на той же линии, что у сборов */
+.donate-share {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+.donate-ask {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.15s;
+}
+.donate-ask h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  transition: color 0.15s;
+}
+.donate-ask p {
+  margin: 0;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.donate-ask .btn {
+  justify-self: end;
+  margin-top: var(--space-8);
+  text-decoration: none;
+}
+
+/* узкий раздел (планшет, телефон): всё в столбик — заголовок, сборы, идея, просьбы; кнопки во всю ширину */
+@container (max-width: 760px) {
+  .donate-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+  .donate-aside,
+  .donate-funds {
+    display: contents;
+  }
+  .donate-head {
+    order: 1;
+  }
+  .donate-tile,
+  .donate-wallets {
+    order: 2;
+  }
+  .donate-idea {
+    order: 3;
+  }
+  .donate-share {
+    order: 4;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+  .donate-head h2 {
+    font-size: var(--fs-h2);
+  }
+  .donate-head p {
+    font-size: var(--fs-body);
+  }
+  .donate-tile {
+    grid-template-columns: var(--space-64) minmax(0, 1fr);
+  }
+  .donate-art {
+    grid-row: span 2;
+  }
+  .donate-text {
+    padding: var(--space-16) var(--space-16) var(--space-12);
+  }
+  .donate-tile-pay {
+    justify-items: stretch;
+    padding: 0 var(--space-16) var(--space-16);
+  }
+  .donate-idea-foot .btn,
+  .donate-ask .btn {
+    justify-self: stretch;
+  }
+}
+@media (max-width: 760px) {
+  .settings-body.donate-page {
+    padding: var(--space-24) var(--space-16);
+  }
+}
+/* на телефоне свой экран не отсканируешь: QR прячем */
+@media (pointer: coarse) {
+  .donate-qr-frame {
+    display: none;
+  }
+}
+
+/* живые рисунки: шестерёнка крутится, лучи солнца вращаются, волны бегут, в рюмке плещется.
+   В разделе стоят и оживают при наведении на любую часть карточки сбора */
+.donate-gear {
+  transform-origin: 32px 32px;
+  animation: donate-spin 9s linear infinite;
+}
+.donate-sun-rays {
+  transform-origin: 32px 26px;
+  animation: donate-spin 16s linear infinite;
+}
+.donate-waves {
+  animation: donate-wave 2.6s linear infinite;
+}
+.donate-liquid {
+  transform-origin: 32px 40px;
+  animation: donate-slosh 1.8s ease-in-out infinite alternate;
+}
+.donate-bubble {
+  fill: var(--today);
+  animation: donate-bubble 2.2s ease-in infinite;
+}
+.donate-bubble.is-late {
+  animation-delay: 1.1s;
+}
+.donate-tile :is(.donate-gear, .donate-sun-rays, .donate-waves, .donate-liquid, .donate-bubble) {
+  animation-play-state: paused;
+}
+@keyframes donate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes donate-wave {
+  to {
+    transform: translateX(-24px);
+  }
+}
+@keyframes donate-slosh {
+  from {
+    transform: rotate(-7deg) translateX(-2px);
+  }
+  to {
+    transform: rotate(7deg) translateX(2px);
+  }
+}
+@keyframes donate-bubble {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+}
+@keyframes donate-clink {
+  30% {
+    rotate: -10deg;
+  }
+  60% {
+    rotate: 7deg;
+  }
+}
+
+/* тактильность: отклик на наведение и нажатие. Токенов длительностей нет — значения как в CSS CRM:
+   0.15s (кнопки), 0.24s ease (карточки), 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) (рисунки). Сдвиги — свойствами
+   translate / rotate / scale, они не спорят с постоянной анимацией transform у шестерёнки, лучей и жидкости */
+.donate-art-svg,
+.donate-sun,
+.donate-sun-rays,
+.donate-waves path,
+.donate-liquid {
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    rotate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.donate-page .btn {
+  transition:
+    translate 0.15s,
+    scale 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+@media (hover: hover) {
+  .donate-tile:hover {
+    translate: 0 calc(var(--space-2) * -1);
+    box-shadow: var(--shadow-md);
+  }
+  .donate-tile:hover :is(.donate-gear, .donate-sun-rays, .donate-waves, .donate-liquid, .donate-bubble) {
+    animation-play-state: running;
+  }
+  .donate-tile.is-project:hover .donate-art-svg {
+    rotate: 45deg;
+  }
+  .donate-tile.is-vacation:hover :is(.donate-sun, .donate-sun-rays) {
+    translate: 0 calc(var(--space-6) * -1);
+  }
+  .donate-tile.is-vacation:hover .donate-waves path:first-child {
+    translate: calc(var(--space-4) * -1) 0;
+  }
+  .donate-tile.is-vacation:hover .donate-waves path:last-child {
+    translate: var(--space-4) 0;
+  }
+  .donate-tile.is-vodka:hover .donate-liquid {
+    translate: 0 calc(var(--space-8) * -1);
+  }
+  .donate-tile.is-vodka:hover .donate-art-svg {
+    animation: donate-clink 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .donate-tile:hover .donate-tile-qr {
+    scale: 1.04;
+  }
+  .donate-page .btn:not(.btn-ghost, .btn-icon):hover {
+    translate: 0 calc(var(--space-2) * -1 / 2);
+    box-shadow: var(--shadow-sm);
+  }
+  .donate-shot:hover img {
+    scale: 1.04;
+  }
+  .donate-ask:hover {
+    box-shadow: inset 0 0 0 1px var(--accent-line);
+  }
+  .donate-ask:hover h3 {
+    color: var(--accent);
+  }
+}
+.donate-page .btn:not(.btn-ghost, .btn-icon):active {
+  translate: 0 0;
+  scale: 0.98;
+  box-shadow: none;
+}
+@media (hover: none) {
+  .donate-tile:active .donate-art-svg {
+    scale: 1.08;
+  }
+}
+/* «уменьшить движение»: всё стоит, остаются смены цвета */
+@media (prefers-reduced-motion: reduce) {
+  .donate-art-svg,
+  .donate-art-svg *,
+  .donate-tile,
+  .donate-tile-qr,
+  .donate-page .btn,
+  .donate-shot img,
+  .donate-shot-view {
+    animation: none !important;
+    transition-property: color, background-color, border-color, box-shadow;
+  }
+  .donate-tile:hover,
+  .donate-tile:hover *,
+  .donate-tile:active *,
+  .donate-page .btn:hover,
+  .donate-page .btn:active,
+  .donate-shot:hover img {
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+  }
+}

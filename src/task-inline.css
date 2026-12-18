@@ -1,0 +1,175 @@
+/* Блок задачи под строкой (TaskInlineBlock.jsx, классы .ix*). Сетка: левый край содержимого — квадраты пунктов, «+», поле результата,
+   «Перенести:»; правый край — «2/5», полоска, «Выполнить», значок последней кнопки и крестики пунктов. Значок «×»
+   в строке кончается на правом краю рамки блока. Кнопки переноса и значки — высотой --control-h-sm. */
+.task-inline {
+  margin: var(--space-6) 0 var(--space-4);
+  padding: var(--space-12);
+  border: 1px solid var(--accent-line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  color: var(--text);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  white-space: normal;
+  cursor: auto;
+}
+/* фокус на сам блок ставится, только чтобы Esc и Tab шли внутри него (телефон, закрытая задача): рамку не рисуем */
+.task-inline:focus {
+  outline: none;
+}
+/* части блока не сжимаются, если строку задачи ужимает раскладка экрана (телефон: колонка карточки) */
+.task-inline > * {
+  flex-shrink: 0;
+}
+/* строка раскрытой задачи — мягкий акцентный фон; карточки ленты перекрывают свой фон, поэтому их — отдельно */
+.task-row-open,
+.deal-detail .detail-timeline .timeline-item.urgent-task.task-row-open,
+.deal-detail .detail-timeline .timeline-item.done-task.task-row-open {
+  background: var(--accent-soft);
+}
+/* блок во всю ширину строки, которая раскладывается в ряд с переносом */
+.done-task > .task-inline,
+.deal-tab-done > .task-inline {
+  flex-basis: 100%;
+}
+/* чек-лист в блоке: без линии сверху, плотнее, как в макете */
+.task-inline .task-checklist {
+  margin: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+.task-inline .task-checklist-head,
+.task-inline .task-checklist-bar {
+  margin-bottom: var(--space-4);
+}
+.task-inline .task-checklist-warn {
+  margin: 0;
+}
+/* .task-inline впереди: блок стоит и в полях карточки, где у форм своя раскладка столбцом (.detail-fields form) */
+.task-inline .task-inline-result {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-8);
+}
+.task-inline-result .field {
+  flex: 1;
+  min-width: 0;
+}
+.task-inline-result .btn {
+  flex: none;
+}
+.task-inline-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+.task-inline-label {
+  color: var(--muted);
+}
+.task-inline-outcome {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.task-inline-gap {
+  flex: 1;
+}
+.task-inline-foot .btn-icon.is-on {
+  color: var(--success);
+}
+/* значок последней кнопки — по правому краю содержимого: кнопка шире значка, лишнее уходит в отрицательное поле */
+.task-inline-foot .btn-icon:last-child {
+  margin-right: calc((var(--icon-sm) - var(--control-h-sm)) / 2);
+}
+.task-inline-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+/* «×» в строке раскрытой задачи: значок кончается на правом краю рамки блока */
+.task-inline-close {
+  flex: none;
+  margin-left: auto;
+  margin-right: calc((var(--icon-md) - var(--control-h)) / 2);
+  color: var(--muted);
+}
+/* счётчик пунктов «2/5» в строке задачи; все отмечены — зелёный */
+.task-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.task-badge.is-all {
+  color: var(--success);
+}
+@media (max-width: 760px) {
+  /* значки — своей строкой под кнопками переноса */
+  .task-inline-gap {
+    flex-basis: 100%;
+  }
+  .task-inline .task-inline-result {
+    flex-wrap: wrap;
+  }
+  .task-inline-result .field {
+    flex-basis: 100%;
+  }
+  .task-inline-result .btn {
+    flex: 1;
+  }
+}
+/* строка-кнопка задачи (TaskToggle): кнопка во всю ширину, справа счётчик и «×» */
+.task-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.task-toggle > button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+/* «Задачи» (список): «×» в колонке действий; значок — по правому краю рамки блока, который отступает от краёв строки
+   на --space-12, а ячейка — на --space-8 */
+.tc-task-actions .task-inline-close {
+  margin-right: calc((var(--icon-md) - var(--control-h)) / 2 + var(--space-12) - var(--space-8));
+}
+/* линия задач: «×» в правом верхнем углу открытой карточки, значок — по правому краю рамки блока под ней */
+.task-board-card > .task-inline-close {
+  position: absolute;
+  margin: 0;
+  top: var(--space-4);
+  right: calc((var(--icon-md) - var(--control-h)) / 2 - 1px);
+}
+/* «Предстоящие задачи» карточки контакта и компании: строки задач, как в ленте сделки (своих стилей у полосы не было —
+   кнопки рисовались браузером) */
+.deal-upcoming-tasks .task-toggle {
+  border-top: 1px solid var(--line);
+}
+.deal-upcoming-tasks .task-toggle > button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-width: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  text-align: left;
+  cursor: pointer;
+}
+.deal-upcoming-tasks .task-toggle > button > span:nth-child(2) {
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .deal-upcoming-tasks .task-toggle > button:hover strong {
+    color: var(--accent);
+  }
+}

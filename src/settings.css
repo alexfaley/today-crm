@@ -1,0 +1,723 @@
+.settings-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.settings-nav {
+  width: 265px;
+  min-width: 265px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.settings-nav h1 {
+  height: 65px;
+  margin: 0;
+  padding: var(--space-20) var(--space-24);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-ui);
+  letter-spacing: var(--tracking);
+}
+.settings-nav > button {
+  height: 51px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  padding: 0 var(--space-24);
+  color: var(--text);
+  font-size: var(--fs-ui);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.settings-nav > button:hover,
+.settings-nav > button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.settings-nav > button.active {
+  font-weight: 700;
+  border-left: 3px solid var(--accent);
+  padding-left: var(--space-24);
+}
+/* папки меню: строка папки с шевроном, разделы внутри — с отступом */
+.settings-nav > button.settings-folder {
+  font-weight: 700;
+}
+.settings-folder .pg {
+  transition: transform 0.15s;
+}
+.settings-folder.open .pg {
+  transform: rotate(90deg);
+}
+.settings-nav > button.settings-folder.current {
+  color: var(--accent);
+}
+.settings-nav > button.settings-sub {
+  height: 44px;
+  padding-left: var(--space-40);
+}
+.settings-nav-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: var(--space-16) var(--space-24);
+}
+.settings-nav-bottom button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  font-size: var(--fs-ui);
+}
+.settings-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.settings-toolbar {
+  height: 65px;
+  min-height: 65px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: 0 var(--space-32);
+}
+.settings-toolbar strong {
+  font-size: var(--fs-ui);
+  letter-spacing: var(--tracking);
+  color: var(--text);
+}
+.settings-account {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+}
+.settings-account:hover {
+  color: var(--accent);
+}
+/* «Помощь с настройкой»: справа в шапке, значок Telegram перед текстом */
+.settings-help {
+  gap: var(--space-8);
+  text-decoration: none;
+}
+.settings-menu {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--muted);
+}
+.settings-body {
+  padding: var(--space-24) var(--space-32) var(--space-48);
+  max-width: 1200px;
+  width: 100%;
+}
+.settings-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.general-card {
+  max-width: 1000px;
+}
+/* «Оформление» — под основными настройками, той же ширины; переключатель по своей ширине */
+.theme-card {
+  max-width: 1000px;
+  margin-top: var(--space-24);
+}
+.theme-card .settings-form-row > :last-child {
+  justify-self: start;
+}
+.settings-card-title {
+  padding: var(--space-20) var(--space-24);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.settings-card-title h2,
+.settings-section-heading h2 {
+  font-size: var(--fs-lg);
+  margin: 0;
+  color: var(--text);
+}
+.settings-card-title h3 {
+  font-size: var(--fs-body);
+  margin: 0;
+  color: var(--text);
+}
+.settings-card-title p,
+.settings-section-heading p {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  margin: var(--space-6) 0 0;
+}
+.settings-card-title button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: var(--fs-ui);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.settings-form-row {
+  min-height: 57px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  padding: var(--space-8) var(--space-24);
+  gap: var(--space-16);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.settings-form-row input {
+  width: min(100%, 500px);
+}
+.settings-readonly {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.settings-save {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-16) var(--space-24);
+}
+.settings-users {
+  background: var(--surface);
+  flex: 1;
+  min-width: 0;
+}
+.settings-list-toolbar {
+  height: 68px;
+  padding: 0 var(--space-32);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  border-bottom: 1px solid var(--line);
+}
+.settings-list-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0 var(--space-8);
+  height: var(--control-h);
+  width: min(100%, 330px);
+}
+.settings-list-toolbar input {
+  border: 0;
+  outline: 0;
+  font-size: var(--fs-ui);
+  min-width: 0;
+  width: 100%;
+  color: var(--text);
+}
+.settings-users-table {
+  overflow-x: auto;
+}
+.settings-users-head,
+.settings-users-row {
+  display: grid;
+  align-items: center;
+}
+.settings-users-head {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+.settings-users-row {
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.settings-users-row:hover,
+.settings-fields-row:hover {
+  background: var(--accent-soft);
+}
+.settings-users-row button,
+.settings-fields-row button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  padding: 0;
+  font-size: var(--fs-ui);
+}
+.settings-users-row button:disabled,
+.settings-fields-row button:disabled {
+  color: var(--text);
+}
+.settings-users-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-users-row span:last-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.settings-list-footer {
+  text-align: right;
+  padding: var(--space-12) var(--space-32);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.settings-no-results {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  padding: var(--space-32);
+  text-align: center;
+}
+.settings-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: var(--space-20);
+}
+.settings-pipeline-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(400px, 1.6fr);
+  gap: var(--space-16);
+}
+.settings-pipeline-item {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  min-height: var(--row-h);
+}
+.settings-pipeline-item.selected {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+.settings-pipeline-item > button:first-child {
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 0 var(--space-16);
+  flex: 1;
+  color: var(--accent-hover);
+  font-size: var(--fs-ui);
+}
+.settings-stage-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  height: var(--row-h);
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0 var(--space-20);
+  text-align: left;
+  color: var(--text);
+  font-size: var(--fs-ui);
+}
+.settings-stage-row:hover {
+  background: var(--accent-soft);
+}
+.settings-stage-row i {
+  height: 19px;
+  width: 19px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  flex: 0 0 19px;
+}
+.settings-stage-row span {
+  flex: 1;
+}
+.settings-stage-row small {
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.settings-fields-head,
+.settings-fields-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+  padding: 0 var(--space-24);
+  min-height: var(--row-h);
+}
+.settings-fields-head {
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.settings-fields-row {
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .settings-nav {
+    width: 210px;
+    min-width: 210px;
+  }
+  .settings-pipeline-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .settings-nav {
+    width: 155px;
+    min-width: 155px;
+  }
+  .settings-nav h1 {
+    padding-left: var(--space-12);
+    font-size: var(--fs-ui);
+  }
+  .settings-nav > button {
+    padding: 0 var(--space-12);
+    font-size: var(--fs-sm);
+  }
+  .settings-nav > button.active {
+    padding-left: var(--space-8);
+  }
+  .settings-nav > button.settings-sub {
+    padding-left: var(--space-24);
+  }
+  .settings-nav-bottom {
+    padding: var(--space-12);
+  }
+  .settings-toolbar {
+    padding: 0 var(--space-12);
+  }
+  .settings-menu {
+    display: grid;
+  }
+  .settings-body {
+    padding: var(--space-16);
+  }
+  .settings-form-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-12) var(--space-16);
+  }
+  .settings-list-toolbar {
+    padding: 0 var(--space-12);
+  }
+  .settings-list-toolbar .btn-primary {
+    font-size: 0;
+  }
+  .settings-list-toolbar .btn-primary svg {
+    width: 18px;
+    height: 18px;
+  }
+  .settings-section-heading {
+    align-items: flex-start;
+  }
+  .settings-section-heading .btn-primary {
+    font-size: 0;
+  }
+  .settings-section-heading .btn-primary svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 470px) {
+  .settings-nav {
+    width: 118px;
+    min-width: 118px;
+  }
+  .settings-toolbar span {
+    display: none;
+  }
+  .settings-nav > button {
+    font-size: var(--fs-sm);
+  }
+  .settings-section-heading h2 {
+    font-size: var(--fs-body);
+  }
+}
+.user-list-toolbar {
+  height: 62px;
+  justify-content: space-between;
+}
+.user-list-toolbar label {
+  width: min(100%, 410px);
+  border: 0;
+  padding: 0;
+}
+.user-list-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+.user-list-actions > select {
+  max-width: 160px;
+}
+.user-list-more {
+  position: relative;
+}
+.user-list-more-button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  height: var(--control-h);
+  width: 35px;
+}
+.user-list-more-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 30;
+  min-width: 210px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-4);
+}
+.user-list-more-menu button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--surface);
+  padding: var(--space-8) var(--space-12);
+  text-align: left;
+  color: var(--text);
+  font-size: var(--fs-ui);
+}
+.user-list-more-menu button:hover {
+  background: var(--accent-soft);
+}
+.settings-users-head,
+.settings-users-row {
+  grid-template-columns: minmax(145px, 1.3fr) minmax(120px, 1fr) minmax(180px, 1.4fr) minmax(160px, 1.1fr);
+  gap: 0;
+  padding: 0 var(--space-16);
+  min-width: 640px;
+}
+.settings-users-head > span,
+.settings-users-row > span,
+.settings-users-row > button {
+  min-width: 0;
+  padding-left: var(--space-12);
+  padding-right: var(--space-12);
+}
+.settings-users-head > span + span,
+.settings-users-row > span,
+.settings-users-row > button + span {
+  border-left: 1px solid var(--line);
+}
+.settings-users-head {
+  height: var(--row-h);
+}
+.settings-users-row {
+  height: var(--row-h);
+}
+.settings-users-row button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-users-row.disabled {
+  opacity: 0.55;
+}
+@media (max-width: 760px) {
+  .user-list-actions {
+    gap: var(--space-4);
+  }
+  .user-list-actions > select {
+    max-width: 100px;
+  }
+  .user-list-toolbar label {
+    min-width: 90px;
+  }
+  .settings-users-head,
+  .settings-users-row {
+    min-width: 640px;
+  }
+}
+/* каталог значков: /settings#icons, вне меню */
+.icon-catalog {
+  max-width: 1100px;
+}
+.icon-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-24) var(--space-24);
+}
+.icon-catalog-item {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.icon-catalog-sizes {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+  min-height: var(--icon-xl);
+  color: var(--text);
+}
+.icon-catalog-item b {
+  font-size: var(--fs-sm);
+}
+.icon-catalog-item small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+/* свой пароль */
+.password-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12);
+  align-items: end;
+}
+.password-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.password-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+.password-state {
+  font-size: var(--fs-sm);
+}
+.password-state.ok {
+  color: var(--success-hover);
+}
+.password-state.bad {
+  color: var(--danger);
+}
+@media (max-width: 760px) {
+  .password-form {
+    grid-template-columns: 1fr;
+  }
+}
+/* новый пароль сотруднику — в карточке сотрудника */
+.user-password-reset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+.user-password-reset label {
+  flex: 1 1 200px;
+}
+.user-password-state {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* «Язык и валюта» и «Пароль» — той же ширины, что «Основные настройки»; списки — по ширине поля названия */
+.language-card,
+.password-card {
+  max-width: 1000px;
+  margin-top: var(--space-24);
+}
+.language-card .settings-form-row > :last-child {
+  max-width: 500px;
+}
+.password-card .password-form {
+  padding: var(--space-20) var(--space-24);
+}
+/* «Обновления» (src/UpdatesSettings.jsx) */
+.updates-commit,
+.updates-checked {
+  color: var(--muted);
+}
+.updates-notes {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--space-12) var(--space-16);
+  border-top: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.updates-hint {
+  margin: 0;
+  padding: var(--space-12) var(--space-16);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.updates-confirm {
+  margin-right: auto;
+  color: var(--muted);
+}
+.updates-steps {
+  margin: 0;
+  padding: var(--space-12) var(--space-16) var(--space-12) var(--space-40);
+  border-top: 1px solid var(--line);
+}
+.updates-steps li.is-ok {
+  color: var(--success);
+}
+.updates-steps li.is-fail {
+  color: var(--danger);
+}
+.updates-steps li.is-now {
+  font-weight: 700;
+}
+.updates-card ~ .settings-card {
+  margin-top: var(--space-24);
+}
+/* пустые корзина и интеграции */
+.integrations-empty,
+.trash-empty {
+  color: var(--muted);
+}
+
+/* свой скин: название, кнопки, подсказка и ошибки проверки — столбиком справа от подписи */
+.custom-skin-row {
+  align-items: start;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+}
+.custom-skin-body {
+  display: grid;
+  gap: var(--space-8);
+  justify-items: start;
+}
+.custom-skin-name {
+  color: var(--text);
+  font-weight: 700;
+}
+.custom-skin-author {
+  color: var(--muted);
+  font-weight: 400;
+}
+.custom-skin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.custom-skin-hint {
+  font-size: var(--fs-sm);
+}
+.custom-skin-errors {
+  margin: 0;
+  padding-left: var(--space-20);
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}

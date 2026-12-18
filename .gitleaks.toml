@@ -1,0 +1,22 @@
+# Настройки gitleaks для репозиториев.
+# Правила по умолчанию + исключения, проверенные на реальных данных:
+# - учебные «секреты» в тестах (test_*.py, tests/), байткод Python;
+# - заглушки вида __API_TOKEN__ в командах (в разрешениях Claude), настоящих значений там нет.
+# Ставится в корень репозитория как .gitleaks.toml скриптом bin/install-precommit.sh.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "тесты с учебными секретами и байткод"
+paths = [
+  '''(^|/)tests?/''',
+  '''(^|/)test_[^/]*\.py$''',
+  '''(^|/)__pycache__/''',
+  '''\.pyc$''',
+]
+
+[[allowlists]]
+description = "заглушки вида __NAME__ вместо значения"
+regexTarget = "secret"
+regexes = ['''^__[A-Z][A-Z0-9_]*__$''']

@@ -1,0 +1,42 @@
+.deal-note {
+  align-items: flex-start;
+  min-width: 0;
+}
+.deal-note-body {
+  flex: 1;
+  min-width: 0;
+}
+.deal-note-pin {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+}
+.deal-note.is-pinned {
+  border-color: var(--warning-line);
+  background: var(--warning-soft);
+  box-shadow: var(--shadow-sm);
+}
+.deal-note.is-pinned .note-icon,
+.deal-note.is-pinned .deal-note-pin {
+  color: var(--warning);
+}
+.deal-pinned-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-16);
+}
+.deal-pinned-notes h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-2);
+  color: var(--warning);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.deal-note p {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,119 @@
+/* уведомления и обслуживание в настройках (SettingsNotifications.jsx) */
+.notice-card,
+.notices-empty {
+  max-width: 1000px;
+}
+.notices-empty p {
+  margin: 0;
+  padding: var(--space-20) var(--space-24);
+  color: var(--muted);
+}
+.notice-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+.notice-table th,
+.notice-table td {
+  padding: var(--space-8) var(--space-24);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.notice-table th {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+.notice-table td small {
+  color: var(--muted);
+  margin-right: var(--space-4);
+}
+.notice-actions {
+  display: flex;
+  gap: var(--space-6);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.notice-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-24);
+  font-size: var(--fs-ui);
+}
+@media (max-width: 760px) {
+  .notice-table th:nth-child(2),
+  .notice-table td:nth-child(2) {
+    display: none;
+  }
+  .notice-table th,
+  .notice-table td {
+    padding: var(--space-8) var(--space-12);
+  }
+}
+/* шкала диска: до 70% — акцент, 70 и 80 — предупреждение, с 90 — красная */
+.disk-meter {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-24) var(--space-20);
+}
+.disk-meter-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-ui);
+}
+.disk-meter-text span {
+  font-weight: 700;
+}
+.disk-meter-bar {
+  height: 10px;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+.disk-meter-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.disk-meter-bar.is-warning span {
+  background: var(--warning);
+}
+.disk-meter-bar.is-danger span {
+  background: var(--danger);
+}
+.disk-meter-legend {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.disk-warning {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+}
+.disk-warning.is-warning {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-line);
+}
+.disk-warning.is-danger {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-line);
+  color: var(--danger);
+}
+.compress-switch,
+.compress-when {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+.compress-when {
+  flex-wrap: nowrap;
+}
+.compress-when > * {
+  flex: 0 1 240px;
+  min-width: 0;
+}

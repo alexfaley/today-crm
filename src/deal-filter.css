@@ -1,0 +1,1185 @@
+.deal-filter-scrim {
+  position: absolute;
+  z-index: 38;
+  inset: 65px 0 0;
+  background: var(--overlay);
+  border: 0;
+  width: 100%;
+  height: calc(100% - 65px);
+  cursor: default;
+}
+.deal-filter {
+  position: absolute;
+  z-index: 39;
+  top: 65px;
+  left: 23px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  width: min(1000px, calc(100% - 46px));
+  height: auto;
+  max-height: calc(100% - 85px);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+.deal-filter-columns {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 270px minmax(0, 1fr) 220px;
+}
+.deal-filter-columns > div {
+  overflow: auto;
+  scrollbar-width: thin;
+  border-right: 1px solid var(--line);
+}
+.deal-filter-columns > div:last-child {
+  border-right: 0;
+}
+.deal-filter h3 {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  color: var(--muted);
+  padding: var(--space-16) var(--space-20) var(--space-8);
+}
+.deal-filter-presets button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  height: var(--row-h);
+  background: var(--surface);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0 var(--space-16);
+  text-align: left;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deal-filter-presets button:hover {
+  background: var(--accent-soft);
+}
+.deal-filter-presets button.selected {
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--accent-soft);
+}
+.deal-filter-properties {
+  padding-bottom: var(--space-20);
+  padding: var(--space-4) var(--space-24) var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.deal-filter-properties > label > input,
+.deal-filter-properties > label > select,
+.deal-filter-tags > input {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-4);
+}
+.deal-filter-properties fieldset {
+  border: 0;
+  padding: 0;
+  margin: var(--space-4) var(--space-16) var(--space-16);
+}
+.deal-filter-properties legend {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  margin-bottom: var(--space-6);
+  padding: 0;
+}
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-6) 0;
+  font-size: var(--fs-xs);
+  color: var(--text);
+  line-height: var(--lh-tight);
+}
+.filter-checkbox i {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border: 1px solid var(--line);
+}
+.filter-date-pair {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.filter-date-pair {
+  height: var(--control-h);
+  border: 1px solid var(--line);
+  margin-top: var(--space-4);
+  padding: 0 var(--space-4);
+  color: var(--muted);
+}
+.filter-date-pair .date-field {
+  width: calc(50% - 14px);
+}
+.filter-date-pair .date-field .date-field-button {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  border: 0;
+  background: none;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.deal-filter-tags {
+  padding-bottom: var(--space-16);
+  padding: 0 var(--space-16) var(--space-16);
+}
+.deal-filter-tags p {
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  margin: var(--space-6) 0;
+}
+.deal-filter-tag-list button {
+  text-align: left;
+  color: var(--muted);
+  width: auto;
+  justify-content: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: var(--fs-ui);
+  padding: var(--space-8) var(--space-4);
+}
+.deal-filter-tag-list button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.deal-filter-tag-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deal-filter-tag-list small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.deal-filter-actions {
+  flex: 0 0 58px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 64px;
+  padding: 0 var(--space-24);
+  gap: var(--space-16);
+}
+.deal-filter-actions button:not(.btn-primary) {
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  font-size: var(--fs-body);
+  color: var(--muted);
+  gap: var(--space-6);
+}
+.top-search {
+  cursor: text;
+}
+.top-search.filter-active {
+  color: var(--accent);
+}
+.top-search.filter-active input::placeholder {
+  color: var(--accent);
+}
+.top-search .top-search-filter {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.filter-count {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-radius: var(--radius);
+  min-width: 15px;
+  height: 15px;
+  display: inline-grid;
+  place-items: center;
+  line-height: var(--lh-tight);
+  font-size: var(--fs-xs);
+}
+@media (max-width: 950px) {
+  .deal-filter {
+    left: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .deal-filter {
+    top: 65px;
+    left: 0;
+  }
+  .deal-filter-tags {
+    display: none;
+  }
+  .deal-filter-presets button {
+    height: var(--row-h);
+    padding: 0 var(--space-8);
+    font-size: var(--fs-xs);
+  }
+  .deal-filter-scrim {
+    display: none;
+  }
+}
+@media (max-width: 470px) {
+  .deal-filter-columns > .deal-filter-presets {
+    max-height: 190px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: auto;
+  }
+  .deal-filter-presets h3 {
+    grid-column: 1/-1;
+  }
+  .deal-filter-presets button {
+    white-space: normal;
+    height: var(--row-h);
+  }
+  .deal-filter-properties > label,
+  .deal-filter-properties fieldset {
+    margin-left: var(--space-12);
+    margin-right: var(--space-12);
+  }
+}
+.main {
+  position: relative;
+}
+.top-search-filter {
+  position: relative;
+  flex: 0 0 auto;
+}
+.top-search-filter .filter-count {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  display: block;
+}
+.deal-filter-presets h3:not(:first-child) {
+  padding-top: var(--space-20);
+  border-top: 1px solid var(--line);
+}
+
+.deal-filter.df {
+  width: min(1180px, calc(100% - 46px));
+  height: min(720px, calc(100% - 85px));
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.df-columns {
+  display: grid;
+  grid-template-columns: 280px minmax(360px, 1fr) 320px;
+  flex: 1;
+  min-height: 0;
+}
+.df-columns > * {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  border-right: 1px solid var(--line);
+}
+.df-columns > *:last-child {
+  border-right: 0;
+}
+
+/* быстрые и сохранённые фильтры */
+.df-presets {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-12) var(--space-24) var(--space-20);
+}
+.df-presets > button,
+.df-saved > button:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--row-h);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  font-size: var(--fs-lg);
+  color: var(--text);
+  cursor: pointer;
+}
+.df-presets > button span,
+.df-saved > button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.df-presets > button.selected,
+.df-saved.selected > button:first-child {
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .df-presets > button:hover,
+  .df-saved > button:first-child:hover {
+    color: var(--accent);
+  }
+}
+.df-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-round);
+  flex: 0 0 12px;
+}
+.df-dot-amber {
+  background: var(--warning);
+}
+.df-dot-red {
+  background: var(--danger);
+}
+.df-saved {
+  display: flex;
+  align-items: center;
+}
+.df-saved > button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.df-saved .df-saved-delete {
+  width: 32px;
+  height: 54px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.df-save-open {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  padding: var(--space-6) var(--space-4);
+  border: 0;
+  background: none;
+  font-size: var(--fs-body);
+  color: var(--accent);
+  cursor: pointer;
+}
+.df-save {
+  margin-top: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.df-save div {
+  display: flex;
+  gap: var(--space-8);
+}
+.df-save button {
+  height: var(--control-h);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+.df-save button[type='submit'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+.df-save button:disabled {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--muted);
+  cursor: default;
+}
+/* свойства: поле в одну строку */
+.df-props {
+  padding: 0 var(--space-32) var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.df-field {
+  width: 100%;
+}
+
+.df-pick {
+  position: relative;
+}
+
+.df-pick-btn > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.df-pick-btn b {
+  font-weight: 400;
+  color: var(--text);
+}
+.df-pick.on .df-pick-btn {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.df-pick.on .df-pick-btn b {
+  font-weight: 700;
+}
+.df-period-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.df-period-label svg {
+  flex: none;
+  color: var(--muted);
+}
+.df-menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 340px;
+  overflow: auto;
+  padding: var(--space-6) 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.df-menu-search {
+  display: block;
+  width: calc(100% - 16px);
+  height: var(--control-h);
+  margin: var(--space-2) var(--space-8) var(--space-6);
+  padding: 0 var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+}
+.df-menu-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--row-h);
+  padding: var(--space-6) var(--space-12);
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: var(--fs-body);
+  color: var(--text);
+  cursor: pointer;
+}
+.df-menu-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .df-menu-row:hover {
+    background: var(--accent-soft);
+  }
+}
+.df-check {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-inverse);
+}
+.df-menu-row.selected .df-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.df-radio {
+  border-radius: var(--radius-round);
+}
+.df-swatch {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: var(--radius);
+}
+.df-menu-empty {
+  margin: var(--space-6) var(--space-12);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.df-segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: var(--space-4) var(--space-8) var(--space-8);
+  padding: var(--space-2);
+  background: var(--bg-soft);
+  border-radius: var(--radius);
+}
+.df-segment button {
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font-size: var(--fs-ui);
+  color: var(--text);
+  cursor: pointer;
+}
+.df-segment button.selected {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.df-dates {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-12) var(--space-8);
+}
+.df-dates .date-field {
+  flex: 1;
+  min-width: 0;
+}
+.df-dates .date-field .date-field-button {
+  width: 100%;
+  min-width: 0;
+}
+.df-amount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.df-amount > span:not(.money-input) {
+  color: var(--muted);
+}
+/* теги */
+.df-tags {
+  padding: 0 var(--space-24) var(--space-24);
+}
+.df-tag-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+.df-tag-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.df-tag-list span {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--fs-lg);
+  color: var(--text);
+  background: var(--surface);
+}
+.df-tag-list small {
+  font-size: var(--fs-lg);
+  color: var(--muted);
+}
+.df-tag-list button.selected span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+@media (hover: hover) {
+  .df-tag-list button:not(.selected):hover span {
+    border-color: var(--accent);
+  }
+}
+.df-tags p {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.df.deal-filter .deal-filter-actions {
+  height: 64px;
+  flex: 0 0 64px;
+  gap: var(--space-16);
+  padding: 0 var(--space-24);
+}
+.df.deal-filter .deal-filter-actions button:not(.btn-primary) {
+  font-size: var(--fs-body);
+}
+
+@media (max-width: 1100px) {
+  .df-columns {
+    grid-template-columns: 240px 1fr 240px;
+  }
+  .df-props {
+    padding: 0 var(--space-20) var(--space-24);
+  }
+}
+@media (max-width: 760px) {
+  .deal-filter.df {
+    left: 0;
+    width: 100%;
+    top: 65px;
+    height: calc(100% - 65px);
+    border-radius: 0;
+  }
+  .df-columns {
+    display: block;
+    overflow: auto;
+  }
+  .df-columns > * {
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .df-presets {
+    padding: var(--space-4) var(--space-16) var(--space-12);
+  }
+  .df-presets > button,
+  .df-saved > button:first-child {
+    min-height: var(--row-h);
+  }
+  .df-props,
+  .df-tags {
+    padding-left: var(--space-16);
+    padding-right: var(--space-16);
+  }
+  .df-tag-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+/* сохранённые фильтры: карандаш и крестик, правка названия на месте */
+.df-saved .df-saved-icon,
+.df-saved-edit .df-saved-icon {
+  width: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+}
+@media (hover: hover) {
+  .df-saved .df-saved-delete:hover {
+    color: var(--danger);
+  }
+}
+.df-saved-edit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.df-saved-edit input {
+  flex: 1;
+  min-width: 0;
+  margin: var(--space-6) 0;
+}
+
+/* ссылки-действия в фильтре */
+.df-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+@media (hover: hover) {
+}
+.df-fields-setup {
+  margin-top: var(--space-4);
+}
+.df-fields-list {
+  margin-top: var(--space-8);
+  padding: var(--space-8) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.df-fields-list p {
+  margin: var(--space-4) var(--space-12) var(--space-8);
+  font-size: var(--fs-md);
+  color: var(--muted);
+}
+.df-fields-list > .df-link {
+  margin: var(--space-6) var(--space-12) var(--space-2);
+}
+.df-tags-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+/* окно «Теги сделок» */
+.dtm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: var(--space-20);
+  background: var(--overlay);
+}
+.dtm {
+  width: min(560px, 100%);
+  max-height: min(720px, calc(100vh - 40px));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+.dtm header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-20) var(--space-24) var(--space-4);
+}
+.dtm h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+.dtm header button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: var(--control-h);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.dtm-hint {
+  margin: var(--space-4) var(--space-24) var(--space-12);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  color: var(--muted);
+}
+.dtm-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0 var(--space-24) var(--space-8);
+  height: var(--control-h);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+.dtm-search input,
+.dtm-search input:focus {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  font-size: var(--fs-lg);
+  background: none;
+}
+.dtm-search:focus-within {
+  border-color: var(--accent-line);
+  box-shadow: var(--focus-ring);
+}
+.dtm-note {
+  margin: 0 var(--space-24) var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius);
+  background: var(--success-soft);
+  color: var(--success-hover);
+  font-size: var(--fs-ui);
+}
+.dtm-list {
+  flex: 1;
+  min-height: 120px;
+  overflow: auto;
+  padding: 0 var(--space-12) var(--space-8);
+}
+.dtm-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 52px;
+  padding: var(--space-6) var(--space-12);
+  border-bottom: 1px solid var(--line);
+}
+.dtm-row:last-child {
+  border-bottom: 0;
+}
+.dtm-tag {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--fs-body);
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtm-count {
+  flex: 1;
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+.dtm-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  flex: 0 0 36px;
+}
+@media (hover: hover) {
+  .dtm-icon-danger:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+}
+.dtm-edit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dtm-edit small {
+  font-size: var(--fs-md);
+  color: var(--warning-strong);
+}
+.dtm-primary,
+.dtm-danger {
+  height: 38px;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  color: var(--text-inverse);
+  cursor: pointer;
+  flex: none;
+}
+
+.dtm-primary:disabled,
+.dtm-danger:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.dtm-row.confirming {
+  background: var(--danger-soft);
+}
+.dtm-confirm {
+  flex: 1;
+  font-size: var(--fs-body);
+}
+.dtm-empty {
+  margin: var(--space-20) var(--space-12);
+  font-size: var(--fs-body);
+  color: var(--muted);
+  text-align: center;
+}
+.dtm footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-12) var(--space-24) var(--space-16);
+  border-top: 1px solid var(--line);
+}
+.dtm-done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+@media (max-width: 600px) {
+  .dtm-backdrop {
+    padding: 0;
+    place-items: stretch;
+  }
+  .dtm {
+    width: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+}
+.df-props > * {
+  flex: 0 0 auto;
+}
+.dtm-row.editing {
+  align-items: flex-start;
+  padding: var(--space-8) var(--space-12);
+  min-height: auto;
+}
+.dtm-row.editing .dtm-primary {
+  margin-top: var(--space-2);
+}
+.dtm-edit small {
+  line-height: var(--lh);
+}
+.pick-menu-list > button.selected svg {
+  visibility: visible;
+}
+.deal-filter-tag-list {
+  padding: 0 var(--space-16);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+.task-quick-menu .task-quick-allrow.selected .task-quick-check {
+  color: var(--text-inverse);
+}
+.deal-filter-presets {
+  background: var(--bg-soft);
+}
+.deal-filter .filter-date-pair {
+  height: var(--control-h);
+  border-radius: var(--radius);
+  margin-top: var(--space-6);
+}
+@media (max-width: 470px) {
+  .top-search .top-search-filter {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+  }
+}
+@media (max-width: 470px) {
+  .top-search.filter-active .top-search-filter {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+.deal-filter-tag-list button span {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-8);
+  font-size: var(--fs-body);
+  color: var(--text);
+  background: var(--surface);
+}
+.deal-filter-tag-list button small {
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+.deal-filter-tag-list button.selected span {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.deal-filter .filter-date-pair input {
+  font-size: var(--fs-ui);
+}
+
+.deal-filter .tf-checks label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 32px;
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+.deal-filter .tf-list header > span {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.deal-filter-tag-list button:hover span {
+  border-color: var(--accent);
+}
+.deal-filter-properties > label > input,
+.deal-filter-properties > label > select {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.communication-star.on:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+.pick-menu-list > button.selected {
+  font-weight: 700;
+}
+.deal-filter-properties label {
+  font-size: var(--fs-md);
+  color: var(--muted);
+}
+.deal-filter-properties fieldset .filter-checkbox {
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+.date-popover-day.selected {
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+.time-popover-allday.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.time-popover-hours button.selected,
+.time-popover-minutes button.selected {
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+.due-picker-allday.selected {
+  background: var(--accent-soft);
+}
+.due-picker-slot.selected .due-picker-cell {
+  background: var(--accent-soft);
+}
+.communication-star.on {
+  color: var(--success);
+}
+.deal-filter-presets > button {
+  height: var(--row-h);
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  padding: 0 var(--space-16);
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.deal-filter-presets > button.selected {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.deal-filter-properties h3 {
+  padding: var(--space-12) 0 0;
+  margin: 0;
+}
+.deal-filter-properties > label {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.deal-filter-tags > input {
+  width: 100%;
+  margin: 0 0 var(--space-8);
+}
+@media (max-width: 900px) {
+  .deal-filter {
+    width: 100%;
+    left: 0;
+  }
+}
+/* крестик выбранного поля: голубой, перед стрелкой; у пустого поля его нет */
+.df-clear {
+  position: absolute;
+  top: 50%;
+  right: var(--space-40);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+.df-clear-inline {
+  position: static;
+  transform: none;
+  flex: 0 0 auto;
+}
+.df-pick:has(.df-clear) .df-pick-btn > span {
+  padding-right: var(--space-40);
+}
+.df-text {
+  position: relative;
+  display: block;
+}
+.df-text .df-clear {
+  right: var(--space-4);
+}
+.df-text.has-clear input {
+  padding-right: var(--space-40);
+}
+@media (hover: hover) {
+  .df-clear:hover {
+    color: var(--accent-hover);
+    background: var(--accent-soft);
+  }
+}
+/* «Управление тегами»: кружок цвета тега, по щелчку — палитра */
+.dtm-color-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+.dtm-color {
+  display: block;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-round);
+  background: var(--surface);
+  cursor: pointer;
+}
+.dtm-color[style] {
+  border-style: solid;
+}
+.dtm-row {
+  flex-wrap: wrap;
+}
+/* палитра раскрывается строкой под тегом: окно управления режет всплывающие слои */
+.dtm-picker.color-picker {
+  position: static;
+  flex-basis: 100%;
+  box-shadow: none;
+}
+
+/* телефон: в строке поиска одна лупа — кнопка и так открывает фильтр, второй значок не помещается */
+@media (max-width: 470px) {
+  .top-search .top-search-filter .pg-sliders {
+    display: none;
+  }
+}

@@ -1,0 +1,68 @@
+.chat-templates {
+  position: relative;
+  align-self: flex-start;
+}
+.chat-templates .template-list {
+  position: absolute;
+  bottom: calc(100% + var(--space-4));
+  left: 0;
+  z-index: 3;
+  width: min(320px, 80vw);
+  max-height: min(380px, 45vh);
+  overflow-y: auto;
+  padding: var(--space-8);
+}
+.template-list,
+.template-editor,
+.template-editor label,
+.template-list .template-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.template-list .template-choice {
+  flex: none;
+  align-items: flex-start;
+  width: 100%;
+  height: auto;
+  padding: var(--space-8);
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.template-choice:hover,
+.template-choice:focus-visible {
+  background: var(--bg-soft);
+}
+.template-choice span,
+.template-editor small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.template-choice span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  white-space: pre-wrap;
+}
+.template-editor {
+  gap: var(--space-12);
+}
+.template-editor textarea {
+  height: auto;
+  resize: vertical;
+}
+.template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}

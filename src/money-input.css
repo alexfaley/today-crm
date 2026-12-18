@@ -1,0 +1,21 @@
+/* Поле бюджета: число и ₽ справа внутри одной строки */
+.money-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+.money-input > input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding-right: var(--space-24);
+}
+.money-input-currency {
+  position: absolute;
+  right: var(--space-8);
+  color: var(--muted);
+  pointer-events: none;
+}

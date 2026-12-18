@@ -1,0 +1,181 @@
+/* «Настройки» → «Роли» (src/RolesSettings.jsx): список ролей слева, правка роли справа.
+   Кнопки, группы кнопок и поля — готовые .btn, .btn-group, .field (src/ui.css); здесь только раскладка */
+.roles-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: var(--space-24);
+  align-items: start;
+}
+.roles-list ul {
+  list-style: none;
+  margin: 0 0 var(--space-12);
+  padding: 0;
+  display: grid;
+  gap: var(--space-8);
+}
+/* карточка роли: рамка и фон у пункта списка, кнопка внутри без своего оформления */
+.roles-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.roles-item.active {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.roles-item > button {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  /* без своей рамки и фона: их рисует пункт списка (border-width — сторож tests/own-buttons.test.js читает «border:»
+     с любым значением как рамку) */
+  border-width: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.roles-item-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-body);
+}
+.roles-item small {
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.roles-badge {
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.roles-editor {
+  padding: var(--space-20) var(--space-24);
+  min-width: 0;
+}
+.roles-editor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}
+.roles-name {
+  flex: 1 1 220px;
+  max-width: 360px;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.roles-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.roles-unsaved {
+  color: var(--warning-strong);
+  font-size: var(--fs-ui);
+}
+.roles-readonly {
+  margin: 0 0 var(--space-16);
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.roles-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+  margin-bottom: var(--space-12);
+}
+.roles-scope > span:first-child {
+  width: 160px;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.roles-scope-text {
+  font-size: var(--fs-ui);
+}
+.roles-block {
+  margin-top: var(--space-16);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--line);
+}
+.roles-block h3 {
+  margin: 0 0 var(--space-12);
+  font-size: var(--fs-ui);
+}
+.roles-table-wrap {
+  overflow-x: auto;
+}
+.roles-actions {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+.roles-actions th,
+.roles-actions td {
+  padding: var(--space-8);
+  text-align: center;
+}
+.roles-actions thead th {
+  color: var(--muted);
+  font-weight: 400;
+}
+.roles-actions tbody th {
+  text-align: left;
+  font-weight: 400;
+}
+.roles-actions tbody tr {
+  border-top: 1px solid var(--line);
+}
+.roles-actions td span {
+  color: var(--muted);
+}
+.roles-actions input {
+  cursor: pointer;
+}
+.roles-actions input:disabled {
+  cursor: not-allowed;
+}
+.roles-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.roles-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-8);
+  font-size: var(--fs-md);
+}
+.roles-history li {
+  display: grid;
+  gap: var(--space-2);
+}
+.roles-history small,
+.roles-history-empty {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.roles-history-empty {
+  margin: 0;
+}
+/* узкий экран: список ролей над правкой */
+@media (max-width: 767px) {
+  .roles-layout {
+    grid-template-columns: 1fr;
+  }
+  .roles-scope > span:first-child {
+    width: 100%;
+  }
+}

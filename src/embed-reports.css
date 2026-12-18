@@ -1,0 +1,61 @@
+/* today CRM: окно «Отчётов» на промо-сайте (src/EmbedReports.jsx). Окно — вся высота рамки, отчёт листается внутри */
+.embed-reports {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+  background: var(--page-bg);
+}
+.embed-reports > .reports {
+  flex: 1;
+  min-height: 0;
+}
+/* без заголовка «ОТЧЁТЫ» и кнопок справа: строка вкладок сразу на всю ширину */
+.reports-embed .rep-top {
+  min-height: 0;
+}
+.reports-embed .rep-top .rep-tabs {
+  order: 0;
+}
+.embed-notice {
+  flex-shrink: 0;
+  margin: 0;
+  padding: var(--space-6) var(--space-16);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+/* узкое окно (телефон, 360–400 px): строки кнопок периода и вида не обрезаются краем, а листаются вбок, как вкладки */
+.reports-embed .btn-group {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.reports-embed .btn-group::-webkit-scrollbar {
+  display: none;
+}
+.reports-embed .btn-group > * {
+  flex-shrink: 0;
+}
+/* подсказка по щелчку на сделку (src/EmbedReports.jsx): плашка внизу окна, над отчётом */
+.embed-hint {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-16);
+  z-index: 400;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: var(--space-8) var(--space-16);
+  transform: translateX(-50%);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+}

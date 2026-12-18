@@ -1,0 +1,212 @@
+.integrations-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.integrations-page > .settings-section-heading {
+  margin-bottom: 0;
+}
+.integrations-page > .settings-section-heading a.btn {
+  text-decoration: none;
+}
+.integrations-note {
+  padding: var(--space-12) var(--space-16);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--text);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+}
+.integrations-card {
+  width: 100%;
+}
+.integrations-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-12);
+  padding: var(--space-20) var(--space-24);
+}
+.integrations-form > label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 180px;
+  flex: 1;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.integrations-form > label input {
+  width: 100%;
+}
+.integrations-form fieldset {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  border: 0;
+  padding: var(--space-2) 0 0;
+  margin: 0;
+}
+.integrations-form legend {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  margin-bottom: var(--space-6);
+}
+.integrations-form fieldset label,
+.integrations-actions label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+.integrations-form .btn-primary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.integrations-list {
+  border-top: 1px solid var(--line);
+}
+.integrations-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  justify-content: space-between;
+  padding: var(--space-12) var(--space-24);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+.integrations-row > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.integrations-row strong {
+  display: block;
+  font-size: var(--fs-ui);
+  color: var(--text);
+  margin-bottom: var(--space-4);
+}
+.integrations-row small {
+  display: block;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  line-height: var(--lh);
+}
+/* кнопки-ссылки строки; готовая кнопка .btn («Настроить» подключения) остаётся кнопкой */
+.integrations-row button:not(.btn),
+.integrations-revealed button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: var(--fs-ui);
+  padding: var(--space-6);
+}
+.integrations-row button:not(.btn):disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.integrations-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.integrations-empty {
+  font-size: var(--fs-ui);
+  padding: var(--space-16) var(--space-24);
+}
+.integrations-help {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  line-height: var(--lh);
+  padding: 0 var(--space-24) var(--space-16);
+}
+.integrations-help code {
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  padding: var(--space-2) var(--space-4);
+}
+.integrations-revealed {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-line);
+  padding: var(--space-16) var(--space-20);
+  color: var(--warning);
+  font-size: var(--fs-ui);
+}
+.integrations-revealed p {
+  margin: var(--space-6) 0 var(--space-8);
+}
+.integrations-revealed > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+.integrations-revealed code {
+  background: var(--surface);
+  padding: var(--space-8) var(--space-8);
+  border: 1px solid var(--warning-line);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.integrations-status {
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+  color: var(--warning);
+}
+.integrations-status.delivered {
+  color: var(--success);
+}
+.integrations-status.failed,
+.integrations-error {
+  color: var(--danger);
+}
+@media (max-width: 850px) {
+  .integrations-row,
+  .integrations-hook {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .integrations-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .integrations-form {
+    padding: var(--space-16);
+  }
+  .integrations-row {
+    padding: var(--space-12) var(--space-16);
+  }
+}
+@media (max-width: 500px) {
+  .integrations-form > label {
+    flex-basis: 100%;
+  }
+  .integrations-row {
+    gap: var(--space-6);
+  }
+  .integrations-status {
+    white-space: normal;
+  }
+}
+.integrations-all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+/* подсказка у события подключения («Звонок из CRM») и строка ключа или секрета в плашке «показано один раз» */
+.integrations-form fieldset label small {
+  color: var(--muted);
+}
+.integrations-revealed > div + div {
+  margin-top: var(--space-8);
+}

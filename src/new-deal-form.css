@@ -1,0 +1,70 @@
+.new-deal-panel .modal-head h2 {
+  margin: 0;
+  color: var(--text);
+}
+.new-deal-panel .modal-head button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.new-deal-panel .new-deal-form {
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+/* поля прокручиваются, кнопки стоят внизу панели */
+.new-deal-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-20) var(--space-24);
+}
+.new-deal-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+.new-deal-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  border-radius: var(--radius);
+  background: var(--page-bg);
+}
+.new-deal-panel .new-deal-actions {
+  flex: none;
+  padding: var(--space-16) var(--space-24);
+  background: var(--surface);
+}
+.new-deal-panel .modal-actions button:not(.btn-primary) {
+  border: 0;
+  background: none;
+  padding: var(--space-8) var(--space-12);
+}
+.new-deal-error {
+  color: var(--danger);
+  margin: 0;
+  font-size: var(--fs-ui);
+}
+.modal-pick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.modal-head h2,
+.new-deal-panel .modal-head h2 {
+  font-size: var(--fs-xl);
+}
+.modal-actions button:not(.btn-primary),
+.new-deal-panel .modal-actions button:not(.btn-primary) {
+  font-size: var(--fs-body);
+  color: var(--muted);
+}

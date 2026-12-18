@@ -1,0 +1,61 @@
+.quick-deal-form {
+  border: 1px dashed var(--line);
+  background: var(--bg-soft);
+  padding: var(--space-8);
+  margin-bottom: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.quick-deal-form > input,
+.quick-deal-group {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.quick-deal-form > input::placeholder,
+.quick-deal-group input::placeholder {
+  color: var(--muted);
+}
+.quick-deal-group {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) 0;
+}
+.quick-deal-group input {
+  width: 100%;
+  height: var(--control-h-sm);
+  border: 0;
+  padding: var(--space-4) var(--space-8);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-xs);
+}
+.quick-deal-group input:focus {
+  box-shadow: none;
+  background: var(--accent-soft);
+}
+.quick-deal-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
+.quick-deal-actions button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  padding: var(--space-6) var(--space-2);
+}
+
+.quick-deal-actions .quick-deal-settings {
+  margin-left: auto;
+  color: var(--muted);
+}
+/* этап воронки — вторым полем формы */
+.quick-deal-form > .quick-deal-stage {
+  width: 100%;
+}

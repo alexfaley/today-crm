@@ -1,0 +1,685 @@
+/* быстрое окно сделки справа внизу (src/DealQuickPanel.jsx): размер постоянный, шесть полос
+   на своих местах — шапка, контакт, этап и связь, состояние, задачи (прокрутка внутри), новая задача */
+.dqp {
+  position: fixed;
+  z-index: 90;
+  right: var(--space-16);
+  bottom: var(--space-16);
+  width: 440px;
+  height: min(640px, calc(100vh - 2 * var(--space-16)));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-size: var(--fs-ui);
+}
+.dqp-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* 1. шапка: название — открыть сделку; открыть, закрыть */
+.dqp-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-8) 0 var(--space-16);
+}
+.dqp-name {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 700 var(--fs-lg) / var(--lh-tight) var(--font);
+  text-align: left;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  cursor: pointer;
+}
+.dqp-title {
+  align-items: flex-start;
+}
+
+/* 2. основной контакт: имя и должность во всю ширину, справа — другие контакты со счётчиком */
+.dqp-who {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: var(--control-h-sm);
+  padding: 0 var(--space-16);
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.dqp-who > svg {
+  flex: none;
+}
+.dqp-who-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.dqp-who-name {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dqp-who-name b {
+  color: var(--text);
+}
+.dqp-who-none {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dqp-people {
+  position: relative;
+  flex: none;
+}
+.dqp-people-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  height: var(--control-h-sm);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+/* кружок-счётчик — как счётчики задач на карточках */
+.dqp-people-btn b {
+  min-width: var(--space-16);
+  height: var(--space-16);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font: 700 var(--fs-xs) / var(--space-16) var(--font);
+}
+.dqp-people-menu {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  width: 280px;
+}
+.dqp .dqp-people-menu > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font: var(--fs-ui) / var(--lh-tight) var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+.dqp-people-menu > button span {
+  flex: 1;
+  min-width: 0;
+}
+.dqp-people-menu small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.dqp-people-menu > button.selected {
+  background: var(--accent-soft);
+}
+.dqp-people-menu > button.selected::after {
+  content: '✓';
+  color: var(--accent);
+}
+
+/* карточка контакта поверх списка задач */
+.dqp-card {
+  position: absolute;
+  z-index: 7;
+  top: calc(100% + var(--space-4));
+  left: var(--space-12);
+  right: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+}
+.dqp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-lg);
+}
+.dqp-card-role {
+  margin: 0 0 var(--space-8);
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.dqp-card-ways,
+.dqp-card-deals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dqp-card-ways li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--line);
+}
+.dqp-card-ways span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dqp-card-ways a {
+  flex: none;
+  color: var(--accent);
+  font-size: var(--fs-md);
+  text-decoration: none;
+}
+.dqp-card-sub {
+  margin: var(--space-12) 0 var(--space-4);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+.dqp-card-deals li {
+  padding: var(--space-2) 0;
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.dqp-card-deals button,
+.dqp-card-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: var(--fs-ui) / var(--lh) var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+.dqp-card-open {
+  margin-top: var(--space-12);
+  font-size: var(--fs-md);
+}
+
+/* 3. этап и связь: шаги воронки, этап, «Позвонить», «Написать», «Почта» */
+.dqp-stage {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-12) var(--space-8) var(--space-16);
+}
+/* цветная точка этапа и «Этап 2 из 5 ·» перед названием */
+.dqp-stage-place {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: var(--control-h-sm);
+  color: var(--muted);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+.dqp-stage-place i {
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-round);
+}
+.dqp-stage .select {
+  flex: 1;
+  min-width: 0;
+}
+/* длинное название этапа — до двух строк, не обрезается в одну */
+.dqp-stage .pick-menu-button {
+  height: auto;
+  min-height: var(--control-h-sm);
+}
+.dqp-stage .pick-menu-current {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.dqp-stage .pick-field {
+  border-color: transparent;
+  background: none;
+  font-weight: 700;
+}
+.dqp-reach {
+  display: flex;
+  flex: none;
+  gap: var(--space-4);
+  margin-left: var(--space-4);
+}
+.dqp-write {
+  position: relative;
+  display: grid;
+}
+.dqp-reach-btn {
+  display: grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  color: var(--muted);
+  cursor: pointer;
+}
+.dqp-reach-btn.is-main {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.dqp-reach-btn.is-off {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.dqp-write-menu {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  min-width: 160px;
+}
+.dqp-write-menu > a {
+  display: block;
+  padding: var(--space-8) var(--space-12);
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* 4. полоса состояния: красная — просрочка, жёлтая — задач нет, зелёная — по плану */
+.dqp-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-h);
+  margin: 0 var(--space-12) var(--space-8);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius);
+  font-size: var(--fs-md);
+}
+.dqp-state span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+.dqp-state-link {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  color: var(--muted);
+  font: var(--fs-sm) / var(--lh-tight) var(--font);
+  cursor: pointer;
+}
+.dqp-state.is-bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.dqp-state.is-none {
+  background: var(--warning-soft);
+  color: var(--warning-strong);
+}
+.dqp-state.is-ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* вкладки: просроченные, предстоящие, все — высота окна от них не меняется */
+.dqp-views {
+  display: flex;
+  gap: var(--space-4);
+  padding: 0 var(--space-12) var(--space-8);
+}
+.dqp-view {
+  height: var(--control-h-sm);
+  padding: 0 var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font: var(--fs-sm) / 1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dqp-view.on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.dqp-view.is-overdue.on {
+  border-color: var(--danger-line);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.dqp-view.is-upcoming.on {
+  border-color: var(--success-line);
+  background: var(--success-soft);
+  color: var(--success);
+}
+.dqp-none {
+  margin: 0;
+  padding: var(--space-16);
+  color: var(--muted);
+}
+
+/* 5. задачи: строка на задачу, тонкая линия между строками, прокрутка внутри */
+.dqp-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+}
+/* пружинка у края, как в Safari на iPhone (src/use-spring-scroll.js): сдвиг ведёт скрипт кадр за кадром, transform —
+   только пока список оттянут, чтобы окна position: fixed внутри строк стояли на своих местах */
+.dqp-body.is-pulled > :not(.dqp-refresh) {
+  transform: translate3d(0, var(--pull, 0), 0);
+}
+/* колёсико сверху, как в Safari: лучи появляются по одному, пока тянешь вниз (--pull-p от 0 до 1),
+   натянул до конца — колёсико темнеет, отпустил — крутится, пока окно обновляется */
+.dqp-refresh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: max(0px, var(--pull, 0px));
+  overflow: hidden;
+  color: var(--muted);
+  pointer-events: none;
+}
+.dqp-refresh svg {
+  flex: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.dqp-refresh line {
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: clamp(0, calc(var(--pull-p, 0) * 8 - var(--i)), 1);
+}
+/* --i — в каком порядке луч появляется; --t — яркость луча в «хвосте», пока колёсико крутится */
+.dqp-refresh line:nth-child(1) {
+  --i: 0;
+  --t: 1;
+}
+.dqp-refresh line:nth-child(2) {
+  --i: 1;
+  --t: 0.23;
+}
+.dqp-refresh line:nth-child(3) {
+  --i: 2;
+  --t: 0.34;
+}
+.dqp-refresh line:nth-child(4) {
+  --i: 3;
+  --t: 0.45;
+}
+.dqp-refresh line:nth-child(5) {
+  --i: 4;
+  --t: 0.56;
+}
+.dqp-refresh line:nth-child(6) {
+  --i: 5;
+  --t: 0.67;
+}
+.dqp-refresh line:nth-child(7) {
+  --i: 6;
+  --t: 0.78;
+}
+.dqp-refresh line:nth-child(8) {
+  --i: 7;
+  --t: 0.89;
+}
+.dqp-body.is-armed .dqp-refresh,
+.dqp-body.is-refreshing .dqp-refresh {
+  color: var(--text);
+}
+.dqp-body.is-refreshing .dqp-refresh line {
+  opacity: var(--t);
+}
+.dqp-body.is-refreshing .dqp-refresh svg {
+  animation: dqp-spin 0.8s steps(8) infinite;
+}
+@keyframes dqp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dqp-tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dqp-task {
+  padding: var(--space-6) var(--space-12) var(--space-6) var(--space-16);
+  border-bottom: 1px solid var(--line);
+}
+/* выбранная задача (щелчок по тексту): подсвечена, текст целиком, под ней поле результата */
+.dqp-task:has(> .qt-row.is-open) {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+/* только что поставленная задача: въезжает и коротко подсвечивается */
+.dqp-task.is-fresh {
+  animation: dqp-fresh 2.4s ease-out;
+}
+@keyframes dqp-fresh {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+    background: var(--accent-soft);
+  }
+  12% {
+    opacity: 1;
+    transform: none;
+  }
+  45% {
+    background: var(--accent-soft);
+  }
+  to {
+    background: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dqp-task.is-fresh {
+    animation: none;
+  }
+}
+/* задача, к которой перешли из «самая старая — N дней»: короткая подсветка */
+.dqp-task.is-spot {
+  animation: dqp-spot 2.4s ease-out;
+}
+@keyframes dqp-spot {
+  from,
+  40% {
+    background: var(--danger-soft);
+  }
+  to {
+    background: transparent;
+  }
+}
+.dqp-text-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.dqp-text-row .dqp-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+.dqp-text {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: var(--fs-ui) / var(--lh) var(--font);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dqp-text b {
+  color: var(--text);
+}
+.dqp-text.is-full {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dqp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  height: 100%;
+  padding: 0 var(--space-24);
+  color: var(--muted);
+  text-align: center;
+}
+.dqp-empty p {
+  margin: 0;
+}
+.dqp-empty-note {
+  font-size: var(--fs-sm);
+}
+.dqp-steps-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+/* 6. новая задача (вариант А): в покое одна строка, раскрытая — срок, кому, тип, поле и «Поставить» */
+.dqp-new {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-top: 1px solid var(--line);
+}
+.dqp-new.is-open {
+  padding-bottom: var(--space-12);
+}
+.dqp-new-text {
+  display: block;
+  width: 100%;
+  min-height: var(--control-h-sm);
+  max-height: calc(var(--lh) * 6em + var(--space-12));
+  resize: none;
+  overflow-y: auto;
+  font: var(--fs-ui) / var(--lh) var(--font);
+}
+/* свёрнутое поле — ровно высота кнопки, текст по центру (подсказка уезжала вниз) */
+.dqp-new:not(.is-open) .dqp-new-text {
+  height: var(--control-h-sm);
+  padding-top: var(--space-2);
+  padding-bottom: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* скрепка в углу поля, как в карточке сделки */
+.dqp-new-box {
+  position: relative;
+}
+.dqp-new-box .dqp-new-text {
+  padding-right: calc(var(--control-h-sm) + var(--space-4));
+}
+.dqp-new-attach {
+  position: absolute;
+  right: var(--space-2);
+  bottom: 0;
+}
+.dqp-new.is-open .dqp-new-attach {
+  bottom: var(--space-4);
+}
+.dqp-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.dqp-files > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: var(--fs-md);
+}
+.dqp-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dqp-files .dqp-file-x {
+  --control-h: var(--space-16);
+}
+.dqp-new-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+}
+.dqp-new-meta .pick-menu {
+  min-width: 0;
+}
+.dqp-new-go {
+  display: flex;
+  justify-content: flex-end;
+}

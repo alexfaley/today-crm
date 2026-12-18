@@ -1,0 +1,11 @@
+.task-group-more {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: var(--space-4);
+}
+
+.task-company {
+  color: var(--muted);
+  font-weight: 400;
+}

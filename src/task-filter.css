@@ -1,0 +1,289 @@
+/* большой фильтр задач — слева готовые наборы, справа условия */
+.task-filter-scrim {
+  position: absolute;
+  z-index: 38;
+  inset: 65px 0 0;
+  width: 100%;
+  height: calc(100% - 65px);
+  border: 0;
+  background: var(--overlay);
+  cursor: default;
+}
+.task-filter {
+  position: absolute;
+  z-index: 39;
+  top: 65px;
+  left: 23px;
+  width: min(920px, calc(100% - 46px));
+  max-height: calc(100% - 85px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+}
+.task-filter-columns {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  flex: 1;
+  min-height: 0;
+}
+.task-filter-columns > div {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.task-filter-presets {
+  border-right: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: var(--space-8) 0;
+}
+.task-filter-presets h3 {
+  display: none;
+}
+.task-filter-presets button {
+  display: block;
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 var(--space-20);
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  text-align: left;
+  font-size: var(--fs-body);
+  color: var(--text);
+  cursor: pointer;
+}
+.task-filter-presets button.selected {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.task-filter-properties {
+  padding: var(--space-20) var(--space-24) var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+.tf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-20);
+}
+.tf-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+}
+.tf-field > span,
+.tf-list header > span {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tf-field select,
+.task-filter-period,
+.task-filter-date-pair {
+  height: var(--control-h);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.tf-field select {
+  width: 100%;
+}
+
+.task-filter-period {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-left: var(--space-8);
+  color: var(--muted);
+}
+.task-filter-period select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  padding: 0 var(--space-6) 0 0;
+}
+.task-filter-date-pair {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: 0 var(--space-8);
+  color: var(--muted);
+}
+.task-filter-date-pair .date-field {
+  flex: 1;
+  min-width: 0;
+}
+.task-filter-date-pair .date-field .date-field-button {
+  width: 100%;
+  min-width: 0;
+}
+
+.tf-list header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+.tf-list header small {
+  font-size: var(--fs-md);
+  color: var(--muted);
+}
+.tf-list header button {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: var(--fs-ui);
+  color: var(--accent);
+  cursor: pointer;
+}
+.tf-list header button:hover {
+  text-decoration: underline;
+}
+.tf-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--space-2) var(--space-16);
+}
+.tf-checks label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 32px;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.tf-checks label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tf-checks input {
+  cursor: pointer;
+}
+.tf-empty {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+
+.task-filter-actions {
+  flex: 0 0 auto;
+  height: 64px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-16);
+  padding: 0 var(--space-24);
+}
+.task-filter-actions button:not(.btn-primary) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  cursor: pointer;
+}
+.task-filter-actions button:not(.btn-primary):hover {
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .task-filter-presets button:hover {
+    background: var(--accent-soft);
+  }
+  .tf-checks label:hover {
+    background: var(--accent-soft);
+  }
+}
+@media (max-width: 760px) {
+  .task-filter {
+    left: 0;
+    width: 100%;
+    max-height: none;
+    height: calc(100% - 65px);
+    border-radius: 0;
+  }
+  .task-filter-columns {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .task-filter-presets {
+    display: flex;
+    gap: var(--space-6);
+    overflow-x: auto;
+    padding: var(--space-8) var(--space-12);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+  .task-filter-presets button {
+    width: auto;
+    height: var(--control-h);
+    flex: none;
+    padding: 0 var(--space-12);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: var(--fs-ui);
+    white-space: nowrap;
+  }
+  .task-filter-presets button.selected {
+    border-color: var(--accent);
+  }
+  .task-filter-properties {
+    padding: var(--space-16) var(--space-12) var(--space-20);
+    gap: var(--space-16);
+  }
+  .tf-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+  .tf-field select,
+  .task-filter-period select,
+  .task-filter-date-pair .date-field .date-field-button {
+    font-size: var(--fs-lg);
+  }
+  .tf-checks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .task-filter-actions {
+    padding: 0 var(--space-12);
+    gap: var(--space-12);
+  }
+}
+.tf-search {
+  width: 100%;
+  height: var(--control-h);
+  margin: 0 0 var(--space-6);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+  background: var(--surface);
+}
+.task-filter-period .field {
+  height: 100%;
+  border: 0;
+  box-shadow: none;
+}

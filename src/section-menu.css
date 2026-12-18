@@ -1,0 +1,195 @@
+/* подменю раздела: строки как у «Списков», счётчик справа — плашка цвета карточек доски */
+.section-menu > :is(button, a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.section-menu-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  color: var(--text-inverse);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+}
+.section-menu-count.is-overdue {
+  background: var(--today);
+}
+.section-menu-count.is-today {
+  background: var(--brand);
+}
+.section-menu-count.is-none {
+  background: var(--warning);
+}
+/* важные и активные — просто число, без плашки, по правому краю, как числа в плашках */
+.section-menu-count.is-plain {
+  place-items: center end;
+  color: var(--muted);
+}
+/* все строки подменю одной высоты, без промежутков между группами: промежуток то казался сплющенной пустой строкой,
+   то прибавлялся к соседней строке */
+.section-menu-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* уведомления в «Настройках» — красным, как число на пункте меню */
+.section-menu-count.is-alert {
+  background: var(--danger);
+}
+.section-menu-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.section-menu > :is(button, a) small {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+/* «+ Новая …» — действие внизу меню, цветом ссылки */
+.section-menu > .section-menu-action {
+  color: var(--accent);
+}
+.section-menu-empty {
+  margin: 0;
+  padding: var(--space-12) var(--space-32);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+}
+/* «Мои отчёты» и подобное: строка с колонкой справа, как «Архив» у «Сделок» */
+.section-menu > .section-menu-more {
+  color: var(--muted);
+}
+.section-menu > .section-menu-more .section-menu-label {
+  color: var(--text);
+}
+.section-menu > .section-menu-more.selected {
+  background: var(--accent-soft);
+  font-weight: 400;
+}
+.section-menu > .section-menu-more.selected .section-menu-label {
+  color: var(--accent);
+}
+.section-menu-more > svg:last-child {
+  flex: 0 0 auto;
+}
+.section-menu-column {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-side);
+  animation: popUpSolid 0.14s ease-out;
+}
+.section-menu-row {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--row-h);
+  border-bottom: 1px solid var(--line);
+}
+.section-menu-row-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-8) var(--space-6) var(--space-32);
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  cursor: pointer;
+}
+.section-menu-row-name small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.section-menu-row-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  padding: 0 var(--space-8);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.section-menu-row-icon:last-child {
+  padding-right: var(--space-12);
+}
+.section-menu-row-icon.is-armed {
+  color: var(--danger);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .section-menu-row:hover {
+    background: var(--accent-soft);
+  }
+  .section-menu-row:not(.is-editing) .section-menu-row-icon:not(.is-armed) {
+    opacity: 0;
+  }
+  .section-menu-row:not(.is-editing):hover .section-menu-row-icon,
+  .section-menu-row:not(.is-editing) .section-menu-row-icon:focus-visible {
+    opacity: 1;
+  }
+  .section-menu-row-icon:hover {
+    color: var(--accent);
+  }
+}
+@media (max-width: 760px) {
+  .section-menu-column {
+    left: 0;
+    width: 100%;
+  }
+}
+.section-menu-row.is-editing {
+  align-items: center;
+  padding-left: var(--space-24);
+  background: var(--accent-soft);
+}
+.section-menu-row-input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h-sm);
+  padding: 0 var(--space-8);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+.section-menu > .section-menu-more .section-menu-label {
+  flex: 1;
+}
+/* подзаголовок группы (у «Поиска» — «Недавнее» под «Открыть поиск») */
+.section-menu-caption {
+  margin: 0;
+  padding: var(--space-32) var(--space-32) var(--space-6); /* отступ от «Открыть поиск» побольше */
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}

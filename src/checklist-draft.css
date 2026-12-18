@@ -1,0 +1,90 @@
+/* Чек-лист при постановке задачи. Сетка: рамка поля 1px,
+   квадраты стоят на левой линии текста поля (--space-12); правый край значков-крестиков — по внутреннему отступу
+   --space-8, как правый край «Поставить» под пунктами; строки — --control-h-sm. */
+.ck {
+  border-top: 1px solid var(--line);
+  padding: var(--space-4) 0;
+}
+.ck-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--control-h-sm);
+  padding: 0 var(--space-8) 0 var(--space-12);
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.ck-row .ck-box:disabled {
+  opacity: 1;
+}
+.ck-row .ck-box.ck-plus {
+  flex: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.ck-row .ck-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ck-row .ck-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  outline: none;
+  box-shadow: none;
+}
+.ck-row .ck-input::placeholder {
+  color: var(--muted);
+}
+.ck-row .ck-x {
+  flex: none;
+  width: 34px;
+  height: var(--control-h-sm);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 0;
+  cursor: pointer;
+}
+.ck-row .ck-x.ck-gap {
+  visibility: hidden;
+}
+@media (hover: hover) {
+  .ck-row:hover {
+    background: var(--bg-soft);
+  }
+  .ck-row.ck-new:hover {
+    background: none;
+  }
+  .ck-row .ck-x:hover {
+    color: var(--danger);
+  }
+}
+/* в рамке поля (карточка сделки, окно «Новая задача»): правый край значков-крестиков — по правому краю «Поставить» под пунктами */
+.rich-editable-wrap .ck-row .ck-x {
+  width: var(--control-h-sm);
+  margin-right: calc((var(--icon-sm) - var(--control-h-sm)) / 2);
+}
+/* под пунктами — нижняя строка поля с «Поставить» */
+.ck + .rich-input-foot {
+  padding-top: var(--space-4);
+}
+.ck-btn.on {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}

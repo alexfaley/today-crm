@@ -1,0 +1,30 @@
+# По желанию, вместе с compose.telegram.yaml и compose.telegram-vpn.yaml: Telegram через VLESS, Shadowsocks, Trojan,
+# Hysteria и другие протоколы sing-box (docs/admin/telegram.md, «Другие клиенты»). Клиент создаёт интерфейс tg-ext без
+# своих маршрутов, telegram-vpn в режиме device заводит в него только адреса Telegram и держит запрет без туннеля.
+#   COMPOSE_FILE=compose.yaml:compose.telegram.yaml:compose.telegram-vpn.yaml:compose.telegram-vpn-sing-box.yaml
+# Настройки клиента — ./telegram-vpn/sing-box.json (образец — connectors/telegram/vpn/sing-box.example.json).
+services:
+  telegram-vpn:
+    environment:
+      TELEGRAM_VPN_TYPE: device
+      TELEGRAM_VPN_DEVICE: tg-ext
+  telegram-vpn-client:
+    image: ghcr.io/sagernet/sing-box@sha256:50b11435f399d25940b5e78abd313a0b6b5a53a7e2ad0394180c8bdef1fa742f
+    command: ['run', '-c', '/etc/telegram-vpn/sing-box.json']
+    network_mode: service:telegram-vpn
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ['/tmp:size=8m,mode=0700']
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    devices: ['/dev/net/tun:/dev/net/tun']
+    mem_limit: 128m
+    pids_limit: 64
+    volumes:
+      - ./telegram-vpn:/etc/telegram-vpn:ro
+    depends_on:
+      telegram-vpn: { condition: service_healthy }
+    logging:
+      driver: json-file
+      options: { max-size: '1m', max-file: '2' }

@@ -1,0 +1,345 @@
+/* карточки задачи и заметки */
+.deal-detail .detail-timeline .timeline-item.task-card,
+.deal-detail .detail-timeline .timeline-item.note-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: none;
+}
+.deal-detail .detail-timeline .timeline-item.task-card.completed {
+  border-left-color: var(--success);
+}
+.deal-detail .detail-timeline .timeline-item.task-card.overdue {
+  border-left-color: var(--danger);
+}
+.deal-detail .detail-timeline .task-card .timeline-icon,
+.deal-detail .detail-timeline .note-card .timeline-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+.deal-detail .detail-timeline .note-card .timeline-icon {
+  color: var(--muted);
+}
+.deal-detail .detail-timeline .timeline-task.completed .timeline-icon {
+  color: var(--success);
+}
+.deal-detail .detail-timeline .timeline-task.pending .timeline-icon {
+  color: var(--warning);
+}
+.deal-detail .detail-timeline .timeline-task.overdue .timeline-icon {
+  color: var(--danger);
+}
+
+.deal-detail .timeline-task.completed .timeline-task-title strong,
+.deal-detail .timeline-task.completed .timeline-task-title .rich-text {
+  color: var(--muted);
+  text-decoration-line: line-through; /* толщина и цвет линии — общее правило в style.css */
+}
+/* важная — звезда в строке срока и полоска слева, без заливки */
+.deal-detail .detail-timeline .timeline-task.is-important,
+.deal-detail .detail-timeline .timeline-task.is-important:hover {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--success);
+}
+.timeline-star {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.timeline-star.on {
+  color: var(--success);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .timeline-star:hover {
+    color: var(--success);
+  }
+}
+/* «Выполнить» справа; поле результата — по нажатию */
+.deal-detail .timeline-task .timeline-task-done {
+  flex: none;
+  margin-left: auto;
+  border-color: var(--success-line);
+  color: var(--success);
+}
+.deal-detail .timeline-task .timeline-task-complete {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+.deal-detail .timeline-task .timeline-task-complete .field {
+  flex: 1;
+  min-width: 0;
+}
+.deal-detail .timeline-task .timeline-task-complete .btn {
+  flex: none;
+}
+
+/* заметка: время, автор и текст одной строкой */
+.deal-note-line {
+  white-space: normal;
+}
+
+/* служебные строки — простые серые, без рамок */
+.deal-detail .detail-timeline .timeline-item.timeline-system {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.timeline-group-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .timeline-group-toggle:hover {
+    color: var(--accent);
+  }
+}
+
+.stage-chip {
+  display: inline-flex;
+  vertical-align: baseline;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  line-height: var(--lh);
+}
+.stage-chip-pipe {
+  padding: 0 var(--space-6);
+  background: var(--surface);
+  color: var(--text);
+}
+.stage-chip-stage {
+  padding: 0 var(--space-6);
+  background: var(--stage);
+  color: var(--text);
+}
+
+/* заголовок месяца: плашка по центру линии */
+.journal-month {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin: var(--space-16) 0 var(--space-8);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.journal-month::before,
+.journal-month::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.journal-month span {
+  padding: var(--space-2) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* выполненная задача — одной строкой журнала с зелёной галочкой (DoneTask в DealPage.jsx) */
+.deal-detail .detail-timeline .timeline-item.done-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-8);
+  padding: var(--space-2) var(--space-12);
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.done-task-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--success);
+}
+.deal-detail .done-task .done-task-line {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  /* опорная линия записи — первая строка текста: журнал (.journal-row) выравнивает записи по ней. Без этого Safari
+     брал линию по низу галочки, а галочка по центру высоты — многострочная задача наезжала на запись выше */
+  align-self: baseline;
+}
+.done-task-title {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.done-task-title .rich-text,
+.done-task-title .rich-text > div {
+  display: inline;
+  color: inherit;
+}
+@media (hover: hover) {
+  .done-task-title:hover {
+    color: var(--accent);
+  }
+}
+.done-task-result {
+  color: var(--text);
+}
+.done-task-files {
+  flex-basis: 100%;
+  margin-left: var(--space-24);
+}
+.done-task-reopen {
+  flex: none;
+  align-self: center;
+  color: var(--muted);
+}
+
+.deal-detail .detail-timeline .timeline-item.urgent-task {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: none;
+}
+.deal-detail .detail-timeline .timeline-item.urgent-task {
+  border-left: 3px solid var(--muted);
+}
+.deal-detail .detail-timeline .timeline-item.urgent-task.is-overdue {
+  border-left-color: var(--danger);
+}
+.deal-detail .detail-timeline .timeline-item.urgent-task.is-today {
+  border-left-color: var(--success);
+}
+.urgent-task-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+.urgent-task.is-overdue .urgent-task-icon,
+.urgent-task.is-overdue .urgent-task-meta {
+  color: var(--danger);
+}
+.urgent-task.is-today .urgent-task-icon,
+.urgent-task.is-today .urgent-task-meta {
+  color: var(--success);
+}
+.urgent-task-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.urgent-task-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-sm);
+}
+.urgent-task-star {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.urgent-task-star.on {
+  color: var(--success);
+}
+.urgent-task-title {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  text-align: left;
+  cursor: pointer;
+}
+.urgent-task-title .rich-text,
+.urgent-task-title .rich-text > div {
+  display: inline;
+  color: inherit;
+}
+@media (hover: hover) {
+  .urgent-task-title:hover .rich-text {
+    color: var(--accent);
+  }
+}
+.urgent-task-complete {
+  display: flex;
+  gap: var(--space-12);
+  margin-top: var(--space-4);
+}
+.urgent-task-complete .field {
+  flex: 1;
+  min-width: 0;
+}
+.urgent-task-complete .btn {
+  flex: none;
+}
+
+/* напоминание о просроченных над формой: ни одной просроченной карточки не видно в ленте */
+.overdue-reminder {
+  flex: none;
+  margin: var(--space-8) var(--space-20) 0;
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  cursor: pointer;
+}
+
+/* «в ленте» из вкладки «Задачи»: карточка на миг подсвечивается мягкой акцентной обводкой */
+.deal-detail .detail-timeline .timeline-item.urgent-task.is-flash {
+  animation: urgent-flash 1.5s ease-out;
+}
+@keyframes urgent-flash {
+  0%,
+  40% {
+    box-shadow: 0 0 0 4px var(--accent-line);
+  }
+  100% {
+    box-shadow: 0 0 0 0 var(--accent-line);
+  }
+}

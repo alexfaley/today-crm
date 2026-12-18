@@ -1,0 +1,132 @@
+/* today CRM: плашка с цифрой при наведении на график и анимация построения (src/chart-motion.js) */
+
+/* плашка: цифра крупно и жирно, подпись мельче; тёмная, как подсказки на кнопках */
+.chart-tip {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius);
+  background: var(--dark-side);
+  color: var(--dark-text);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+}
+.chart-tip[hidden] {
+  display: none;
+}
+.chart-tip b {
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  color: var(--text-inverse);
+}
+.chart-tip span {
+  color: var(--dark-muted);
+}
+/* плашка-ссылка на список сделок за цифрой */
+.chart-tip.is-link {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.chart-tip i {
+  font-style: normal;
+  color: var(--accent-line);
+}
+@media (hover: hover) {
+  .chart-tip.is-link:hover i {
+    color: var(--text-inverse);
+    text-decoration: underline;
+  }
+}
+
+/* наведение — полоска светлее на полтона («отличная идея»); цифра — по щелчку */
+[data-chart-value],
+[data-chart-segments] {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  [data-chart-value]:hover [data-chart-bar],
+  [data-chart-bar][data-chart-value]:hover {
+    filter: brightness(1.12);
+  }
+}
+[data-chart-bar] {
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.15s;
+}
+
+/* построение при первом показе: класс chart-motion ставит src/chart-motion.js, только если движение разрешено */
+.chart-motion [data-chart]:not(.is-revealed) [data-chart-bar] {
+  transform: scaleX(0);
+}
+.chart-motion [data-chart]:not(.is-revealed) [data-chart-bar='y'] {
+  transform: scaleY(0);
+}
+[data-chart-bar] {
+  transform-origin: left center;
+}
+[data-chart-bar='y'] {
+  transform-origin: center bottom;
+}
+/* соседние полоски растут чуть вразнобой — график «собирается» сверху вниз */
+[data-chart] > :nth-child(2) [data-chart-bar],
+[data-chart] > :nth-child(2)[data-chart-bar] {
+  transition-delay: 0.04s;
+}
+[data-chart] > :nth-child(3) [data-chart-bar] {
+  transition-delay: 0.08s;
+}
+[data-chart] > :nth-child(4) [data-chart-bar] {
+  transition-delay: 0.12s;
+}
+[data-chart] > :nth-child(5) [data-chart-bar] {
+  transition-delay: 0.16s;
+}
+[data-chart] > :nth-child(n + 6) [data-chart-bar] {
+  transition-delay: 0.2s;
+}
+
+/* кольцо прорисовывается по кругу: маска открывает его от 0 до 100% */
+@property --chart-sweep {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+/* своя маска кольца (дырка, --chart-hole) пересекается с маской прорисовки */
+[data-chart][data-chart-segments] {
+  transition: --chart-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-mask:
+    var(--chart-hole, linear-gradient(var(--text), var(--text))),
+    conic-gradient(var(--text) var(--chart-sweep), transparent 0);
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--chart-hole, linear-gradient(var(--text), var(--text))),
+    conic-gradient(var(--text) var(--chart-sweep), transparent 0);
+  mask-composite: intersect;
+}
+.chart-motion [data-chart]:not(.is-revealed)[data-chart-segments],
+.chart-motion [data-chart]:not(.is-revealed) [data-chart-segments] {
+  --chart-sweep: 0%;
+}
+
+/* линия рисуется слева направо, точки проявляются следом */
+[data-chart-line] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chart-motion [data-chart]:not(.is-revealed) [data-chart-line] {
+  stroke-dashoffset: 1;
+}
+[data-chart-dot] {
+  transition: opacity 0.4s 0.6s;
+}
+.chart-motion [data-chart]:not(.is-revealed) [data-chart-dot] {
+  opacity: 0;
+}

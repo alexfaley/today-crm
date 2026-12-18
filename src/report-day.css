@@ -1,0 +1,561 @@
+/* today CRM: «Мой день» — рабочая панель менеджера (src/ReportDay.jsx) */
+.rd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  margin-top: var(--space-12);
+}
+/* «Сотрудник: …» — поле выбора по ширине содержимого, список шире поля */
+.rd-who-pick.pick-menu-field {
+  display: inline-block;
+  width: auto;
+  min-width: 240px;
+}
+.rd-who-pick .pick-menu-current {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-6);
+}
+.rd-who-pick .pick-menu-current svg {
+  align-self: center;
+}
+/* приглушённый текст в строках: .rep-muted несёт отступ сверху и сбивает базовую линию в флексе и сетке */
+.rd-muted {
+  color: var(--muted);
+}
+.rd-who-pick .pick-menu-list {
+  min-width: 360px;
+}
+.rd-person-late {
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.rd-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-12) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+/* чужой экран: полоса заметна, чтобы не перепутать со своим днём */
+.rd-who.is-other {
+  padding: var(--space-6) var(--space-12);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+/* правая колонка шириной с быстрое окно сделки (440 px, deal-quick-panel.css): окно ложится поверх неё и не закрывает
+   кнопки строк; раскладка одна, с окном и без */
+.rd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: var(--space-12);
+  align-items: start;
+}
+.rd-queue {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* строки задач подстраиваются под ширину списка, а не окна: рядом правая колонка */
+  container: rd-queue / inline-size;
+}
+.rd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--line);
+}
+.rd-chips-sep {
+  align-self: center;
+  margin-left: var(--space-6);
+  padding-left: var(--space-12);
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.rd-chip .btn-count.rd-count-bad {
+  color: var(--danger);
+}
+.rd-chip.btn-primary .btn-count.rd-count-bad {
+  color: inherit;
+}
+/* список прокручивается внутри панели: длинная просрочка не уводит остальное вниз страницы */
+.rd-scroll {
+  overflow: auto;
+  max-height: calc(100vh - 260px);
+  min-height: 240px;
+}
+.rd-empty,
+.rd-note {
+  margin: var(--space-12) 0 0;
+}
+.rd-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  font-size: var(--fs-ui);
+}
+.rd-group h3 {
+  margin: var(--space-16) 0 var(--space-4);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+.rd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rd-item {
+  border-bottom: 1px solid var(--line);
+}
+.rd-item:last-child {
+  border-bottom: 0;
+}
+.rd-item.is-open {
+  background: var(--bg-soft);
+}
+/* строка по центру: кнопка со значком первым держит базовую линию по низу значка, по базовой линии строка съезжает */
+.rd-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-6) var(--space-4);
+  font-size: var(--fs-ui);
+}
+.rd-row-button {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .rd-row-button:hover {
+    background: var(--bg-soft);
+  }
+  .rd-team-table tbody tr:hover {
+    background: var(--bg-soft);
+  }
+}
+/* колонка срока одной ширины во всех строках и группах: вмещает самую длинную
+   подпись «28 февр., весь день» с галочкой выполненной (замер tmp/when-width.mjs: ru 8,5em, en 7,4em, sr 6,8em) */
+.rd-when {
+  flex: 0 0 auto;
+  width: 10.5em;
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.rd-when.bad {
+  color: var(--danger);
+}
+/* выполненная задача прошедшего дня: галочка, приглушено */
+.rd-when.done {
+  color: var(--success);
+}
+.rd-when.done svg {
+  margin-right: var(--space-4);
+  vertical-align: text-bottom;
+}
+.rd-item.is-done .rd-what {
+  color: var(--muted);
+}
+.rd-what {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+/* строка задачи — колонки «срок · тип · сделка · имя · задача · действия»: ширины общие
+   у всех строк, длинное обрезается многоточием; колонка действий одной ширины и у строк без кнопок («План дня»).
+   Ширины подобраны под окно 1456 px: срок 9,5em вмещает «28 февр., весь день» с галочкой */
+.rd-task {
+  display: grid;
+  grid-template-columns: 9.5em 6em minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.7fr) 13em;
+  column-gap: var(--space-12);
+}
+.rd-task .rd-when {
+  width: auto;
+}
+.rd-task .rd-actions {
+  justify-content: flex-end;
+}
+.rd-cut {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* тип задачи; звёздочка важной висит в зазоре слева: поле сдвинуто влево на её ширину, текст стоит на месте */
+.rd-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: calc(-1 * (var(--icon-xs) + var(--space-4)));
+  padding-left: calc(var(--icon-xs) + var(--space-4));
+}
+.rd-star {
+  margin-left: calc(-1 * (var(--icon-xs) + var(--space-4)));
+  margin-right: var(--space-4);
+  color: var(--success);
+  vertical-align: -1px;
+}
+/* важная задача — как на экране задач и в ленте сделки: светло-зелёная строка со звёздочкой */
+.rd-item.is-important {
+  background: var(--success-soft);
+}
+.rd-item.is-important.is-open {
+  background: var(--bg-soft);
+}
+.rd-client {
+  color: var(--accent);
+  text-decoration: none;
+}
+.rd-row.is-link {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .rd-row.is-link:hover {
+    background: var(--bg-soft);
+  }
+}
+/* узкий список (окно не на весь экран, телефон): строка в три линии — срок и тип с кнопками справа, сделка и имя,
+   текст задачи. Колонки таблицы здесь сжимались до одной буквы */
+@container rd-queue (max-width: 760px) {
+  .rd-task {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-8);
+  }
+  .rd-task > :empty {
+    display: none;
+  }
+  .rd-task > :nth-child(1) {
+    order: 1;
+  }
+  .rd-task > :nth-child(2) {
+    order: 2;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .rd-task .rd-star {
+    margin-left: 0;
+  }
+  .rd-task > :nth-child(6) {
+    order: 3;
+    margin-left: auto;
+  }
+  /* перенос строки после кнопок */
+  .rd-task::after {
+    content: '';
+    order: 4;
+    flex-basis: 100%;
+  }
+  .rd-task > :nth-child(3) {
+    order: 5;
+    flex: 0 1 auto;
+  }
+  .rd-task > :nth-child(4) {
+    order: 6;
+    flex: 0 1 auto;
+  }
+  .rd-task > :nth-child(5) {
+    order: 7;
+    flex-basis: 100%;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+.rd-link {
+  margin-left: var(--space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rd-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+.rd-more {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-4);
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.rd-complete,
+.rd-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: 0 var(--space-4) var(--space-12) var(--space-4);
+}
+.rd-complete .rep-muted,
+.rd-complete-ask {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+.rd-complete-ask {
+  font-weight: 700;
+}
+.rd-complete-steps,
+.rd-composer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+.rd-complete-cancel {
+  align-self: flex-start;
+}
+.rd-composer-text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.rd-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rd-side-block h2 {
+  margin: 0 0 var(--space-8);
+}
+.rd-sum {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+}
+.rd-sum div {
+  display: flex;
+  flex-direction: column;
+}
+.rd-sum b {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+.rd-sum span {
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.rd-hours,
+.rd-days,
+.rd-next {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rd-hours li {
+  display: flex;
+  gap: var(--space-8);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-md);
+}
+.rd-hours li.is-now {
+  border-top-color: var(--danger);
+}
+.rd-hours li.is-now .rd-hour {
+  color: var(--danger);
+}
+.rd-hour {
+  flex: 0 0 auto;
+  min-width: 44px;
+  padding-top: var(--space-2);
+  color: var(--muted);
+}
+.rd-hour-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2) 0;
+}
+.rd-slot {
+  overflow: hidden;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rd-slot.is-done {
+  background: var(--success-soft);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.rd-day {
+  display: grid;
+  grid-template-columns: 7.5em 1fr auto;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-4) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-md);
+  text-align: left;
+  cursor: pointer;
+}
+.rd-bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+.rd-bar-done {
+  background: var(--success);
+}
+.rd-bar-open {
+  background: var(--accent-line);
+}
+.rd-next li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-md);
+}
+.rd-next li:last-child {
+  border-bottom: 0;
+}
+.rd-team {
+  overflow: hidden;
+}
+.rd-attention {
+  margin: 0 0 var(--space-12);
+  font-size: var(--fs-ui);
+}
+.rd-team-wrap {
+  overflow-x: auto;
+}
+.rd-team-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+.rd-team-table th {
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.rd-team-table td {
+  padding: var(--space-8);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.rd-team-table tbody tr {
+  cursor: pointer;
+}
+.rd-team-table td.bad {
+  color: var(--danger);
+  font-weight: 700;
+}
+.rd-team-last {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rd-spark {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 22px;
+}
+.rd-spark i {
+  width: 6px;
+  border-radius: var(--radius);
+  background: var(--line);
+}
+.rd-spark i.on {
+  background: var(--accent);
+}
+@media (max-width: 1000px) {
+  .rd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rd-scroll {
+    max-height: none;
+  }
+}
+
+/* слепок дня: стрелки соседних дней в строке «Экран сотрудника», работа по часам */
+.rd-day-step {
+  display: inline-flex;
+  gap: var(--space-4);
+}
+.rd-work-edge {
+  margin: 0 0 var(--space-8);
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.rd-work {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* час — кнопка: щелчок показывает его действия во вкладке «Действия» */
+.rd-work-row {
+  display: grid;
+  grid-template-columns: 3.5em 1fr 3em;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-md);
+  text-align: left;
+  cursor: pointer;
+}
+.rd-work-row:disabled {
+  cursor: default;
+}
+.rd-work-row > :last-child {
+  text-align: right;
+}
+.rd-work-row.is-on {
+  background: var(--accent-soft);
+}
+@media (hover: hover) {
+  .rd-work-row:not(:disabled):hover {
+    background: var(--accent-soft);
+  }
+}
+.rd-hour-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}

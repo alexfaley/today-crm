@@ -1,0 +1,275 @@
+/* Дубли контактов и компаний: широкая боковая панель, группы, слияние */
+.modal.dupes-panel {
+  width: min(880px, 100%);
+}
+.dupes-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.dupes-tabs {
+  margin: var(--space-16) var(--space-24) 0;
+}
+.dupes-tabs .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.dupes-body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-16) var(--space-24) var(--space-24);
+}
+.dupes-empty {
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.dupes-group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-bottom: var(--space-12);
+}
+.dupes-group > header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+.dupes-reasons {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.dupes-reasons b {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius);
+  background: var(--warning-soft);
+  color: var(--warning-strong);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.dupes-group > header .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.dupes-item {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-2) var(--space-16);
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--fs-ui);
+}
+.dupes-item + .dupes-item {
+  border-top: 1px solid var(--line);
+}
+.dupes-item small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.dupes-name {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.dupes-history {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-ui);
+}
+.dupes-history > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.dupes-history small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.dupes-history.undone > span {
+  color: var(--muted);
+}
+.dupes-history .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+/* слияние */
+.merge-form {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.merge-form h3 {
+  margin: var(--space-8) 0 var(--space-8);
+  font-size: var(--fs-body);
+}
+.merge-hint {
+  margin: 0 0 var(--space-12);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.merge-mains {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+.merge-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.merge-main small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.merge-main.on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--accent-soft);
+}
+.merge-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--line);
+}
+.merge-label {
+  padding-top: var(--space-6);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.merge-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.merge-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 100%;
+  min-height: var(--control-h-sm);
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.merge-option span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.merge-option.all {
+  border-style: dashed;
+}
+.merge-option.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+.merge-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--space-24);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.merge-footer span {
+  flex: 1;
+}
+.merge-footer .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+@media (hover: hover) {
+  .merge-option:not(.on):hover,
+  .merge-main:not(.on):hover {
+    border-color: var(--accent-line);
+  }
+}
+@media (max-width: 640px) {
+  .dupes-body {
+    padding: var(--space-12) var(--space-16) var(--space-16);
+  }
+  .dupes-tabs {
+    margin: var(--space-12) var(--space-16) 0;
+  }
+  .dupes-item,
+  .merge-row {
+    grid-template-columns: 1fr;
+  }
+  .merge-footer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-12) var(--space-16);
+  }
+}
+/* предупреждение в форме новой записи */
+.dupe-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--warning-line);
+  border-radius: var(--radius);
+  background: var(--warning-soft);
+  color: var(--warning-strong);
+  font-size: var(--fs-ui);
+}
+.dupe-hint button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.dupe-hint small {
+  color: var(--muted);
+  font-weight: 400;
+}

@@ -1,0 +1,298 @@
+/* «Отчёты → Журнал действий» (src/JournalTab.jsx) */
+.jr-hours .time-field,
+.jr-hours button {
+  min-width: 96px;
+}
+.jr-search {
+  height: var(--control-h);
+  min-width: 220px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+}
+
+/* карточка дня */
+.jr-day {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-16) var(--space-20) var(--space-12);
+  margin-bottom: var(--space-16);
+}
+.jr-day h2 {
+  margin: 0 0 var(--space-12);
+  font-size: var(--fs-lg);
+}
+.jr-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin-bottom: var(--space-20);
+}
+.jr-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.jr-tile span,
+.jr-tile small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.jr-tile strong {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+}
+.jr-timeline {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  height: 150px;
+}
+.jr-hour {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.jr-hour b {
+  min-height: 1.2em;
+  color: var(--text);
+}
+.jr-bar {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+.jr-hour.work span {
+  color: var(--text);
+  font-weight: 700;
+}
+.jr-hour.work .jr-bar {
+  background: var(--page-bg);
+}
+.jr-bar i {
+  position: absolute;
+  bottom: 0;
+}
+.jr-bar .jr-seen {
+  left: 8%;
+  right: 8%;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.jr-bar .jr-acts {
+  left: 32%;
+  right: 32%;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.jr-seen {
+  background: var(--accent-line);
+}
+.jr-acts {
+  background: var(--accent);
+}
+.jr-work {
+  background: var(--page-bg);
+  border: 1px solid var(--line);
+}
+.jr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin-top: var(--space-8);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.jr-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.jr-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius);
+}
+.jr-mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-16);
+  margin: var(--space-12) 0 0;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.jr-mix b {
+  color: var(--text);
+}
+
+/* сводка по сотрудникам */
+.jr-team {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-16);
+}
+.jr-name {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  text-align: left;
+}
+@media (hover: hover) {
+  .jr-name:hover {
+    text-decoration: underline;
+  }
+}
+.jr-sub {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.jr-types {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.jr-type-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--control-h-sm);
+  padding: 0 var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.jr-type-chip b {
+  color: var(--accent);
+}
+.jr-type-chip .rep-check {
+  width: 12px;
+  height: 12px;
+  font-size: var(--fs-xs);
+}
+.jr-type-chip[aria-pressed='true'] .rep-check,
+.jr-type-all.is-partial .rep-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.jr-type-chip[aria-pressed='false'] {
+  color: var(--muted);
+}
+.jr-type-all {
+  font-weight: 700;
+}
+
+/* список действий */
+.jr-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+.jr-head,
+.jr-row {
+  display: grid;
+  grid-template-columns: 110px 150px 140px minmax(220px, 2fr) minmax(180px, 1.2fr);
+  min-width: 860px;
+  gap: var(--space-12);
+  align-items: center;
+  padding: 0 var(--space-16);
+}
+.jr-head {
+  height: 44px;
+  background: var(--page-bg);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+.jr-row {
+  min-height: var(--row-h);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-ui);
+}
+.jr-row time,
+.jr-type {
+  color: var(--muted);
+}
+.jr-event {
+  overflow-wrap: anywhere;
+}
+.jr-row a {
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.jr-row a small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+@media (hover: hover) {
+  .jr-row a:hover {
+    text-decoration: underline;
+  }
+}
+.jr-empty {
+  padding: var(--space-16);
+}
+.jr-note {
+  max-width: 820px;
+  margin-top: var(--space-12);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 1100px) {
+  .jr-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .jr-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jr-search {
+    flex: 1 1 100%;
+    font-size: var(--fs-lg);
+  }
+  .jr-timeline {
+    height: 120px;
+  }
+}

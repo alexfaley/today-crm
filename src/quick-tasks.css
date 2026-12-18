@@ -1,0 +1,192 @@
+/* быстрые действия с задачей (src/TaskQuickActions.jsx): кнопки в строку, всплывающее меню под ними справа */
+.qt {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+.qt .qt-ping {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--text-inverse);
+}
+.qt .qt-icon {
+  color: var(--muted);
+}
+.qt-pop {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  min-width: 190px;
+}
+/* поле результата или своей даты: всплывашкой в списке задач, в строку под кнопками в панели сделки */
+.qt-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: 360px;
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.qt-inline {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.qt-form .field,
+.qt-inline .field {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h-sm);
+}
+/* в списке задач пингов много подряд — «Пинганул» контурная, заливка только в панели сделки */
+.tc-task-actions .qt .qt-ping {
+  border-color: var(--success-line);
+  background: none;
+  color: var(--success);
+}
+/* «Готово» одинаковая в панели и в списке: стиль кнопок строки списка её не сбрасывает */
+.qt-form .btn.btn-success,
+.qt-inline .btn.btn-success {
+  border: 1px solid var(--success-line);
+  background: var(--success-soft);
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* растущее поле результата: от одной до пяти строк, дальше прокрутка внутри */
+.qt .qt-result {
+  height: auto;
+  min-height: var(--control-h-sm);
+  max-height: calc(5 * var(--fs-ui) * var(--lh) + 2 * var(--space-6));
+  padding: var(--space-4) var(--space-8);
+  resize: none;
+  overflow-y: auto;
+  line-height: var(--lh);
+}
+.qt-form,
+.qt-inline {
+  align-items: flex-start;
+}
+
+/* строка задачи быстрого окна: дата — кнопка переноса, текст, действия; поля — под строкой */
+.qt.qt-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-8);
+  width: 100%;
+}
+.qt-row > .qt-inline,
+.qt-row > .qt-pop {
+  grid-column: 1 / -1;
+}
+.qt-row > .qt-pop {
+  left: 0;
+  right: auto;
+  top: calc(var(--control-h-sm) + var(--space-2));
+}
+.qt-when {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  color: var(--muted);
+  font: var(--fs-md) / var(--lh-tight) var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.qt-row.is-late .qt-when {
+  color: var(--danger);
+}
+.qt-text {
+  min-width: 0;
+}
+.qt-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.qt-acts .qt-icon {
+  width: var(--control-h-sm);
+  border-color: transparent;
+  background: none;
+}
+.qt-ping-chip {
+  height: calc(var(--control-h-sm) - var(--space-6));
+  padding: 0 var(--space-8);
+  border: 1px solid var(--success-line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--success);
+  font: var(--fs-sm) / 1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.qt-row .qt-inline {
+  flex-wrap: wrap;
+}
+
+/* серая подсказка результата: слой с тем же шрифтом и отступами под прозрачным полем */
+.qt-ghostbox {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.qt-ghost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid transparent;
+  color: var(--muted);
+  font: var(--fs-ui) / var(--lh) var(--font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.qt-ghost-typed {
+  color: transparent;
+}
+.qt-ghostbox .qt-result {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  font: var(--fs-ui) / var(--lh) var(--font);
+}
+/* частые ответы под полем: до трёх, не больше двух строк; длинный — одна строка с многоточием */
+.qt-hints {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  max-height: calc(2 * (var(--fs-sm) * var(--lh) + 2 * var(--space-2) + 2px) + var(--space-4));
+  overflow: hidden;
+}
+.qt-hint {
+  max-width: 100%;
+  overflow: hidden;
+  padding: var(--space-2) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font: var(--fs-sm) / var(--lh) var(--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.qt-hint.on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--text);
+}

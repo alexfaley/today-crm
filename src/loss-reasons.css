@@ -1,0 +1,504 @@
+/* выбор причины отказа — в карточке сделки, в окне при переносе на доске */
+.lr-list {
+  display: flex;
+  flex-direction: column;
+}
+.lr-option {
+  display: block;
+  width: 100%;
+  min-height: var(--row-h);
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font-size: var(--fs-body);
+  padding: var(--space-8) var(--space-12);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .lr-option:hover {
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+  }
+}
+.lr-option.selected {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-weight: 700;
+}
+.lr-option:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.lr-empty {
+  margin: var(--space-8) var(--space-12);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.lr-add-open {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  text-align: left;
+}
+.lr-add {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-12);
+  border-top: 1px solid var(--line);
+}
+.lr-add input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h);
+  padding: 0 var(--space-8);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+}
+.lr-add button[type='submit'] {
+  height: var(--control-h);
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  cursor: pointer;
+}
+.lr-add button[type='submit']:disabled {
+  background: var(--accent-soft);
+  color: var(--muted);
+  cursor: default;
+}
+.lr-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+}
+/* внутри панели причин в шапке сделки (DealPage.jsx, reasonPanel): строки — как пункты меню «…», список
+   прокручивается сам, заголовок и «Отмена» стоят на месте */
+.deal-reason-menu .lr-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4) 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.deal-reason-menu .lr-option,
+.deal-reason-menu .lr-add-open {
+  min-height: var(--control-h);
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius);
+  background: none;
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+}
+.deal-reason-menu .lr-option {
+  color: var(--text);
+}
+.deal-reason-menu .lr-add-open {
+  justify-content: flex-start;
+  gap: var(--space-6);
+  border: 0;
+  color: var(--accent);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .deal-reason-menu .lr-option:hover,
+  .deal-reason-menu .lr-add-open:hover {
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+  }
+}
+.deal-reason-menu .lr-add {
+  border-top: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8);
+}
+.deal-reason-menu .lr-add input {
+  height: var(--control-h-sm);
+  font-size: var(--fs-ui);
+}
+.deal-reason-menu .lr-add button[type='submit'] {
+  width: auto;
+  height: var(--control-h-sm);
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--text-inverse);
+  background: var(--accent);
+  font-size: var(--fs-ui);
+}
+.deal-reason-menu .lr-icon {
+  width: var(--control-h-sm);
+}
+
+/* окно при переносе карточки */
+.lr-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: var(--space-20);
+  background: var(--overlay);
+}
+.lr-dialog {
+  width: min(440px, 100%);
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+.lr-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16) var(--space-20) var(--space-4);
+}
+.lr-dialog h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+.lr-dialog header button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: var(--control-h);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.lr-dialog > p {
+  margin: var(--space-4) var(--space-20) var(--space-12);
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+  color: var(--muted);
+}
+.lr-dialog .lr-list {
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.lr-dialog .lr-option {
+  padding: var(--space-12) var(--space-20);
+  border-bottom: 1px solid var(--line);
+}
+.lr-dialog .lr-add-open,
+.lr-dialog .lr-add {
+  padding-left: var(--space-20);
+}
+.lr-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-12) var(--space-20) var(--space-16);
+}
+
+@media (max-width: 600px) {
+  .lr-backdrop {
+    padding: 0;
+    place-items: end stretch;
+  }
+  .lr-dialog {
+    width: 100%;
+    border-radius: var(--radius) var(--radius) 0 0;
+    max-height: 85vh;
+  }
+}
+/* справочник причин (настройки и этап «Закрыто» в воронке) */
+.lre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  color: var(--text);
+}
+.lre-note {
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius);
+  background: var(--success-soft);
+  color: var(--success-hover);
+  font-size: var(--fs-ui);
+}
+.lre-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.lre-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 50px;
+  padding: var(--space-6) var(--space-8) var(--space-6) var(--space-12);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.lre-row:last-child {
+  border-bottom: 0;
+}
+.lre-row.is-hidden .lre-name {
+  color: var(--muted);
+}
+.lre-name {
+  flex: 1;
+  min-width: 120px;
+  font-size: var(--fs-body);
+  overflow-wrap: anywhere;
+}
+.lre-name em {
+  margin-left: var(--space-8);
+  font-style: normal;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-6);
+}
+.lre-count {
+  font-size: var(--fs-md);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lre-actions,
+.lre-move {
+  display: flex;
+  gap: var(--space-2);
+}
+.lre-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+}
+
+@media (hover: hover) {
+}
+.lre-row.editing input {
+  flex: 1;
+  min-width: 0;
+}
+.lre-row.editing small {
+  flex-basis: 100%;
+  font-size: var(--fs-md);
+  color: var(--warning-strong);
+}
+
+.lre-add {
+  display: flex;
+  gap: var(--space-8);
+}
+.lre-add input {
+  flex: 1;
+  min-width: 0;
+}
+.lre-add button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--control-h);
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  cursor: pointer;
+}
+.lre-add button:disabled {
+  background: var(--accent-soft);
+  color: var(--muted);
+  cursor: default;
+}
+.lre-empty {
+  margin: var(--space-12);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.lre-hidden summary {
+  cursor: pointer;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  padding: var(--space-4) 0;
+}
+.lre-hidden .lre-row {
+  background: var(--page-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-top: var(--space-6);
+}
+/* компактно — внутри узкого столбца этапа в настройках воронки */
+.lre.compact {
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+.lre.compact .lre-row {
+  min-height: var(--row-h);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8);
+  gap: var(--space-4);
+}
+.lre.compact .lre-name {
+  font-size: var(--fs-ui);
+  min-width: 0;
+}
+.lre.compact .lre-count {
+  display: none;
+}
+.lre.compact .lre-icon {
+  width: 28px;
+}
+@media (hover: hover) {
+  .lre.compact .lre-row:not(.editing) .lre-actions {
+    opacity: 0;
+  }
+  .lre.compact .lre-row:hover .lre-actions,
+  .lre.compact .lre-row:focus-within .lre-actions {
+    opacity: 1;
+  }
+}
+
+.lre.compact .lre-add button {
+  height: var(--control-h);
+  padding: 0 var(--space-8);
+}
+.designer-lane-reasons {
+  padding: var(--space-8) var(--space-12) var(--space-12);
+  border-top: 1px solid var(--line);
+}
+.designer-lane-reasons h4 {
+  margin: 0;
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking);
+  color: var(--muted);
+}
+.designer-lane-reasons p {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: var(--lh);
+}
+.settings-loss-reasons {
+  max-width: 720px;
+}
+/* выбор причины: строки с иконками у администратора */
+.lr-row {
+  display: flex;
+  align-items: center;
+}
+.lr-row .lr-option {
+  flex: 1;
+  min-width: 0;
+}
+.lr-actions {
+  display: flex;
+  gap: var(--space-2);
+  padding-right: var(--space-8);
+}
+@media (hover: hover) {
+  .lr-admin .lr-row:not(:hover):not(:focus-within) .lr-actions {
+    opacity: 0;
+  }
+}
+.lr-icon-danger {
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .lr-icon-danger:not(:disabled):hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+}
+.lr-editing,
+.lr-confirming {
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-8) var(--space-6) var(--space-12);
+}
+.lr-editing input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h);
+  padding: 0 var(--space-8);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+  box-shadow: var(--focus-ring);
+}
+.lr-editing small {
+  flex-basis: 100%;
+  font-size: var(--fs-md);
+  color: var(--warning-strong);
+}
+.lr-ok:not(:disabled) {
+  color: var(--success);
+}
+.lr-confirming {
+  background: var(--danger-soft);
+}
+.lr-confirm-text {
+  flex: 1;
+  min-width: 160px;
+  font-size: var(--fs-ui);
+  line-height: var(--lh);
+}
+
+.lr-note {
+  margin: var(--space-4) var(--space-12) var(--space-6);
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius);
+  background: var(--success-soft);
+  color: var(--success-hover);
+  font-size: var(--fs-md);
+}
+/* в старом меню шапки сделки общие стили кнопок не должны растягивать иконки */
+.deal-reason-menu .lr-row .lr-icon,
+.deal-reason-menu .lr-confirming .lr-icon,
+.deal-reason-menu .lr-editing .lr-icon {
+  display: grid;
+  width: 32px;
+}
+.deal-reason-menu .lr-danger {
+  display: inline-block;
+  width: auto;
+}
+.lr-list {
+  color: var(--text);
+}
+.lr-row:has(.lr-option.selected) {
+  background: var(--accent-soft);
+}
+
+.deal-reason-menu .lr-row .lr-icon-danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+/* массовые действия: выбор причины тем же списком, что в сделке */
+.deal-bulk-reason {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.deal-bulk-reason > span {
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.deal-bulk-reason .lr-list {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.deal-bulk-reason .lr-option {
+  min-height: var(--row-h);
+}

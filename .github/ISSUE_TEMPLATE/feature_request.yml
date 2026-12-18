@@ -1,0 +1,15 @@
+name: Предложение
+description: Рассказать, чего не хватает в today CRM
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Какую задачу нужно решить
+      description: 'Опишите рабочую ситуацию: что вы делаете и на чём уходит время.'
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Как это могло бы работать

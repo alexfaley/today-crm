@@ -1,0 +1,44 @@
+/* скелет сделки (src/DealSkeleton.jsx): серые полосы на месте данных, которые ещё грузятся */
+.deal-skeleton .detail-tabs button:disabled,
+.deal-skeleton .deal-stage-picker > button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.deal-skeleton-line {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: var(--radius);
+  background: var(--line);
+  animation: deal-skeleton-pulse 1.2s ease-in-out infinite;
+}
+.deal-skeleton-line.is-short {
+  width: 38%;
+}
+.deal-skeleton-line.is-mid {
+  width: 72%;
+}
+.deal-skeleton .deal-inline-value .deal-skeleton-line {
+  margin-top: var(--space-4);
+}
+.deal-skeleton-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-24);
+}
+.deal-skeleton-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+@keyframes deal-skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deal-skeleton-line {
+    animation: none;
+  }
+}

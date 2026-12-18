@@ -1,0 +1,3 @@
+# Ключи, которыми подписываются теги выпусков (git tag -s). Проверка — шаг «Тег подписан» в workflows/release.yml.
+# Строка: почта автора тега, namespaces="git", открытый ключ SSH.
+294198837+ghcrafter@users.noreply.github.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFQleg78VlMhR+mOUoXKvh907SbUn7QhLc4GLiTbkMao

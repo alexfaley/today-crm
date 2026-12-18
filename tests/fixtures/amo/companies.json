@@ -1,0 +1,26 @@
+[
+ {
+  "id": 21,
+  "name": "ООО Ромашка",
+  "responsible_user_id": 1,
+  "created_at": 1750000100,
+  "custom_fields_values": [
+   {
+    "field_name": "ИНН",
+    "values": [
+     {
+      "value": "7701234567"
+     }
+    ],
+    "field_id": 521
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "name": "ООО Без сделок",
+  "responsible_user_id": 2,
+  "created_at": 1750000200,
+  "custom_fields_values": null
+ }
+]

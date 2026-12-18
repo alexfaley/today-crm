@@ -1,0 +1,44 @@
+# По желанию, вместе с compose.telegram.yaml: Telegram через свой VPN — WireGuard, AmneziaWG, OpenVPN или любой
+# другой клиент (docs/admin/telegram.md, «Telegram через VPN»). В туннель идут только адреса Telegram, без туннеля
+# Telegram закрыт, а не идёт в обход. Строка в .env:
+#   COMPOSE_FILE=compose.yaml:compose.telegram.yaml:compose.telegram-vpn.yaml
+#   TELEGRAM_VPN_TYPE=wireguard | amneziawg | openvpn | device
+# Файл провайдера — ./telegram-vpn/vpn.conf рядом с этим файлом (каталог 0700 и файл 0600, владелец root).
+# Сеть коннектора принадлежит туннелю: запрет без туннеля стоит раньше, чем коннектор выйдет в Telegram.
+services:
+  telegram-vpn:
+    build: ./connectors/telegram/vpn
+    image: today-crm-telegram-vpn:local
+    restart: unless-stopped
+    # CRM находит коннектор по имени telegram: это имя теперь у сети туннеля, в которой работает коннектор
+    networks:
+      default:
+        aliases: [telegram]
+    read_only: true
+    tmpfs: ['/tmp:size=1m,mode=0700', '/run:size=1m,mode=0755']
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    devices: ['/dev/net/tun:/dev/net/tun']
+    mem_limit: 64m
+    pids_limit: 32
+    environment:
+      TELEGRAM_VPN_TYPE: ${TELEGRAM_VPN_TYPE:-wireguard}
+      TELEGRAM_VPN_DEVICE: ${TELEGRAM_VPN_DEVICE:-}
+      TELEGRAM_VPN_NETWORKS: ${TELEGRAM_VPN_NETWORKS:-}
+    volumes:
+      - ./telegram-vpn:/etc/telegram-vpn:ro
+    healthcheck:
+      test: ['CMD', 'test', '-f', '/tmp/ready']
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      start_interval: 1s
+    logging:
+      driver: json-file
+      options: { max-size: '1m', max-file: '2' }
+  telegram:
+    network_mode: service:telegram-vpn
+    depends_on:
+      today-crm: { condition: service_started }
+      telegram-vpn: { condition: service_healthy }

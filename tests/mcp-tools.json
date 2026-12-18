@@ -1,0 +1,3664 @@
+{
+  "source": "server/mcp/tools.js",
+  "tools": [
+    {
+      "name": "get_account",
+      "description": "Аккаунт today CRM: название, типы задач, группы",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_users",
+      "description": "Пользователи CRM (по умолчанию все сразу)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_pipelines",
+      "description": "Воронки и их этапы (statuses), как GET /leads/pipelines; is_archive — воронка в архиве",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_pipeline",
+      "description": "Одна воронка с этапами",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pipeline_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pipeline_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_leads",
+      "description": "Сделки, как GET /leads, с фильтрами доски today CRM (теги, источники, свои поля, задачи, быстрые фильтры) — отбор тот же, что на экране. У сделки created_by/updated_by — кто создал и кто менял последним, closest_task_at — срок ближайшей открытой задачи, closed_at — дата закрытия, loss_reason — причина отказа. with: contacts, stage_times (время на каждом этапе и путь по этапам), loss_reason",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          },
+          "query": {
+            "type": "string",
+            "description": "Поиск, как строка «Поиск и фильтр» на доске: сделка, её поля, контакты, компания, примечания, письма и звонки; телефон в любом написании"
+          },
+          "pipeline_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Воронка или список; без него — все воронки, и архивные тоже"
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pipeline_id": {
+                  "type": "integer"
+                },
+                "status_id": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "pipeline_id"
+              ]
+            },
+            "description": "Этапы; без status_id — вся воронка"
+          },
+          "responsible_user_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ответственный: id или список"
+          },
+          "created_by": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Кто создал: id или список (0 — не указан)"
+          },
+          "updated_by": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Кто менял последним"
+          },
+          "price_from": {
+            "type": "number"
+          },
+          "price_to": {
+            "type": "number"
+          },
+          "created_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "created_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "updated_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "updated_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "closed_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Закрыта (успех или отказ) не раньше; unix или ГГГГ-ММ-ДД по Москве"
+          },
+          "closed_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Любой из тегов"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Источники, точное значение; '' — без источника"
+          },
+          "custom_fields": {
+            "type": "object",
+            "description": "Свои поля: {\"<id поля>\": \"часть текста\"} или {\"<id>\": [\"значение\", …]}"
+          },
+          "tasks": {
+            "type": "string",
+            "enum": [
+              "none",
+              "open",
+              "overdue"
+            ],
+            "description": "Без открытых задач, с открытыми, с просроченными"
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "open",
+              "won",
+              "lost",
+              "noTasks",
+              "overdue"
+            ],
+            "description": "Быстрый фильтр доски: открытые, успешные, отказ, без задач, с просроченными"
+          },
+          "name": {
+            "type": "string",
+            "description": "Часть названия"
+          },
+          "contact_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Сделки этого контакта (основной или привязан)"
+          },
+          "company_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Сделки этой компании"
+          },
+          "only_deleted": {
+            "type": "boolean",
+            "description": "Сделки в корзине"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "order_by": {
+            "type": "string",
+            "enum": [
+              "id",
+              "created_at",
+              "updated_at",
+              "price",
+              "name",
+              "status_id",
+              "pipeline_id",
+              "responsible_user_id",
+              "source",
+              "loss_reason",
+              "tags",
+              "contact",
+              "company"
+            ]
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "with": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "contacts",
+                "stage_times",
+                "loss_reason"
+              ]
+            }
+          },
+          "with_total": {
+            "type": "boolean",
+            "description": "Добавить _total_items — сколько записей под фильтром всего"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_lead",
+      "description": "Одна сделка; with: contacts, stage_times, loss_reason, communications (последние 30 звонков, сообщений и писем; дальше — list_communications с before_id из communications_next_before_id)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "integer"
+          },
+          "with": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "contacts",
+                "stage_times",
+                "loss_reason",
+                "communications"
+              ]
+            }
+          }
+        },
+        "required": [
+          "lead_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_events",
+      "description": "События сделок, как GET /events: попадание в воронку и смена этапа, смена суммы, ответственного, названия, тегов, контакта и компании, причины отказа, доп. полей, удаление и восстановление (value_before/value_after). Без type — все. Новые сверху, order=asc — старые сверху",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          },
+          "entity": {
+            "type": "string",
+            "enum": [
+              "lead"
+            ]
+          },
+          "entity_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "id сделки или список"
+          },
+          "type": {
+            "type": "string",
+            "description": "Через запятую: lead_added, lead_status_changed, sale_field_changed (сумма), entity_responsible_changed, name_field_changed, entity_tag_added, entity_tag_deleted, entity_linked, entity_unlinked (контакт, компания), loss_reason_changed, lead_deleted, lead_restored, custom_field_value_changed или custom_field_<id>_value_changed"
+          },
+          "pipeline_id": {
+            "type": "integer",
+            "description": "Только сделки, которые сейчас в этой воронке"
+          },
+          "to_status_id": {
+            "type": "integer",
+            "description": "Переход В этот этап"
+          },
+          "from_status_id": {
+            "type": "integer",
+            "description": "Переход ИЗ этого этапа"
+          },
+          "created_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "created_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_notes",
+      "description": "Примечания, как GET /{entity}/notes. Сделки: common, call_in/call_out, message_in/message_out, email_in/email_out, attachment; контакты и компании: common, attachment. Файлы заметки или сообщения — в params.attachments, закреп — is_pinned, важное — is_important",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          },
+          "entity": {
+            "type": "string",
+            "enum": [
+              "leads",
+              "contacts",
+              "companies"
+            ],
+            "description": "Чьи примечания, по умолчанию leads"
+          },
+          "entity_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "id записи или список"
+          },
+          "lead_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Старое имя entity_id для сделок"
+          },
+          "note_type": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "created_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_loss_reasons",
+      "description": "Справочник причин отказа, как GET /leads/loss_reasons; is_hidden — скрыта из выбора",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_tags",
+      "description": "Теги, которые стоят на записях (сделки, контакты или компании), все сразу",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "type": "string",
+            "enum": [
+              "leads",
+              "contacts",
+              "companies"
+            ],
+            "description": "По умолчанию leads"
+          },
+          "query": {
+            "type": "string",
+            "description": "Часть названия"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_tasks",
+      "description": "Задачи, как GET /tasks, с фильтрами экрана задач — отбор тот же, что на экране (задачи удалённых сделок, контактов и компаний не видны). created_by — кто поставил, is_important — важная; with_checklist — пункты чек-листа задачи и кто их отметил",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          },
+          "query": {
+            "type": "string",
+            "description": "Поиск по задаче, сделке, контакту, компании, ответственному"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "overdue",
+              "done",
+              "all"
+            ],
+            "description": "Вкладка экрана задач; по умолчанию все (или по is_completed)"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "leads",
+              "contacts",
+              "companies"
+            ]
+          },
+          "entity_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "id записей entity_type (без entity_type — сделки)"
+          },
+          "is_completed": {
+            "type": "boolean"
+          },
+          "responsible_user_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ответственный: id или список"
+          },
+          "created_by": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Кто поставил"
+          },
+          "pipeline_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Задачи сделок этих воронок"
+          },
+          "status_id": {
+            "type": "integer",
+            "description": "Задачи сделок на этом этапе"
+          },
+          "task_type": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Типы задач, например Звонок, Встреча"
+          },
+          "is_important": {
+            "type": "boolean"
+          },
+          "created_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "created_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "due_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Срок не раньше"
+          },
+          "due_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "completed_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Выполнена не раньше"
+          },
+          "completed_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "only_deleted": {
+            "type": "boolean",
+            "description": "Задачи в корзине"
+          },
+          "with_total": {
+            "type": "boolean",
+            "description": "Добавить _total_items — сколько записей под фильтром всего"
+          },
+          "with_checklist": {
+            "type": "boolean",
+            "description": "Пункты чек-листа задачи и кто их отметил: _embedded.checklist — id, text, is_done, done_at (unix-секунды), done_by (id сотрудника); у задач корзины пусто"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_contacts",
+      "description": "Контакты, отбор как в списке «Контакты и компании»; телефоны и почты в custom_fields_values (PHONE, EMAIL)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          },
+          "query": {
+            "type": "string",
+            "description": "Поиск: имя, телефон в любом написании, почта, должность, сайт, адрес, теги, свои поля; контакт — и по названию своей компании"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "responsible_user_id": {
+            "type": [
+              "integer",
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "id, список или \"unassigned\" — без ответственного"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Любой из тегов"
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "no_tasks",
+              "overdue",
+              "no_deals"
+            ],
+            "description": "Без открытых задач, с просроченными, без сделок"
+          },
+          "created_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "created_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "only_deleted": {
+            "type": "boolean",
+            "description": "Записи в корзине"
+          },
+          "with_leads": {
+            "type": "boolean"
+          },
+          "with_total": {
+            "type": "boolean",
+            "description": "Добавить _total_items — сколько записей под фильтром всего"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_contact",
+      "description": "Один контакт со сделками",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contact_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_companies",
+      "description": "Компании, отбор как в списке «Контакты и компании»",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          },
+          "query": {
+            "type": "string",
+            "description": "Поиск: имя, телефон в любом написании, почта, должность, сайт, адрес, теги, свои поля; контакт — и по названию своей компании"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "responsible_user_id": {
+            "type": [
+              "integer",
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "id, список или \"unassigned\" — без ответственного"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Любой из тегов"
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "no_tasks",
+              "overdue",
+              "no_deals"
+            ],
+            "description": "Без открытых задач, с просроченными, без сделок"
+          },
+          "created_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "created_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "only_deleted": {
+            "type": "boolean",
+            "description": "Записи в корзине"
+          },
+          "with_leads": {
+            "type": "boolean"
+          },
+          "with_total": {
+            "type": "boolean",
+            "description": "Добавить _total_items — сколько записей под фильтром всего"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company",
+      "description": "Одна компания со сделками",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_custom_fields",
+      "description": "Дополнительные поля",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "type": "string",
+            "enum": [
+              "leads",
+              "contacts",
+              "companies"
+            ]
+          }
+        },
+        "required": [
+          "entity"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_unsorted",
+      "description": "Неразобранное: входящие заявки, как GET /leads/unsorted, отбор как на экране заявок. status — pending (ждёт), accepted (принята, _embedded.leads — созданная сделка), rejected; metadata — название, имя, компания, телефон, почта, сайт, сообщение; _total_items — сколько всего",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          },
+          "query": {
+            "type": "string",
+            "description": "Поиск по названию, имени, компании, почте, сайту; телефон в любом написании"
+          },
+          "pipeline_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Воронка или список; без него — все"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "suspicious",
+              "accepted",
+              "rejected",
+              "all"
+            ],
+            "description": "По умолчанию pending — ждут разбора; suspicious — под подозрением (спам?), причина в поле suspicious"
+          },
+          "source": {
+            "type": "string",
+            "description": "Источник заявки, точное значение"
+          },
+          "created_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "created_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "resolved_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "resolved_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_history",
+      "description": "Журнал изменений сделок, контактов и компаний — строки ленты карточки, как их видит человек (то же, что вкладка «События» в «Аналитике»). Новые сверху; _total_items — сколько всего. Удалённые записи не попадают",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Страница (с 1)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Записей на странице (до 250, у событий до 100)"
+          },
+          "all_pages": {
+            "type": "boolean",
+            "description": "Забрать все страницы одним ответом"
+          },
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "leads",
+              "contacts",
+              "companies"
+            ],
+            "description": "Без него — все три"
+          },
+          "entity_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "id записей entity_type"
+          },
+          "pipeline_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Только сделки этих воронок"
+          },
+          "created_by": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Кто менял; 0 — система"
+          },
+          "created_from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "created_to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "query": {
+            "type": "string",
+            "description": "Часть текста строки"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "aggregate",
+      "description": "Подсчёт с группировкой для любых отчётов: число записей (у сделок ещё price_sum, price_avg, price_min, price_max) по группам при любом фильтре, который понимает список этой сущности. Сделки: status_id, pipeline_id, status_kind (active|won|lost), responsible_user_id, created_by, updated_by, source, loss_reason, company_id, contact_id, tag, custom_field_<id>, created_|updated_|closed_ + day|week|month|quarter|year. Задачи: responsible_user_id, created_by, task_type, is_completed, is_overdue, is_important, entity_type, lead_id, pipeline_id, status_id, created_|complete_till_|completed_ + день…год. Контакты и компании: responsible_user_id, company_id (контакты), tag, custom_field_<id>, created_*. Неразобранное: pipeline_id, status, source, resolved_by, lead_id, created_|resolved_ + день…год. До трёх группировок; без group_by — только итог _total. По tag запись входит в группу каждого своего тега, поэтому сумма групп может быть больше итога. _total_groups и _has_more — групп всего и есть ли ещё страница",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "type": "string",
+            "enum": [
+              "leads",
+              "tasks",
+              "contacts",
+              "companies",
+              "unsorted"
+            ]
+          },
+          "group_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3
+          },
+          "filter": {
+            "type": "object",
+            "description": "Те же поля, что у list_leads, list_tasks, list_contacts/list_companies или list_unsorted для этой сущности"
+          },
+          "tz_offset": {
+            "type": "integer",
+            "description": "Часовой пояс для дат в минутах от UTC, по умолчанию 180 (Москва)"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Групп на странице, по умолчанию 500, до 5000"
+          }
+        },
+        "required": [
+          "entity"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search",
+      "description": "Поиск по сделкам, контактам и компаниям сразу",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "stage_times",
+      "description": "Время на этапах по воронке: сколько сделок на этапе сейчас, сколько зашло за период, медиана и среднее время на этапе календарно и в рабочие часы (*_business_seconds), куда уходили с этапа (exits: forward, back, won, lost, other_pipeline; forward_pct, lost_pct), кто застрял дольше всех. С периодом время и выходы — по сделкам, ушедшим с этапа за период, как «Время на этапе» в отчёте",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pipeline_id": {
+            "type": "integer"
+          },
+          "from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "responsible_user_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Только сделки этих ответственных"
+          }
+        },
+        "required": [
+          "pipeline_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "report",
+      "description": "Отчёт, как в разделе «Отчёты», те же цифры, что на экране: лиды, реакция в рабочее и нерабочее время, воронка с конверсией из этапа в этап (funnel), выигранные и проигранные, цикл сделки, средний чек, выручка, причины отказа, брошенные, по менеджерам, выводы директору (ceo). Работа — только действия людей: действия сотрудника через его личный ключ MCP или API считаются его работой, записи без автора (загрузка, перенос) и служебных учёток — нет. В исходящих воронках (outbound: база, холодные сообщения) leads — сколько загружено в базу, объём работы — first_touches; этапы базы до первого касания не считаются брошенными и без задачи. with_deals — ещё и каждая сделка периода",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pipeline_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Воронка или список; по умолчанию все неархивные"
+          },
+          "from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Начало периода ГГГГ-ММ-ДД (Москва); по умолчанию 30 дней назад"
+          },
+          "to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Конец периода ГГГГ-ММ-ДД включительно; по умолчанию сегодня"
+          },
+          "responsible_user_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Только эти менеджеры"
+          },
+          "abandon_days": {
+            "type": "integer",
+            "description": "Сколько дней без движения считать брошенной (по умолчанию из настроек)"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "new",
+              "all"
+            ],
+            "description": "all (по умолчанию, как экран) — вся работа за период во всех сделках, как «Все сделки»: воронка — сколько сделок пришло на этап, won_pct — успешные из закрытых за период, worked — сделок в работе; new — только новые лиды периода"
+          },
+          "with_deals": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "compare_managers",
+      "description": "Сравнение менеджеров, как «Отчёты → Сравнение»: те же метрики по каждому менеджеру и прошлый период",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pipeline_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Воронка или список; по умолчанию все неархивные"
+          },
+          "from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Начало периода ГГГГ-ММ-ДД (Москва); по умолчанию 30 дней назад"
+          },
+          "to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Конец периода ГГГГ-ММ-ДД включительно; по умолчанию сегодня"
+          },
+          "responsible_user_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Только эти менеджеры"
+          },
+          "abandon_days": {
+            "type": "integer",
+            "description": "Сколько дней без движения считать брошенной (по умолчанию из настроек)"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "reaction",
+      "description": "Скорость реакции: от появления сделки до первого касания человеком по каждой сделке и по менеджерам, календарно и в рабочие часы; сколько ждут нетронутые; разбор входящих заявок; просроченные задачи по ответственным. В исходящих воронках (outbound_pipeline_id) это время от загрузки в базу до первого сообщения, смотрите median_seconds календарно: экран показывает его в днях",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pipeline_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Воронка или список; по умолчанию все неархивные"
+          },
+          "from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Начало периода ГГГГ-ММ-ДД (Москва); по умолчанию 30 дней назад"
+          },
+          "to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Конец периода ГГГГ-ММ-ДД включительно; по умолчанию сегодня"
+          },
+          "responsible_user_id": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Только эти менеджеры"
+          },
+          "abandon_days": {
+            "type": "integer",
+            "description": "Сколько дней без движения считать брошенной (по умолчанию из настроек)"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "move_lead_stage",
+      "description": "Перенести сделку на другой этап. Для этапа «Закрыто и не реализовано» нужна причина отказа из справочника (list_loss_reasons). Работает в пределах прав сотрудника-владельца ключа",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "integer"
+          },
+          "status_id": {
+            "type": "integer",
+            "description": "id этапа (list_pipelines)"
+          },
+          "loss_reason": {
+            "type": "string",
+            "description": "Причина отказа, только для этапа отказа"
+          }
+        },
+        "required": [
+          "lead_id",
+          "status_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_task",
+      "description": "Поставить задачу. Привязка — к сделке, контакту или компании (lead_id, contact_id, company_id; компания только без сделки и контакта). Без responsible_user_id исполнитель — владелец ключа. Возвращает id задачи",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Что сделать"
+          },
+          "complete_till": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "unix-секунды или дата «ГГГГ-ММ-ДД [ЧЧ:ММ]» по Москве"
+          },
+          "lead_id": {
+            "type": "integer"
+          },
+          "contact_id": {
+            "type": "integer"
+          },
+          "company_id": {
+            "type": "integer"
+          },
+          "responsible_user_id": {
+            "type": "integer",
+            "description": "Исполнитель; по умолчанию владелец ключа"
+          },
+          "task_type": {
+            "type": "string",
+            "description": "Тип задачи из get_account, по умолчанию «Связаться»"
+          }
+        },
+        "required": [
+          "text",
+          "complete_till"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "complete_task",
+      "description": "Отметить задачу выполненной, по желанию с результатом",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "integer"
+          },
+          "result": {
+            "type": "string",
+            "description": "Результат задачи"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_note",
+      "description": "Добавить примечание в сделку. В журнале действие подписано «через MCP»",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lead_id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "calls": [
+    {
+      "tool": "get_account",
+      "args": {},
+      "requests": [
+        [
+          "GET",
+          "/api/v4/account",
+          [
+            [
+              "with",
+              "users_groups,task_types"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_users",
+      "args": {},
+      "requests": [
+        [
+          "GET",
+          "/api/v4/users",
+          [
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_users",
+      "args": {
+        "page": 2,
+        "limit": 50,
+        "all_pages": false
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/users",
+          [
+            [
+              "page",
+              "2"
+            ],
+            [
+              "limit",
+              "50"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_pipelines",
+      "args": {},
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/pipelines",
+          [],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "get_pipeline",
+      "args": {
+        "pipeline_id": 3
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/pipelines/3",
+          [],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_leads",
+      "args": {
+        "page": 2,
+        "limit": 50,
+        "query": "Иван +7 (999) 123-45-67",
+        "pipeline_id": [
+          1,
+          2
+        ],
+        "statuses": [
+          {
+            "pipeline_id": 1,
+            "status_id": 5
+          },
+          {
+            "pipeline_id": 2
+          }
+        ],
+        "ids": [
+          7,
+          8
+        ],
+        "responsible_user_id": 3,
+        "created_by": [
+          0,
+          4
+        ],
+        "updated_by": 5,
+        "price_from": 1000,
+        "price_to": 50000,
+        "created_from": "2026-11-01",
+        "created_to": "2026-11-30 18:30",
+        "updated_from": 1764547200,
+        "updated_to": "01.12.2026",
+        "closed_from": "2026-11-15 09:05:07",
+        "closed_to": "2026-12-01",
+        "tags": [
+          "vip",
+          "горячий"
+        ],
+        "sources": [
+          "сайт",
+          ""
+        ],
+        "custom_fields": {
+          "12": "Москва",
+          "15": [
+            "a",
+            "b"
+          ]
+        },
+        "tasks": "overdue",
+        "preset": "open",
+        "name": "Окна & двери",
+        "contact_id": 9,
+        "company_id": [
+          10
+        ],
+        "only_deleted": true,
+        "order_by": "price",
+        "order": "desc",
+        "with": [
+          "contacts",
+          "stage_times"
+        ],
+        "with_total": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads",
+          [
+            [
+              "page",
+              "2"
+            ],
+            [
+              "limit",
+              "50"
+            ],
+            [
+              "query",
+              "Иван +7 (999) 123-45-67"
+            ],
+            [
+              "filter[pipeline_id][]",
+              "1"
+            ],
+            [
+              "filter[pipeline_id][]",
+              "2"
+            ],
+            [
+              "filter[statuses][0][pipeline_id]",
+              "1"
+            ],
+            [
+              "filter[statuses][0][status_id]",
+              "5"
+            ],
+            [
+              "filter[statuses][1][pipeline_id]",
+              "2"
+            ],
+            [
+              "filter[id][]",
+              "7"
+            ],
+            [
+              "filter[id][]",
+              "8"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "3"
+            ],
+            [
+              "filter[created_by][]",
+              "0"
+            ],
+            [
+              "filter[created_by][]",
+              "4"
+            ],
+            [
+              "filter[price][from]",
+              "1000"
+            ],
+            [
+              "filter[price][to]",
+              "50000"
+            ],
+            [
+              "filter[updated_at][from]",
+              "1764547200"
+            ],
+            [
+              "filter[updated_at][to]",
+              "1796072400"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[created_at][to]",
+              "1796052600"
+            ],
+            [
+              "filter[closed_at][from]",
+              "1794722707"
+            ],
+            [
+              "filter[closed_at][to]",
+              "1796072400"
+            ],
+            [
+              "filter[tags][]",
+              "vip"
+            ],
+            [
+              "filter[tags][]",
+              "горячий"
+            ],
+            [
+              "filter[sources][]",
+              "сайт"
+            ],
+            [
+              "filter[custom_fields][12]",
+              "Москва"
+            ],
+            [
+              "filter[custom_fields][15][]",
+              "a"
+            ],
+            [
+              "filter[custom_fields][15][]",
+              "b"
+            ],
+            [
+              "filter[tasks]",
+              "overdue"
+            ],
+            [
+              "filter[preset]",
+              "open"
+            ],
+            [
+              "filter[name]",
+              "Окна & двери"
+            ],
+            [
+              "filter[contact_id][]",
+              "9"
+            ],
+            [
+              "filter[company_id][]",
+              "10"
+            ],
+            [
+              "filter[updated_by][]",
+              "5"
+            ],
+            [
+              "order[price]",
+              "desc"
+            ],
+            [
+              "with",
+              "contacts,stage_times,only_deleted"
+            ],
+            [
+              "with_total",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_leads",
+      "args": {
+        "all_pages": true,
+        "pipeline_id": 1
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads",
+          [
+            [
+              "filter[pipeline_id][]",
+              "1"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_leads",
+      "args": {
+        "order_by": "name",
+        "with": [],
+        "tasks": "",
+        "price_from": 0
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads",
+          [
+            [
+              "filter[price][from]",
+              "0"
+            ],
+            [
+              "order[name]",
+              "asc"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "get_lead",
+      "args": {
+        "lead_id": 5,
+        "with": [
+          "contacts",
+          "loss_reason"
+        ]
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/5",
+          [
+            [
+              "with",
+              "contacts,loss_reason"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "get_lead",
+      "args": {
+        "lead_id": 6
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/6",
+          [],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_events",
+      "args": {
+        "page": 1,
+        "limit": 100,
+        "entity": "lead",
+        "entity_id": [
+          5,
+          6
+        ],
+        "type": "lead_status_changed,sale_field_changed",
+        "pipeline_id": 2,
+        "to_status_id": 11,
+        "from_status_id": 10,
+        "created_from": "2026-11-01",
+        "created_to": "2026-11-30",
+        "order": "asc"
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/events",
+          [
+            [
+              "page",
+              "1"
+            ],
+            [
+              "limit",
+              "100"
+            ],
+            [
+              "filter[entity][]",
+              "lead"
+            ],
+            [
+              "filter[entity_id][]",
+              "5"
+            ],
+            [
+              "filter[entity_id][]",
+              "6"
+            ],
+            [
+              "filter[type]",
+              "lead_status_changed,sale_field_changed"
+            ],
+            [
+              "filter[pipeline_id]",
+              "2"
+            ],
+            [
+              "filter[value_after][leads_statuses][0][status_id]",
+              "11"
+            ],
+            [
+              "filter[value_before][leads_statuses][0][status_id]",
+              "10"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[created_at][to]",
+              "1795986000"
+            ],
+            [
+              "order[created_at]",
+              "asc"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_events",
+      "args": {
+        "all_pages": true,
+        "entity_id": 5
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/events",
+          [
+            [
+              "filter[entity_id][]",
+              "5"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_notes",
+      "args": {
+        "lead_id": 5
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/notes",
+          [
+            [
+              "filter[entity_id][]",
+              "5"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_notes",
+      "args": {
+        "entity": "contacts",
+        "entity_id": [
+          1,
+          2
+        ],
+        "note_type": [
+          "common",
+          "attachment"
+        ],
+        "created_from": "2026-11-01",
+        "created_to": "2026-11-30",
+        "page": 1,
+        "limit": 10
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/contacts/notes",
+          [
+            [
+              "page",
+              "1"
+            ],
+            [
+              "limit",
+              "10"
+            ],
+            [
+              "filter[entity_id][]",
+              "1"
+            ],
+            [
+              "filter[entity_id][]",
+              "2"
+            ],
+            [
+              "filter[note_type][]",
+              "common"
+            ],
+            [
+              "filter[note_type][]",
+              "attachment"
+            ],
+            [
+              "filter[updated_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[updated_at][to]",
+              "1795986000"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_notes",
+      "args": {
+        "entity": "companies",
+        "all_pages": true,
+        "note_type": "common"
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/companies/notes",
+          [
+            [
+              "filter[note_type][]",
+              "common"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_loss_reasons",
+      "args": {},
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/loss_reasons",
+          [],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_tags",
+      "args": {},
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/tags",
+          [
+            [
+              "limit",
+              "250"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_tags",
+      "args": {
+        "entity": "contacts",
+        "query": "vip"
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/contacts/tags",
+          [
+            [
+              "query",
+              "vip"
+            ],
+            [
+              "limit",
+              "250"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_tasks",
+      "args": {
+        "page": 2,
+        "limit": 20,
+        "query": "звонок",
+        "state": "overdue",
+        "ids": [
+          1,
+          2
+        ],
+        "entity_type": "leads",
+        "entity_id": [
+          5
+        ],
+        "is_completed": false,
+        "responsible_user_id": [
+          3,
+          4
+        ],
+        "created_by": 2,
+        "pipeline_id": 1,
+        "status_id": 7,
+        "task_type": [
+          "Звонок",
+          "Встреча"
+        ],
+        "is_important": true,
+        "created_from": "2026-11-01",
+        "created_to": "2026-11-30",
+        "due_from": "2026-12-01 10:00",
+        "due_to": "2026-12-02",
+        "completed_from": 1764547200,
+        "completed_to": "02.12.2026",
+        "only_deleted": true,
+        "with_total": true,
+        "with_checklist": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/tasks",
+          [
+            [
+              "page",
+              "2"
+            ],
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "filter[entity_type]",
+              "leads"
+            ],
+            [
+              "filter[entity_id][]",
+              "5"
+            ],
+            [
+              "filter[is_completed]",
+              "0"
+            ],
+            [
+              "query",
+              "звонок"
+            ],
+            [
+              "filter[state]",
+              "overdue"
+            ],
+            [
+              "filter[id][]",
+              "1"
+            ],
+            [
+              "filter[id][]",
+              "2"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "3"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "4"
+            ],
+            [
+              "filter[created_by][]",
+              "2"
+            ],
+            [
+              "filter[pipeline_id][]",
+              "1"
+            ],
+            [
+              "filter[status_id]",
+              "7"
+            ],
+            [
+              "filter[task_type][]",
+              "Звонок"
+            ],
+            [
+              "filter[task_type][]",
+              "Встреча"
+            ],
+            [
+              "filter[is_important]",
+              "1"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[created_at][to]",
+              "1795986000"
+            ],
+            [
+              "filter[complete_till][from]",
+              "1796108400"
+            ],
+            [
+              "filter[complete_till][to]",
+              "1796158800"
+            ],
+            [
+              "filter[completed_at][from]",
+              "1764547200"
+            ],
+            [
+              "filter[completed_at][to]",
+              "1796158800"
+            ],
+            [
+              "with",
+              "only_deleted,checklist"
+            ],
+            [
+              "with_total",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_tasks",
+      "args": {
+        "is_completed": true,
+        "with_checklist": true,
+        "all_pages": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/tasks",
+          [
+            [
+              "filter[is_completed]",
+              "1"
+            ],
+            [
+              "with",
+              "checklist"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_contacts",
+      "args": {
+        "page": 1,
+        "limit": 25,
+        "query": "+7 999 123",
+        "ids": [
+          4,
+          5
+        ],
+        "responsible_user_id": [
+          3
+        ],
+        "tags": [
+          "vip"
+        ],
+        "preset": "no_deals",
+        "created_from": "2026-11-01",
+        "created_to": "2026-11-30",
+        "only_deleted": true,
+        "with_leads": true,
+        "with_total": true,
+        "all_pages": false
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/contacts",
+          [
+            [
+              "page",
+              "1"
+            ],
+            [
+              "limit",
+              "25"
+            ],
+            [
+              "query",
+              "+7 999 123"
+            ],
+            [
+              "filter[id][]",
+              "4"
+            ],
+            [
+              "filter[id][]",
+              "5"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "3"
+            ],
+            [
+              "filter[tags][]",
+              "vip"
+            ],
+            [
+              "filter[preset]",
+              "no_deals"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[created_at][to]",
+              "1795986000"
+            ],
+            [
+              "with",
+              "leads,only_deleted"
+            ],
+            [
+              "with_total",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_contacts",
+      "args": {
+        "responsible_user_id": "unassigned",
+        "all_pages": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/contacts",
+          [
+            [
+              "filter[responsible_user_id][]",
+              "unassigned"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "get_contact",
+      "args": {
+        "contact_id": 4
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/contacts/4",
+          [
+            [
+              "with",
+              "leads"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_companies",
+      "args": {
+        "page": 3,
+        "limit": 10,
+        "query": "ООО",
+        "ids": [
+          8
+        ],
+        "responsible_user_id": 2,
+        "tags": [
+          "партнёр"
+        ],
+        "preset": "overdue",
+        "created_from": "2026-10-01",
+        "created_to": "2026-10-31",
+        "only_deleted": false,
+        "with_leads": true,
+        "with_total": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/companies",
+          [
+            [
+              "page",
+              "3"
+            ],
+            [
+              "limit",
+              "10"
+            ],
+            [
+              "query",
+              "ООО"
+            ],
+            [
+              "filter[id][]",
+              "8"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "2"
+            ],
+            [
+              "filter[tags][]",
+              "партнёр"
+            ],
+            [
+              "filter[preset]",
+              "overdue"
+            ],
+            [
+              "filter[created_at][from]",
+              "1790802000"
+            ],
+            [
+              "filter[created_at][to]",
+              "1793394000"
+            ],
+            [
+              "with",
+              "leads"
+            ],
+            [
+              "with_total",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_companies",
+      "args": {
+        "responsible_user_id": "unassigned",
+        "all_pages": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/companies",
+          [
+            [
+              "filter[responsible_user_id][]",
+              "unassigned"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "get_company",
+      "args": {
+        "company_id": 8
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/companies/8",
+          [
+            [
+              "with",
+              "leads"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_custom_fields",
+      "args": {
+        "entity": "contacts"
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/contacts/custom_fields",
+          [],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_unsorted",
+      "args": {
+        "page": 1,
+        "limit": 50,
+        "query": "заявка",
+        "pipeline_id": [
+          1
+        ],
+        "state": "suspicious",
+        "source": "сайт",
+        "created_from": "2026-11-01",
+        "created_to": "2026-11-30",
+        "resolved_from": "2026-11-02",
+        "resolved_to": "2026-12-01",
+        "order": "desc"
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/unsorted",
+          [
+            [
+              "page",
+              "1"
+            ],
+            [
+              "limit",
+              "50"
+            ],
+            [
+              "query",
+              "заявка"
+            ],
+            [
+              "filter[pipeline_id][]",
+              "1"
+            ],
+            [
+              "filter[state]",
+              "suspicious"
+            ],
+            [
+              "filter[source]",
+              "сайт"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[created_at][to]",
+              "1795986000"
+            ],
+            [
+              "filter[resolved_at][from]",
+              "1793566800"
+            ],
+            [
+              "filter[resolved_at][to]",
+              "1796072400"
+            ],
+            [
+              "order[created_at]",
+              "desc"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_unsorted",
+      "args": {
+        "all_pages": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads/unsorted",
+          [
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_history",
+      "args": {
+        "page": 1,
+        "limit": 50,
+        "entity_type": "leads",
+        "entity_id": [
+          5
+        ],
+        "pipeline_id": 1,
+        "created_by": [
+          0,
+          3
+        ],
+        "created_from": "2026-11-01",
+        "created_to": "2026-11-30",
+        "query": "этап"
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/history",
+          [
+            [
+              "page",
+              "1"
+            ],
+            [
+              "limit",
+              "50"
+            ],
+            [
+              "query",
+              "этап"
+            ],
+            [
+              "filter[entity_type]",
+              "leads"
+            ],
+            [
+              "filter[entity_id][]",
+              "5"
+            ],
+            [
+              "filter[pipeline_id][]",
+              "1"
+            ],
+            [
+              "filter[created_by][]",
+              "0"
+            ],
+            [
+              "filter[created_by][]",
+              "3"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[created_at][to]",
+              "1795986000"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "list_history",
+      "args": {
+        "all_pages": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/history",
+          [
+            [
+              "page",
+              "1"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "aggregate",
+      "args": {
+        "entity": "leads",
+        "group_by": [
+          "responsible_user_id",
+          "created_month"
+        ],
+        "tz_offset": 180,
+        "page": 1,
+        "limit": 500,
+        "filter": {
+          "query": "окна",
+          "pipeline_id": [
+            1
+          ],
+          "statuses": [
+            {
+              "pipeline_id": 1,
+              "status_id": 5
+            }
+          ],
+          "responsible_user_id": 3,
+          "created_by": [
+            4
+          ],
+          "price_from": 100,
+          "price_to": 900,
+          "created_from": "2026-11-01",
+          "created_to": "2026-11-30",
+          "updated_from": "2026-11-02",
+          "updated_to": "2026-11-29",
+          "closed_from": "2026-11-03",
+          "closed_to": "2026-11-28",
+          "tags": [
+            "vip"
+          ],
+          "sources": [
+            "сайт"
+          ],
+          "custom_fields": {
+            "12": "Москва"
+          },
+          "tasks": "none",
+          "preset": "won",
+          "name": "Окна",
+          "contact_id": 9,
+          "company_id": 10,
+          "updated_by": 5,
+          "only_deleted": true
+        }
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/aggregate",
+          [
+            [
+              "entity",
+              "leads"
+            ],
+            [
+              "page",
+              "1"
+            ],
+            [
+              "limit",
+              "500"
+            ],
+            [
+              "group_by[]",
+              "responsible_user_id"
+            ],
+            [
+              "group_by[]",
+              "created_month"
+            ],
+            [
+              "tz_offset",
+              "180"
+            ],
+            [
+              "query",
+              "окна"
+            ],
+            [
+              "filter[pipeline_id][]",
+              "1"
+            ],
+            [
+              "filter[statuses][0][pipeline_id]",
+              "1"
+            ],
+            [
+              "filter[statuses][0][status_id]",
+              "5"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "3"
+            ],
+            [
+              "filter[created_by][]",
+              "4"
+            ],
+            [
+              "filter[price][from]",
+              "100"
+            ],
+            [
+              "filter[price][to]",
+              "900"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[created_at][to]",
+              "1795986000"
+            ],
+            [
+              "filter[updated_at][from]",
+              "1793566800"
+            ],
+            [
+              "filter[updated_at][to]",
+              "1795899600"
+            ],
+            [
+              "filter[closed_at][from]",
+              "1793653200"
+            ],
+            [
+              "filter[closed_at][to]",
+              "1795813200"
+            ],
+            [
+              "filter[tags][]",
+              "vip"
+            ],
+            [
+              "filter[sources][]",
+              "сайт"
+            ],
+            [
+              "filter[custom_fields][12]",
+              "Москва"
+            ],
+            [
+              "filter[tasks]",
+              "none"
+            ],
+            [
+              "filter[preset]",
+              "won"
+            ],
+            [
+              "filter[name]",
+              "Окна"
+            ],
+            [
+              "filter[contact_id][]",
+              "9"
+            ],
+            [
+              "filter[company_id][]",
+              "10"
+            ],
+            [
+              "filter[updated_by][]",
+              "5"
+            ],
+            [
+              "with",
+              "only_deleted"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "aggregate",
+      "args": {
+        "entity": "tasks",
+        "group_by": [
+          "task_type"
+        ],
+        "filter": {
+          "is_completed": false,
+          "entity_type": "leads",
+          "query": "звонок",
+          "state": "open",
+          "ids": [
+            1
+          ],
+          "responsible_user_id": [
+            3
+          ],
+          "created_by": 2,
+          "pipeline_id": 1,
+          "status_id": 7,
+          "task_type": [
+            "Звонок"
+          ],
+          "is_important": true,
+          "created_from": "2026-11-01",
+          "due_to": "2026-12-01",
+          "completed_from": "2026-11-05"
+        }
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/aggregate",
+          [
+            [
+              "entity",
+              "tasks"
+            ],
+            [
+              "group_by[]",
+              "task_type"
+            ],
+            [
+              "filter[is_completed]",
+              "0"
+            ],
+            [
+              "filter[entity_type]",
+              "leads"
+            ],
+            [
+              "query",
+              "звонок"
+            ],
+            [
+              "filter[state]",
+              "open"
+            ],
+            [
+              "filter[id][]",
+              "1"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "3"
+            ],
+            [
+              "filter[created_by][]",
+              "2"
+            ],
+            [
+              "filter[pipeline_id][]",
+              "1"
+            ],
+            [
+              "filter[status_id]",
+              "7"
+            ],
+            [
+              "filter[task_type][]",
+              "Звонок"
+            ],
+            [
+              "filter[is_important]",
+              "1"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[complete_till][to]",
+              "1796072400"
+            ],
+            [
+              "filter[completed_at][from]",
+              "1793826000"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "aggregate",
+      "args": {
+        "entity": "contacts",
+        "filter": {
+          "query": "Иван",
+          "responsible_user_id": "unassigned",
+          "tags": [
+            "vip"
+          ],
+          "preset": "no_tasks",
+          "created_from": "2026-11-01",
+          "created_to": "2026-11-30"
+        }
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/aggregate",
+          [
+            [
+              "entity",
+              "contacts"
+            ],
+            [
+              "query",
+              "Иван"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "unassigned"
+            ],
+            [
+              "filter[tags][]",
+              "vip"
+            ],
+            [
+              "filter[preset]",
+              "no_tasks"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[created_at][to]",
+              "1795986000"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "aggregate",
+      "args": {
+        "entity": "companies",
+        "group_by": [
+          "tag"
+        ],
+        "filter": {
+          "responsible_user_id": [
+            2,
+            3
+          ]
+        }
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/aggregate",
+          [
+            [
+              "entity",
+              "companies"
+            ],
+            [
+              "group_by[]",
+              "tag"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "2"
+            ],
+            [
+              "filter[responsible_user_id][]",
+              "3"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "aggregate",
+      "args": {
+        "entity": "unsorted",
+        "group_by": [
+          "status",
+          "source"
+        ],
+        "filter": {
+          "query": "заявка",
+          "pipeline_id": 1,
+          "state": "all",
+          "source": "сайт",
+          "created_from": "2026-11-01",
+          "resolved_to": "2026-11-30"
+        }
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/aggregate",
+          [
+            [
+              "entity",
+              "unsorted"
+            ],
+            [
+              "group_by[]",
+              "status"
+            ],
+            [
+              "group_by[]",
+              "source"
+            ],
+            [
+              "query",
+              "заявка"
+            ],
+            [
+              "filter[pipeline_id][]",
+              "1"
+            ],
+            [
+              "filter[state]",
+              "all"
+            ],
+            [
+              "filter[source]",
+              "сайт"
+            ],
+            [
+              "filter[created_at][from]",
+              "1793480400"
+            ],
+            [
+              "filter[resolved_at][to]",
+              "1795986000"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "search",
+      "args": {
+        "query": "Иван Петров"
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/leads",
+          [
+            [
+              "query",
+              "Иван Петров"
+            ],
+            [
+              "limit",
+              "25"
+            ]
+          ],
+          null
+        ],
+        [
+          "GET",
+          "/api/v4/contacts",
+          [
+            [
+              "query",
+              "Иван Петров"
+            ],
+            [
+              "limit",
+              "25"
+            ]
+          ],
+          null
+        ],
+        [
+          "GET",
+          "/api/v4/companies",
+          [
+            [
+              "query",
+              "Иван Петров"
+            ],
+            [
+              "limit",
+              "25"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "stage_times",
+      "args": {
+        "pipeline_id": 1,
+        "from": "2026-11-01",
+        "to": 1764547200,
+        "responsible_user_id": [
+          3,
+          4
+        ]
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/stage_times",
+          [
+            [
+              "pipeline_id",
+              "1"
+            ],
+            [
+              "from",
+              "1793480400"
+            ],
+            [
+              "to",
+              "1764547200"
+            ],
+            [
+              "responsible_user_id[]",
+              "3"
+            ],
+            [
+              "responsible_user_id[]",
+              "4"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "stage_times",
+      "args": {
+        "pipeline_id": 2
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/stage_times",
+          [
+            [
+              "pipeline_id",
+              "2"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "report",
+      "args": {
+        "pipeline_id": [
+          1,
+          2
+        ],
+        "from": "2026-11-01",
+        "to": "01.12.2026",
+        "responsible_user_id": 3,
+        "abandon_days": 14,
+        "scope": "all",
+        "with_deals": true
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/report",
+          [
+            [
+              "pipeline_id[]",
+              "1"
+            ],
+            [
+              "pipeline_id[]",
+              "2"
+            ],
+            [
+              "from",
+              "2026-11-01"
+            ],
+            [
+              "to",
+              "1796072400"
+            ],
+            [
+              "responsible_user_id[]",
+              "3"
+            ],
+            [
+              "abandon_days",
+              "14"
+            ],
+            [
+              "with",
+              "deals"
+            ],
+            [
+              "scope",
+              "all"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "report",
+      "args": {},
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/report",
+          [
+            [
+              "scope",
+              "all"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "compare_managers",
+      "args": {
+        "pipeline_id": 1,
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "responsible_user_id": [
+          3,
+          4
+        ],
+        "abandon_days": 7
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/report/compare",
+          [
+            [
+              "pipeline_id[]",
+              "1"
+            ],
+            [
+              "from",
+              "2026-11-01"
+            ],
+            [
+              "to",
+              "2026-11-30"
+            ],
+            [
+              "responsible_user_id[]",
+              "3"
+            ],
+            [
+              "responsible_user_id[]",
+              "4"
+            ],
+            [
+              "abandon_days",
+              "7"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "reaction",
+      "args": {
+        "pipeline_id": 1,
+        "from": 1761955200,
+        "to": "2026-11-30",
+        "responsible_user_id": 3,
+        "abandon_days": 0
+      },
+      "requests": [
+        [
+          "GET",
+          "/api/v4/today/reaction",
+          [
+            [
+              "pipeline_id[]",
+              "1"
+            ],
+            [
+              "from",
+              "1761955200"
+            ],
+            [
+              "to",
+              "2026-11-30"
+            ],
+            [
+              "responsible_user_id[]",
+              "3"
+            ]
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "tool": "move_lead_stage",
+      "args": {
+        "lead_id": 5,
+        "status_id": 12,
+        "loss_reason": "Дорого"
+      },
+      "requests": [
+        [
+          "PATCH",
+          "/api/deals/5",
+          [],
+          {
+            "stage_id": 12,
+            "loss_reason": "Дорого"
+          }
+        ]
+      ]
+    },
+    {
+      "tool": "move_lead_stage",
+      "args": {
+        "lead_id": 5,
+        "status_id": 11
+      },
+      "requests": [
+        [
+          "PATCH",
+          "/api/deals/5",
+          [],
+          {
+            "stage_id": 11
+          }
+        ]
+      ]
+    },
+    {
+      "tool": "add_task",
+      "args": {
+        "text": "  Позвонить клиенту  ",
+        "complete_till": "2026-12-05 15:30",
+        "lead_id": 5,
+        "contact_id": 9,
+        "company_id": 10,
+        "responsible_user_id": 3,
+        "task_type": "Звонок"
+      },
+      "requests": [
+        [
+          "POST",
+          "/api/tasks",
+          [],
+          {
+            "title": "Позвонить клиенту",
+            "due_at": "2026-12-05T12:30:00.000Z",
+            "deal_id": 5,
+            "contact_id": 9,
+            "company_id": 10,
+            "owner_id": 3,
+            "task_type": "Звонок"
+          }
+        ]
+      ]
+    },
+    {
+      "tool": "add_task",
+      "args": {
+        "text": "Встреча",
+        "complete_till": 1764930600
+      },
+      "requests": [
+        [
+          "POST",
+          "/api/tasks",
+          [],
+          {
+            "title": "Встреча",
+            "due_at": "2025-12-05T10:30:00.000Z"
+          }
+        ]
+      ]
+    },
+    {
+      "tool": "complete_task",
+      "args": {
+        "task_id": 7,
+        "result": "Договорились о встрече"
+      },
+      "requests": [
+        [
+          "PATCH",
+          "/api/tasks/7",
+          [],
+          {
+            "completed": true,
+            "result": "Договорились о встрече"
+          }
+        ]
+      ]
+    },
+    {
+      "tool": "complete_task",
+      "args": {
+        "task_id": 8
+      },
+      "requests": [
+        [
+          "PATCH",
+          "/api/tasks/8",
+          [],
+          {
+            "completed": true
+          }
+        ]
+      ]
+    },
+    {
+      "tool": "add_note",
+      "args": {
+        "lead_id": 5,
+        "text": "Клиент просит перезвонить в пятницу"
+      },
+      "requests": [
+        [
+          "POST",
+          "/api/deals/5/notes",
+          [],
+          {
+            "body": "Клиент просит перезвонить в пятницу"
+          }
+        ]
+      ]
+    }
+  ]
+}

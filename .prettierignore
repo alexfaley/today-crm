@@ -1,0 +1,16 @@
+dist
+data
+node_modules
+test-results
+playwright-report
+package-lock.json
+*.md
+docs
+vendor
+# снимок инструментов MCP: формат пишет scripts/mcp-snapshot.mjs (сверка diff с Python-снимком)
+tests/mcp-tools.json
+# вымышленная ОМА: JSON в виде, как его пишет amo_export.py (сверка в migration-parity)
+tests/fixtures/amo/*.json
+# собранные страницы наглядных карт и сборки настольного приложения
+desktop/out
+desktop/release

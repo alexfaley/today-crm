@@ -1,0 +1,547 @@
+{
+  "clean": [
+    {
+      "in": "  Иван   Петров ",
+      "out": "Иван Петров"
+    },
+    {
+      "in": "Иван Петров",
+      "out": "Иван Петров"
+    },
+    {
+      "in": "",
+      "out": ""
+    },
+    {
+      "in": null,
+      "out": ""
+    },
+    {
+      "in": 5,
+      "out": "5"
+    },
+    {
+      "in": "a\tb\nc",
+      "out": "a b c"
+    },
+    {
+      "in": " ООО «Ромашка» ",
+      "out": "ООО «Ромашка»"
+    }
+  ],
+  "is_empty": [
+    {
+      "in": "",
+      "extra": [],
+      "out": true
+    },
+    {
+      "in": "-",
+      "extra": [],
+      "out": true
+    },
+    {
+      "in": "—",
+      "extra": [],
+      "out": true
+    },
+    {
+      "in": "–",
+      "extra": [],
+      "out": true
+    },
+    {
+      "in": "Нет",
+      "extra": [],
+      "out": true
+    },
+    {
+      "in": "НЕ НАШЛА",
+      "extra": [],
+      "out": true
+    },
+    {
+      "in": "не нашли",
+      "extra": [],
+      "out": true
+    },
+    {
+      "in": "N/A",
+      "extra": [],
+      "out": true
+    },
+    {
+      "in": "ноль",
+      "extra": [],
+      "out": false
+    },
+    {
+      "in": "уточнить",
+      "extra": ["Уточнить"],
+      "out": true
+    },
+    {
+      "in": "  закрыт ",
+      "extra": ["закрыт"],
+      "out": true
+    },
+    {
+      "in": "ТАК",
+      "extra": ["так"],
+      "out": true
+    },
+    {
+      "in": "0",
+      "extra": [],
+      "out": false
+    }
+  ],
+  "match_key": [
+    {
+      "in": "https://t.me/ivan_p",
+      "out": "ivan_p"
+    },
+    {
+      "in": "http://www.t.me/Ivan_P/",
+      "out": "ivan_p"
+    },
+    {
+      "in": "@Ivan_P",
+      "out": "ivan_p"
+    },
+    {
+      "in": "t.me/ivan_p",
+      "out": "ivan_p"
+    },
+    {
+      "in": "telegram.me/ivan",
+      "out": "ivan"
+    },
+    {
+      "in": "Ivan P",
+      "out": "ivanp"
+    },
+    {
+      "in": "  @  ",
+      "out": ""
+    },
+    {
+      "in": "https://telegram.me/Name/",
+      "out": "name"
+    },
+    {
+      "in": "ivan.p",
+      "out": "ivan.p"
+    },
+    {
+      "in": "tg: @ivan",
+      "out": "tg:@ivan"
+    },
+    {
+      "in": "HTTPS://T.ME/Upper",
+      "out": "upper"
+    },
+    {
+      "in": "@",
+      "out": ""
+    },
+    {
+      "in": "",
+      "out": ""
+    }
+  ],
+  "merge_tags": [
+    {
+      "old": "",
+      "new": ["a"],
+      "out": "a"
+    },
+    {
+      "old": "a, b",
+      "new": ["B", "c"],
+      "out": "a, b, c"
+    },
+    {
+      "old": "a,,b",
+      "new": [],
+      "out": "a, b"
+    },
+    {
+      "old": "Тег, тег",
+      "new": ["ТЕГ"],
+      "out": "Тег"
+    },
+    {
+      "old": null,
+      "new": ["x", " x "],
+      "out": "x"
+    },
+    {
+      "old": "a",
+      "new": ["b", "b", "b"],
+      "out": "a, b"
+    },
+    {
+      "old": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "new": [
+        "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+      ],
+      "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    {
+      "old": "Один, Два",
+      "new": ["три"],
+      "out": "Один, Два, три"
+    }
+  ],
+  "clean_email": [
+    {
+      "in": "Ivan@Example.RU",
+      "out": "ivan@example.ru"
+    },
+    {
+      "in": " a b@c.d ",
+      "out": "ab@c.d"
+    },
+    {
+      "in": "bad",
+      "out": ""
+    },
+    {
+      "in": "a@b",
+      "out": ""
+    },
+    {
+      "in": "a@b.",
+      "out": ""
+    },
+    {
+      "in": "x@y.z",
+      "out": "x@y.z"
+    },
+    {
+      "in": "",
+      "out": ""
+    },
+    {
+      "in": "A@B.CO ",
+      "out": "a@b.co"
+    },
+    {
+      "in": "двойная@@почта.ру",
+      "out": ""
+    },
+    {
+      "in": "name@sub.example.ru",
+      "out": "name@sub.example.ru"
+    }
+  ],
+  "normalize": [
+    {
+      "value": "12.03.2026",
+      "type": "date",
+      "name": "",
+      "out": "2026-03-12"
+    },
+    {
+      "value": "1.2.2026",
+      "type": "date",
+      "name": "",
+      "out": "2026-02-01"
+    },
+    {
+      "value": "2026-03-12",
+      "type": "date",
+      "name": "",
+      "out": "2026-03-12"
+    },
+    {
+      "value": "2026",
+      "type": "date",
+      "name": "",
+      "out": "2026"
+    },
+    {
+      "value": "вчера",
+      "type": "date",
+      "name": "",
+      "out": ""
+    },
+    {
+      "value": "31.12.99",
+      "type": "date",
+      "name": "",
+      "out": ""
+    },
+    {
+      "value": "https://t.me/a b",
+      "type": "text",
+      "name": "tg",
+      "out": "https://t.me/ab"
+    },
+    {
+      "value": "@ivan p",
+      "type": "text",
+      "name": "x",
+      "out": "@ivanp"
+    },
+    {
+      "value": "ivan p",
+      "type": "text",
+      "name": "TG",
+      "out": "ivanp"
+    },
+    {
+      "value": "ivan p",
+      "type": "text",
+      "name": "Телеграм",
+      "out": "ivanp"
+    },
+    {
+      "value": "ivan p",
+      "type": "text",
+      "name": "ТГ",
+      "out": "ivanp"
+    },
+    {
+      "value": "обычный текст",
+      "type": "text",
+      "name": "Город",
+      "out": "обычный текст"
+    },
+    {
+      "value": "a b",
+      "type": "select",
+      "name": "",
+      "out": "a b"
+    },
+    {
+      "value": "t.me/abc",
+      "type": "url",
+      "name": "Сайт",
+      "out": "t.me/abc"
+    }
+  ],
+  "render": [
+    {
+      "template": "{Компания} — {Имя}",
+      "row": {
+        "Компания": "Ромашка",
+        "Имя": "Иван"
+      },
+      "ok": "Ромашка — Иван"
+    },
+    {
+      "template": "{Компания} — {Имя}",
+      "row": {
+        "Компания": "Ромашка",
+        "Имя": ""
+      },
+      "ok": "Ромашка"
+    },
+    {
+      "template": "{Компания} — {Имя}",
+      "row": {
+        "Компания": "",
+        "Имя": "Иван"
+      },
+      "ok": "Иван"
+    },
+    {
+      "template": "{Компания} - {Имя}",
+      "row": {
+        "Компания": "",
+        "Имя": ""
+      },
+      "ok": ""
+    },
+    {
+      "template": "{Имя}",
+      "row": {
+        "Имя": " Иван  Петров "
+      },
+      "ok": "Иван Петров"
+    },
+    {
+      "template": "№{Номер}: {Имя} – ",
+      "row": {
+        "Номер": "5",
+        "Имя": "Иван"
+      },
+      "ok": "№5: Иван"
+    },
+    {
+      "template": "{A}{B}",
+      "row": {
+        "A": "x",
+        "B": "y"
+      },
+      "ok": "xy"
+    },
+    {
+      "template": "{Компания} — {Нет}",
+      "row": {
+        "Компания": "Ромашка"
+      },
+      "error": "В таблице нет колонки «Нет». Есть: Компания"
+    }
+  ],
+  "phone": [
+    {
+      "in": "+7 900 111-22-33",
+      "out": "+7 (900) 111-22-33",
+      "mobile": true,
+      "masked": true
+    },
+    {
+      "in": "8 (900) 111 22 33",
+      "out": "+7 (900) 111-22-33",
+      "mobile": true,
+      "masked": true
+    },
+    {
+      "in": "9001112233",
+      "out": "+7 (900) 111-22-33",
+      "mobile": true,
+      "masked": true
+    },
+    {
+      "in": "+7(495)123-45-67",
+      "out": "+7 (495) 123-45-67",
+      "mobile": false,
+      "masked": true
+    },
+    {
+      "in": "8 495 123 45 67 доб. 12",
+      "out": "+7 (495) 123-45-67 доб. 12",
+      "mobile": false,
+      "masked": true
+    },
+    {
+      "in": "+7 495 123-45-67, доб 7",
+      "out": "+7 (495) 123-45-67 доб. 7",
+      "mobile": false,
+      "masked": true
+    },
+    {
+      "in": "495 1234567 вн. 15",
+      "out": "+7 (495) 123-45-67 доб. 15",
+      "mobile": false,
+      "masked": true
+    },
+    {
+      "in": "+375 29 123-45-67",
+      "out": "+375 29 123-45-67",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "+1 (212) 555-0100",
+      "out": "+1 (212) 555-0100",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "тел. 123",
+      "out": "тел. 123",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "",
+      "out": "",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "  ",
+      "out": "",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "89001112233",
+      "out": "+7 (900) 111-22-33",
+      "mobile": true,
+      "masked": true
+    },
+    {
+      "in": "+7 800 555-35-35",
+      "out": "+7 (800) 555-35-35",
+      "mobile": false,
+      "masked": true
+    },
+    {
+      "in": "7 900 111 22 33",
+      "out": "+7 (900) 111-22-33",
+      "mobile": true,
+      "masked": true
+    },
+    {
+      "in": "+7-900-111-22-33",
+      "out": "+7 (900) 111-22-33",
+      "mobile": true,
+      "masked": true
+    },
+    {
+      "in": "900 111 22 33 ext 5",
+      "out": "+7 (900) 111-22-33 доб. 5",
+      "mobile": true,
+      "masked": true
+    },
+    {
+      "in": "+7 (900) 111-22-33 x 4",
+      "out": "+7 (900) 111-22-33 доб. 4",
+      "mobile": true,
+      "masked": true
+    },
+    {
+      "in": "12345",
+      "out": "12345",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "+7 900 111-22-33 и +7 900 111-22-34",
+      "out": "+7 900 111-22-33 и +7 900 111-22-34",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "+7 (495) 1234567",
+      "out": "+7 (495) 123-45-67",
+      "mobile": false,
+      "masked": true
+    },
+    {
+      "in": "8-495-123-45-67",
+      "out": "+7 (495) 123-45-67",
+      "mobile": false,
+      "masked": true
+    },
+    {
+      "in": "+7 300 123 45 67",
+      "out": "+7 (300) 123-45-67",
+      "mobile": false,
+      "masked": true
+    },
+    {
+      "in": "+7 700 123 45 67",
+      "out": "+7 700 123 45 67",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "abc",
+      "out": "abc",
+      "mobile": false,
+      "masked": false
+    },
+    {
+      "in": "8 900 111-22-33 доб. 1234567",
+      "out": "8 900 111-22-33 доб. 1234567",
+      "mobile": false,
+      "masked": false
+    }
+  ]
+}

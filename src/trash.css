@@ -1,0 +1,77 @@
+.trash-card {
+  overflow-x: auto;
+}
+.trash-head,
+.trash-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) minmax(150px, 1.2fr) minmax(100px, 0.8fr) minmax(140px, 1fr) minmax(
+      135px,
+      1fr
+    );
+  align-items: center;
+  gap: var(--space-16);
+  min-width: 760px;
+  padding: 0 var(--space-20);
+}
+.trash-head {
+  height: var(--row-h);
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+.trash-row {
+  min-height: 54px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.trash-row strong {
+  color: var(--text);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trash-row button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+}
+.trash-row button:hover {
+  color: var(--accent-hover);
+}
+.trash-empty {
+  padding: var(--space-40);
+  text-align: center;
+  font-size: var(--fs-ui);
+}
+.trash-tabs {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-12);
+}
+.trash-tabs button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--fs-ui);
+}
+.trash-tabs button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+.trash-head.trash-entity-row,
+.trash-row.trash-entity-row {
+  grid-template-columns: minmax(250px, 2fr) minmax(150px, 1fr) minmax(135px, 1fr);
+  min-width: 600px;
+}

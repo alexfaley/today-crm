@@ -1,0 +1,157 @@
+/* «Переезд из ОМА»: раскладка шагов; кнопки, поля и меню — готовые .btn, .field, Select */
+.migration-screen {
+  display: grid;
+  gap: var(--space-24);
+  align-content: start;
+}
+.migration-body {
+  display: grid;
+  gap: var(--space-12);
+  padding: var(--space-20) var(--space-24);
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+.migration-body h3 {
+  margin: var(--space-8) 0 0;
+  font-size: var(--fs-body);
+}
+.migration-body p {
+  margin: 0;
+}
+.migration-form {
+  display: grid;
+  gap: var(--space-12);
+}
+.migration-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-16);
+  color: var(--muted);
+}
+.migration-row .field {
+  width: min(100%, 500px);
+}
+/* выбор файла выгрузки ОМА: кнопка и имя выбранного файла в одну строку */
+.migration-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.migration-hint {
+  color: var(--muted);
+}
+.migration-ok {
+  color: var(--success);
+}
+.migration-problem {
+  color: var(--danger);
+}
+.migration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-12);
+}
+.migration-list,
+.migration-progress,
+.migration-opened,
+.migration-unmapped ul {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.migration-unmapped ul {
+  padding-left: var(--space-16);
+  list-style: disc;
+}
+.migration-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-16);
+}
+.migration-pipeline label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.migration-off {
+  color: var(--muted);
+}
+.migration-count {
+  color: var(--muted);
+}
+.migration-user {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+}
+.migration-user-name {
+  display: grid;
+}
+.migration-user-name small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.migration-create {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-16);
+  color: var(--muted);
+}
+.migration-user .migration-problem {
+  grid-column: 1 / -1;
+}
+.migration-progress li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-16);
+}
+.migration-progress-done span {
+  color: var(--success);
+}
+.migration-progress-error span {
+  color: var(--danger);
+}
+.migration-progress li p {
+  grid-column: 1 / -1;
+}
+.migration-conflicts {
+  display: grid;
+  gap: var(--space-8);
+}
+.migration-merges {
+  display: grid;
+  gap: var(--space-8);
+  max-height: 400px;
+  overflow: auto;
+}
+.migration-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+.migration-table th,
+.migration-table td {
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.migration-table th {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.migration-bad td {
+  color: var(--danger);
+}

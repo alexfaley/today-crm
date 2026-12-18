@@ -1,0 +1,155 @@
+[
+ {
+  "id": 1,
+  "entity_id": 101,
+  "entity_type": "leads",
+  "note_type": "common",
+  "created_by": 1,
+  "created_at": 1760300001,
+  "params": {
+   "text": "Позвонить в пятницу"
+  }
+ },
+ {
+  "id": 2,
+  "entity_id": 101,
+  "entity_type": "leads",
+  "note_type": "call_in",
+  "created_by": 1,
+  "created_at": 1760300002,
+  "params": {
+   "duration": 60,
+   "source": "sip",
+   "phone": "+79991112233",
+   "call_status": 4
+  }
+ },
+ {
+  "id": 3,
+  "entity_id": 102,
+  "entity_type": "leads",
+  "note_type": "service_message",
+  "created_by": 1,
+  "created_at": 1760300003,
+  "params": {
+   "service": "amoCRM",
+   "text": "Сделка создана"
+  }
+ },
+ {
+  "id": 4,
+  "entity_id": 102,
+  "entity_type": "leads",
+  "note_type": "call_out",
+  "created_by": 1,
+  "created_at": 1760300004,
+  "params": {
+   "duration": 0,
+   "phone": "+79991112233",
+   "call_status": 6
+  }
+ },
+ {
+  "id": 5,
+  "entity_id": 103,
+  "entity_type": "leads",
+  "note_type": "attachment",
+  "created_by": 1,
+  "created_at": 1760300005,
+  "params": {
+   "file_uuid": "f-103",
+   "version_uuid": "v-103",
+   "original_name": "contract.pdf"
+  }
+ },
+ {
+  "id": 6,
+  "entity_id": 103,
+  "entity_type": "leads",
+  "note_type": "common",
+  "created_by": 1,
+  "created_at": 1760300006,
+  "params": {
+   "text": "Оплата получена"
+  }
+ },
+ {
+  "id": 7,
+  "entity_id": 104,
+  "entity_type": "leads",
+  "note_type": "attachment",
+  "created_by": 1,
+  "created_at": 1760300007,
+  "params": {
+   "file_uuid": "f-104",
+   "version_uuid": "v-104",
+   "original_name": "brief.docx"
+  }
+ },
+ {
+  "id": 8,
+  "entity_id": 201,
+  "entity_type": "leads",
+  "note_type": "common",
+  "created_by": 1,
+  "created_at": 1760300008,
+  "params": {
+   "text": "Партнёрская сделка"
+  }
+ },
+ {
+  "id": 9,
+  "entity_id": 11,
+  "entity_type": "contacts",
+  "note_type": "common",
+  "created_by": 1,
+  "created_at": 1760300009,
+  "params": {
+   "text": "Заметка о контакте"
+  }
+ },
+ {
+  "id": 10,
+  "entity_id": 13,
+  "entity_type": "contacts",
+  "note_type": "sms_in",
+  "created_by": 1,
+  "created_at": 1760300010,
+  "params": {
+   "text": "Привет"
+  }
+ },
+ {
+  "id": 11,
+  "entity_id": 16,
+  "entity_type": "contacts",
+  "note_type": "common",
+  "created_by": 1,
+  "created_at": 1760300011,
+  "params": {
+   "text": "Контакт без сделок"
+  }
+ },
+ {
+  "id": 12,
+  "entity_id": 21,
+  "entity_type": "companies",
+  "note_type": "common",
+  "created_by": 1,
+  "created_at": 1760300012,
+  "params": {
+   "text": "Заметка о компании"
+  }
+ },
+ {
+  "id": 13,
+  "entity_id": 22,
+  "entity_type": "companies",
+  "note_type": "common",
+  "created_by": 1,
+  "created_at": 1760300013,
+  "params": {
+   "text": "Компания без сделок"
+  }
+ }
+]

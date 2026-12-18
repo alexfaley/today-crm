@@ -1,0 +1,35 @@
+{
+ "leads": [
+  {
+   "id": 501,
+   "name": "Источник",
+   "type": "text"
+  },
+  {
+   "id": 502,
+   "name": "Бюджет",
+   "type": "numeric"
+  }
+ ],
+ "contacts": [
+  {
+   "id": 511,
+   "name": "Телефон",
+   "type": "multitext",
+   "code": "PHONE"
+  },
+  {
+   "id": 512,
+   "name": "Email",
+   "type": "multitext",
+   "code": "EMAIL"
+  }
+ ],
+ "companies": [
+  {
+   "id": 521,
+   "name": "ИНН",
+   "type": "text"
+  }
+ ]
+}
